@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19231e">
+  <title>TD-BERT · Aspect sentiment workspace</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>TD-BERT<small>Sentiment workspace</small></span>
+    </a>
+    <nav aria-label="Workspace">
+      <a href="#analysis" class="active"><span aria-hidden="true">⊞</span> Analyze</a>
+      <a href="#benchmarks"><span aria-hidden="true">▥</span> Benchmarks</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div><i class="status-dot" id="status-dot"></i><span id="service-status">Connecting…</span></div>
+      <small>DeBERTa-v3-base</small>
+    </div>
+  </aside>
+
+  <main>
+    <section id="analysis" aria-labelledby="page-title">
+      <header class="page-header">
+        <h1 id="page-title">Aspect sentiment analysis</h1>
+        <p>See how a sentence feels about each thing it mentions.</p>
+      </header>
+      <div class="workspace">
+        <section class="panel" aria-labelledby="input-title">
+          <header class="panel-header">
+            <h2 id="input-title">Input</h2>
+            <button type="button" class="text-button" id="clear">Clear</button>
+          </header>
+          <form id="analysis-form" class="panel-body">
+            <div class="label-row">
+              <label for="sentence">Sentence</label>
+              <span class="counter" id="sentence-count">0 / 2,000</span>
+            </div>
+            <textarea id="sentence" rows="4" maxlength="2000" placeholder="Paste an English sentence…" required></textarea>
+
+            <label for="target">Targets</label>
+            <div class="target-box">
+              <ul id="target-list" class="chips" aria-label="Selected targets"></ul>
+              <div class="target-entry">
+                <input type="text" id="target" placeholder="e.g. service" aria-describedby="target-help">
+                <button type="button" id="add-target" class="secondary">Add</button>
+              </div>
+            </div>
+            <p class="field-help" id="target-help">Use words or phrases from the sentence. Press Enter to add each one.</p>
+
+            <label for="model">Model</label>
+            <select id="model" aria-describedby="model-help" required disabled><option>Loading models…</option></select>
+            <p class="field-help" id="model-help"></p>
+
+            <button type="submit" id="submit" class="primary" disabled>Analyze sentiment <span aria-hidden="true">→</span></button>
+            <p id="form-message" class="message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="panel results-panel" aria-labelledby="results-title">
+          <header class="panel-header">
+            <h2 id="results-title">Results</h2>
+            <button type="button" class="text-button" id="download" hidden>Download JSON</button>
+          </header>
+          <div class="panel-body results-body" id="results" aria-live="polite">
+            <div class="empty">
+              <div class="empty-chart" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <h3>Ready to analyze</h3>
+              <p>Run an analysis to see the predicted sentiment and class scores for each target.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="example-row">
+        <span>Try an example</span>
+        <button type="button" class="secondary" data-example="restaurant">Restaurant</button>
+        <button type="button" class="secondary" data-example="laptop">Laptop</button>
+        <button type="button" class="secondary" data-example="twitter">Twitter</button>
+      </div>
+    </section>
+
+    <section id="benchmarks" aria-labelledby="benchmark-title">
+      <header class="section-header">
+        <h2 id="benchmark-title">Model benchmarks</h2>
+        <p>Saved test-set results from the project evaluation.</p>
+      </header>
+      <div class="panel table-wrap" role="region" aria-labelledby="benchmark-title" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Macro-F1</th><th scope="col">Neutral accuracy</th><th scope="col">Single-target F1</th><th scope="col">Multi-target F1</th></tr></thead>
+          <tbody id="benchmark-rows"><tr><td colspan="6">Loading benchmarks…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="benchmark-note">Source: Task 7 evaluation and the unified model’s held-out gold test results. A dash means the metric was unavailable.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -116,6 +116,6 @@ Write-Host "Next Steps:" -ForegroundColor Yellow
 Write-Host "  1. Review all results: Get-ChildItem outputs/results_*.json"
 Write-Host "  2. Test inference: python predict.py --checkpoint outputs/best_model/twitter_3way/best_model.pt"
 Write-Host "  3. Run evaluation: python evaluate_task7.py"
-Write-Host "  4. Launch demo: streamlit run app.py"
+Write-Host "  4. Launch website with python run.py web"
 Write-Host "  5. Generate final report: python generate_final_report.py"
 Write-Host ""

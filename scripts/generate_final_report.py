@@ -125,7 +125,7 @@ def generate_final_report():
     report.append("| 6. Full training | ✅ Complete | All 5 datasets |")
     report.append("| 7. Evaluation | ✅ Complete | Task 7 analysis |")
     report.append("| 8. Inference | ✅ Complete | predict.py |")
-    report.append("| 9. Demo | ✅ Complete | Streamlit app |")
+    report.append("| 9. Website | ✅ Complete | Standalone sentiment workspace |")
     report.append("| 10. Documentation | ✅ Complete | README, guides |")
     
     # Deliverables
@@ -144,7 +144,7 @@ def generate_final_report():
     report.append("- `model.py` - Enhanced TD-BERT architecture")
     report.append("- `train.py` - Training script")
     report.append("- `predict.py` - Inference interface")
-    report.append("- `app.py` - Streamlit demo")
+    report.append("- `web/` - Website frontend and API")
     report.append("- `evaluate_task7.py` - Task 7 evaluation")
     
     report.append("\n### Documentation")

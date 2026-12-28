@@ -91,7 +91,7 @@ Write-Host "                     --sentence 'The food was excellent' \"
 Write-Host "                     --target 'food'"
 Write-Host ""
 Write-Host "3. Launch Demo" -ForegroundColor Yellow
-Write-Host "   streamlit run app.py"
+Write-Host "   python run.py web"
 Write-Host ""
 Write-Host "4. Review Documentation" -ForegroundColor Yellow
 Write-Host "   • reports/results_summary_partial.md"

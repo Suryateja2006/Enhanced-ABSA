@@ -20,12 +20,29 @@ from torch.utils.data import DataLoader
 from transformers import AutoTokenizer, get_linear_schedule_with_warmup
 from tqdm import tqdm
 from sklearn.metrics import f1_score, accuracy_score, classification_report
+from sklearn.model_selection import StratifiedGroupKFold
 import json
+from collections import Counter
 from datetime import datetime
+from math import ceil
 
 # Import our modules
-from data import load_dataset, LabelMapper, ABSADataset, collate_fn_multi_target
-from model import EnhancedTDBERT
+if __package__:
+    from .data import load_dataset, LabelMapper, ABSADataset, collate_fn_multi_target
+    from .model import EnhancedTDBERT
+    from .model_registry import MODELS, SARCASM_VARIANTS
+else:
+    from data import load_dataset, LabelMapper, ABSADataset, collate_fn_multi_target
+    from model import EnhancedTDBERT
+    from model_registry import MODELS, SARCASM_VARIANTS
+
+
+JOINT_DATASET = 'all_domains'
+JOINT_SOURCES = {
+    'laptop': 'laptop_4way',
+    'restaurant': 'restaurant_4way',
+    'twitter': 'tweet',
+}
 
 
 def set_seed(seed):
@@ -37,13 +54,13 @@ def set_seed(seed):
         torch.cuda.manual_seed_all(seed)
 
 
-def get_args():
+def get_args(argv=None):
     """Parse command line arguments."""
     parser = argparse.ArgumentParser(description='Train Enhanced TD-BERT')
     
     # Data
     parser.add_argument('--dataset', type=str, default='laptop_3way',
-                       choices=['laptop_3way', 'laptop_4way', 'restaurant_3way', 'restaurant_4way', 'tweet'],
+                       choices=[model_id for model_id in MODELS if model_id not in SARCASM_VARIANTS],
                        help='Dataset to use')
     parser.add_argument('--data_dir', type=str, default='datasets',
                        help='Data directory')
@@ -96,7 +113,9 @@ def get_args():
     parser.add_argument('--tiny_subset', action='store_true',
                        help='Use tiny subset for testing (50 examples, 1 epoch)')
     
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.dataset == JOINT_DATASET:
+        args.num_classes = 4
     
     # Set default checkpoint dir - dataset-specific for Section 35
     if args.checkpoint_dir is None:
@@ -105,7 +124,7 @@ def get_args():
     return args
 
 
-def get_dataset_paths(args):
+def get_dataset_paths(args, dataset=None):
     """Get dataset file paths based on dataset name."""
     dataset_map = {
         'laptop_3way': {
@@ -140,31 +159,80 @@ def get_dataset_paths(args):
         }
     }
     
-    if args.dataset not in dataset_map:
-        raise ValueError(f"Unknown dataset: {args.dataset}")
+    dataset = dataset or args.dataset
+    if dataset not in dataset_map:
+        raise ValueError(f"Unknown dataset: {dataset}")
     
-    paths = dataset_map[args.dataset]
-    args.num_classes = paths['num_classes']
-    
-    return paths['train'], paths['dev'], paths['test']
+    paths = dataset_map[dataset]
+    splits = tuple(
+        (os.path.join(args.data_dir, os.path.relpath(path, 'datasets')), file_format)
+        for path, file_format in (paths[key] for key in ('train', 'dev', 'test'))
+    )
+    return splits, paths['num_classes']
+
+
+def load_joint_splits(args, label_mapper):
+    """Combine the four-label SemEval variants and Twitter's three labels."""
+    splits = {'train': [], 'test': []}
+    for domain, dataset in JOINT_SOURCES.items():
+        paths, _ = get_dataset_paths(args, dataset)
+        for name, (path, file_format) in zip(splits, (paths[0], paths[2])):
+            print(f"  {domain} {name}: {path}")
+            examples = load_dataset(path, label_mapper, format_type=file_format)
+            splits[name].extend(dict(example, domain=domain) for example in examples)
+
+    def sentence_key(example):
+        return ' '.join(example['sentence'].casefold().split())
+
+    test_keys = set(map(sentence_key, splits['test']))
+    pool = [example for example in splits['train'] if sentence_key(example) not in test_keys]
+    print(f"  Excluded {len(splits['train']) - len(pool)} training sentences that occur in the gold test split.")
+
+    # The distributed dev files mirror the gold test files. Create a
+    # validation fold from the training pool, grouped across all domains.
+    groups = []
+    strata = []
+    for example in pool:
+        groups.extend([sentence_key(example)] * len(example['targets']))
+        strata.extend(f"{example['domain']}:{target['label']}" for target in example['targets'])
+    splitter = StratifiedGroupKFold(n_splits=10, shuffle=True, random_state=args.seed)
+    _, validation_indices = next(splitter.split(np.zeros(len(groups)), strata, groups))
+    validation_keys = {groups[index] for index in validation_indices}
+    train = [example for example in pool if sentence_key(example) not in validation_keys]
+    dev = [example for example in pool if sentence_key(example) in validation_keys]
+    for name, examples in (('train', train), ('dev', dev), ('test', splits['test'])):
+        counts = Counter(example['domain'] for example in examples)
+        print(f"  {name} sentences by domain: {dict(counts)}")
+        if set(counts) != set(JOINT_SOURCES):
+            raise ValueError(f"The {name} split does not contain every domain.")
+    return train, dev, splits['test']
+
+
+def collate_joint(batch):
+    """Drop unused right padding within each batch, rounded to eight tokens."""
+    batch = collate_fn_multi_target(batch)
+    length = int(batch['attention_mask'].sum(dim=1).max())
+    length = ceil(length / 8) * 8
+    for key in ('input_ids', 'attention_mask', 'target_masks'):
+        batch[key] = batch[key][..., :length]
+    return batch
 
 
 def create_dataloaders(args, tokenizer, label_mapper):
     """Create train, dev, and test dataloaders."""
-    train_info, dev_info, test_info = get_dataset_paths(args)
-    train_file, train_fmt = train_info
-    dev_file, dev_fmt = dev_info
-    test_file, test_fmt = test_info
-    
-    print(f"Loading datasets...")
-    print(f"  Train: {train_file}")
-    print(f"  Dev: {dev_file}")
-    print(f"  Test: {test_file}")
-    
-    # Load datasets with explicit format
-    train_examples = load_dataset(train_file, label_mapper, format_type=train_fmt)
-    dev_examples = load_dataset(dev_file, label_mapper, format_type=dev_fmt)
-    test_examples = load_dataset(test_file, label_mapper, format_type=test_fmt)
+    print("Loading datasets...")
+    if args.dataset == JOINT_DATASET:
+        train_examples, dev_examples, test_examples = load_joint_splits(args, label_mapper)
+        collate = collate_joint
+    else:
+        paths, _ = get_dataset_paths(args)
+        for name, (path, _) in zip(('train', 'dev', 'test'), paths):
+            print(f"  {name}: {path}")
+        train_examples, dev_examples, test_examples = [
+            load_dataset(path, label_mapper, format_type=file_format)
+            for path, file_format in paths
+        ]
+        collate = collate_fn_multi_target
     
     # Use tiny subset for testing
     if args.tiny_subset:
@@ -189,7 +257,7 @@ def create_dataloaders(args, tokenizer, label_mapper):
         train_dataset,
         batch_size=args.batch_size,
         shuffle=True,
-        collate_fn=collate_fn_multi_target,
+        collate_fn=collate,
         num_workers=args.num_workers
     )
     
@@ -197,7 +265,7 @@ def create_dataloaders(args, tokenizer, label_mapper):
         dev_dataset,
         batch_size=args.batch_size,
         shuffle=False,
-        collate_fn=collate_fn_multi_target,
+        collate_fn=collate,
         num_workers=args.num_workers
     )
     
@@ -205,20 +273,22 @@ def create_dataloaders(args, tokenizer, label_mapper):
         test_dataset,
         batch_size=args.batch_size,
         shuffle=False,
-        collate_fn=collate_fn_multi_target,
+        collate_fn=collate,
         num_workers=args.num_workers
     )
     
     return train_loader, dev_loader, test_loader
 
 
-def train_epoch(model, train_loader, optimizer, scheduler, args, epoch, scaler=None):
+def train_epoch(model, train_loader, optimizer, scheduler, args, epoch, amp=False, class_weights=None):
     """Train for one epoch."""
     model.train()
     total_loss = 0
     num_batches = 0
     
-    progress_bar = tqdm(train_loader, desc=f"Epoch {epoch+1}/{args.num_epochs}")
+    progress_bar = tqdm(train_loader, desc=f"Epoch {epoch+1}/{args.num_epochs}", mininterval=5)
+    steps = len(train_loader)
+    accumulation = args.gradient_accumulation_steps
     
     for step, batch in enumerate(progress_bar):
         # Move to device
@@ -228,70 +298,49 @@ def train_epoch(model, train_loader, optimizer, scheduler, args, epoch, scaler=N
         target_valid_mask = batch['target_valid_mask'].to(args.device)
         labels = batch['labels'].to(args.device)
         
-        # Forward pass with mixed precision
-        if scaler is not None:
-            with torch.cuda.amp.autocast():
-                outputs = model(
-                    input_ids=input_ids,
-                    attention_mask=attention_mask,
-                    target_masks=target_masks,
-                    target_valid_mask=target_valid_mask,
-                    labels=labels
-                )
-                loss = outputs['loss']
-        else:
+        with torch.autocast(device_type=args.device.split(':')[0], dtype=torch.bfloat16, enabled=amp):
             outputs = model(
                 input_ids=input_ids,
                 attention_mask=attention_mask,
                 target_masks=target_masks,
                 target_valid_mask=target_valid_mask,
-                labels=labels
+                labels=labels if class_weights is None else None
             )
-            loss = outputs['loss']
-        
-        # Scale loss for gradient accumulation
-        loss = loss / args.gradient_accumulation_steps
-        
-        # Backward pass
-        if scaler is not None:
-            scaler.scale(loss).backward()
-        else:
-            loss.backward()
-        
-        # Update weights
-        if (step + 1) % args.gradient_accumulation_steps == 0:
-            if scaler is not None:
-                scaler.unscale_(optimizer)
-                torch.nn.utils.clip_grad_norm_(model.parameters(), args.max_grad_norm)
-                scaler.step(optimizer)
-                scaler.update()
+            if class_weights is None:
+                loss = outputs['loss']
             else:
-                torch.nn.utils.clip_grad_norm_(model.parameters(), args.max_grad_norm)
-                optimizer.step()
-            
+                valid = target_valid_mask.bool()
+                loss = nn.functional.cross_entropy(outputs['logits'][valid], labels[valid], weight=class_weights)
+
+        window_size = min(accumulation, steps - (step // accumulation) * accumulation)
+        (loss / window_size).backward()
+
+        if (step + 1) % accumulation == 0 or step + 1 == steps:
+            torch.nn.utils.clip_grad_norm_(model.parameters(), args.max_grad_norm, error_if_nonfinite=True)
+            optimizer.step()
             scheduler.step()
-            optimizer.zero_grad()
+            optimizer.zero_grad(set_to_none=True)
         
         # Track loss
-        total_loss += loss.item() * args.gradient_accumulation_steps
+        total_loss += loss.detach().item()
         num_batches += 1
         
         # Update progress bar
-        progress_bar.set_postfix({'loss': total_loss / num_batches})
+        progress_bar.set_postfix({'loss': total_loss / num_batches}, refresh=False)
     
     return total_loss / num_batches
 
 
-def evaluate(model, data_loader, args, label_mapper):
+def evaluate(model, data_loader, args, label_mapper, amp=False):
     """Evaluate model on a dataset."""
     model.eval()
     all_preds = []
     all_labels = []
     total_loss = 0
-    num_batches = 0
+    num_targets_seen = 0
     
-    with torch.no_grad():
-        for batch in tqdm(data_loader, desc="Evaluating"):
+    with torch.no_grad(), torch.autocast(device_type=args.device.split(':')[0], dtype=torch.bfloat16, enabled=amp):
+        for batch in tqdm(data_loader, desc="Evaluating", mininterval=5):
             # Move to device
             input_ids = batch['input_ids'].to(args.device)
             attention_mask = batch['attention_mask'].to(args.device)
@@ -320,8 +369,9 @@ def evaluate(model, data_loader, args, label_mapper):
                 all_preds.extend(preds[i, :num_targets].cpu().numpy())
                 all_labels.extend(labels[i, :num_targets].cpu().numpy())
             
-            total_loss += loss.item()
-            num_batches += 1
+            target_count = int(batch['num_targets'].sum())
+            total_loss += loss.item() * target_count
+            num_targets_seen += target_count
     
     # Compute metrics
     accuracy = accuracy_score(all_labels, all_preds)
@@ -331,17 +381,37 @@ def evaluate(model, data_loader, args, label_mapper):
     report = classification_report(
         all_labels,
         all_preds,
+        labels=list(range(args.num_classes)),
         target_names=[label_mapper.get_label_name(i) for i in range(args.num_classes)],
         output_dict=True,
         zero_division=0
     )
     
-    return {
-        'loss': total_loss / num_batches,
+    metrics = {
+        'loss': total_loss / num_targets_seen,
         'accuracy': accuracy,
         'macro_f1': macro_f1,
+        'num_targets': num_targets_seen,
         'report': report
     }
+    if args.dataset == JOINT_DATASET:
+        domains = np.array([
+            example['domain']
+            for example in data_loader.dataset.examples
+            for target in example['targets']
+        ])
+        metrics['per_domain'] = {}
+        for domain in JOINT_SOURCES:
+            truth = np.asarray(all_labels)[domains == domain]
+            predictions = np.asarray(all_preds)[domains == domain]
+            if truth.size:
+                metrics['per_domain'][domain] = {
+                    'accuracy': accuracy_score(truth, predictions),
+                    'macro_f1': f1_score(truth, predictions, average='macro', labels=np.unique(truth)),
+                    'num_targets': int(truth.size),
+                }
+        metrics['domain_macro_f1'] = float(np.mean([result['macro_f1'] for result in metrics['per_domain'].values()]))
+    return metrics
 
 
 def save_checkpoint(model, optimizer, scheduler, epoch, step, best_f1, args, filename):
@@ -359,7 +429,8 @@ def save_checkpoint(model, optimizer, scheduler, epoch, step, best_f1, args, fil
     }
     
     path = os.path.join(args.checkpoint_dir, filename)
-    torch.save(checkpoint, path)
+    torch.save(checkpoint, path + '.tmp')
+    os.replace(path + '.tmp', path)
     print(f"Checkpoint saved: {path}")
     
     return path
@@ -381,8 +452,12 @@ def load_checkpoint(path, model, optimizer=None, scheduler=None):
     return checkpoint
 
 
-def main():
-    args = get_args()
+def main(argv=None):
+    args = get_args(argv)
+    joint = args.dataset == JOINT_DATASET
+    if not joint:
+        _, args.num_classes = get_dataset_paths(args)
+    amp = joint and args.device.startswith('cuda') and torch.cuda.is_bf16_supported()
     
     # Set seed
     set_seed(args.seed)
@@ -412,6 +487,16 @@ def main():
     
     # Create dataloaders
     train_loader, dev_loader, test_loader = create_dataloaders(args, tokenizer, label_mapper)
+    class_weights = None
+    if joint:
+        counts = Counter(target['label'] for example in train_loader.dataset.examples for target in example['targets'])
+        class_weights = torch.tensor(
+            [min(2.0, (max(counts.values()) / max(1, counts[label])) ** 0.5) for label in range(args.num_classes)],
+            device=args.device,
+        )
+        print(f"Training target counts: {dict(sorted(counts.items()))}")
+        print(f"Training class weights: {class_weights.tolist()}")
+        print(f"CUDA bfloat16 autocast: {amp}")
     
     # Initialize model
     print(f"\nInitializing model...")
@@ -420,12 +505,9 @@ def main():
         num_classes=args.num_classes,
         dropout=args.dropout
     )
-    model.to(args.device)
-    
-    # Force fp32 for CUDA to avoid mixed precision dtype issues
-    if args.device == 'cuda':
-        model = model.float()
-        print("Forced model to fp32 for CUDA compatibility")
+    # Pretrained encoder files may be stored in fp16 while the new heads
+    # start in fp32. Keep all trainable weights and optimizer state in fp32.
+    model.to(device=args.device, dtype=torch.float32)
     
     print(f"Model parameters: {sum(p.numel() for p in model.parameters()):,}")
     print(f"Trainable parameters: {sum(p.numel() for p in model.parameters() if p.requires_grad):,}")
@@ -434,10 +516,11 @@ def main():
     optimizer = torch.optim.AdamW(
         model.parameters(),
         lr=args.learning_rate,
-        weight_decay=args.weight_decay
+        weight_decay=args.weight_decay,
+        **({'fused': True} if amp else {}),
     )
     
-    total_steps = len(train_loader) * args.num_epochs // args.gradient_accumulation_steps
+    total_steps = ceil(len(train_loader) / args.gradient_accumulation_steps) * args.num_epochs
     warmup_steps = int(total_steps * args.warmup_ratio)
     
     scheduler = get_linear_schedule_with_warmup(
@@ -449,14 +532,9 @@ def main():
     print(f"\nTraining steps: {total_steps}")
     print(f"Warmup steps: {warmup_steps}")
     
-    # Mixed precision scaler (disabled for torch 2.0.1 compatibility)
-    # Note: Mixed precision can cause issues with torch 2.0.1
-    # Re-enable with torch 2.1+ if needed for speed
-    scaler = None  # torch.cuda.amp.GradScaler() if args.device == 'cuda' else None
-    
     # Resume from checkpoint if specified
     start_epoch = 0
-    best_f1 = 0.0
+    best_f1 = -1.0
     
     if args.resume:
         checkpoint = load_checkpoint(args.resume, model, optimizer, scheduler)
@@ -473,19 +551,22 @@ def main():
         print(f"\nEpoch {epoch+1}/{args.num_epochs}")
         
         # Train
-        train_loss = train_epoch(model, train_loader, optimizer, scheduler, args, epoch, scaler)
+        train_loss = train_epoch(model, train_loader, optimizer, scheduler, args, epoch, amp, class_weights)
         print(f"Train loss: {train_loss:.4f}")
         
         # Evaluate on dev set
-        dev_metrics = evaluate(model, dev_loader, args, label_mapper)
+        dev_metrics = evaluate(model, dev_loader, args, label_mapper, amp)
         print(f"\nDev metrics:")
         print(f"  Loss: {dev_metrics['loss']:.4f}")
         print(f"  Accuracy: {dev_metrics['accuracy']:.4f}")
         print(f"  Macro-F1: {dev_metrics['macro_f1']:.4f}")
         
         # Save best model
-        if dev_metrics['macro_f1'] > best_f1:
-            best_f1 = dev_metrics['macro_f1']
+        selection_score = dev_metrics['domain_macro_f1'] if joint else dev_metrics['macro_f1']
+        if joint:
+            print(f"  Equal-domain Macro-F1: {selection_score:.4f}")
+        if selection_score > best_f1:
+            best_f1 = selection_score
             save_checkpoint(
                 model, optimizer, scheduler, epoch, 0, best_f1, args,
                 'best_model.pt'
@@ -493,10 +574,10 @@ def main():
             print(f"  [NEW BEST] Macro-F1: {best_f1:.4f}")
         
         # Save periodic checkpoint
-        if (epoch + 1) % 2 == 0:
+        if joint or (epoch + 1) % 2 == 0:
             save_checkpoint(
                 model, optimizer, scheduler, epoch, 0, best_f1, args,
-                f'checkpoint_epoch_{epoch+1}.pt'
+                'last_model.pt' if joint else f'checkpoint_epoch_{epoch+1}.pt'
             )
     
     # Final evaluation on test set
@@ -506,11 +587,10 @@ def main():
     
     # Load best model
     best_checkpoint_path = os.path.join(args.checkpoint_dir, 'best_model.pt')
-    if os.path.exists(best_checkpoint_path):
-        load_checkpoint(best_checkpoint_path, model)
-        print(f"Loaded best model (F1: {best_f1:.4f})")
+    best_checkpoint = load_checkpoint(best_checkpoint_path, model)
+    print(f"Loaded best model (F1: {best_f1:.4f})")
     
-    test_metrics = evaluate(model, test_loader, args, label_mapper)
+    test_metrics = evaluate(model, test_loader, args, label_mapper, amp)
     print(f"\nTest metrics:")
     print(f"  Loss: {test_metrics['loss']:.4f}")
     print(f"  Accuracy: {test_metrics['accuracy']:.4f}")
@@ -538,10 +618,22 @@ def main():
         },
         'timestamp': datetime.now().isoformat()
     }
+    if joint:
+        results['selection_metric'] = 'mean validation macro-F1 across the three domains'
+        results['best_epoch'] = best_checkpoint['epoch'] + 1
+        results['test_metrics'] = test_metrics
+        results['split_sizes'] = {
+            name: {
+                'sentences': len(loader.dataset),
+                'targets': sum(len(example['targets']) for example in loader.dataset.examples),
+            }
+            for name, loader in zip(('train', 'dev', 'test'), (train_loader, dev_loader, test_loader))
+        }
     
     results_path = os.path.join(args.output_dir, f'results_{args.dataset}.json')
-    with open(results_path, 'w') as f:
+    with open(results_path + '.tmp', 'w') as f:
         json.dump(results, f, indent=2)
+    os.replace(results_path + '.tmp', results_path)
     
     print(f"\nResults saved to: {results_path}")
     print("\nTraining complete!")

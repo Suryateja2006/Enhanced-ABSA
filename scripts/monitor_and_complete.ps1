@@ -104,6 +104,6 @@ Write-Host ""
 Write-Host "Next Steps:" -ForegroundColor Yellow
 Write-Host "  1. Run Task 7 evaluation (hard-data, neutral-only, single/multi)"
 Write-Host "  2. Test inference: python predict.py --checkpoint outputs/best_model/laptop_3way/best_model.pt"
-Write-Host "  3. Launch demo: streamlit run app.py"
+Write-Host "  3. Launch website with python run.py web"
 Write-Host "  4. Review checkpoints: ls outputs/best_model/*/best_model.pt"
 Write-Host ""

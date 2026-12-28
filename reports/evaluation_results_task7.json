@@ -76,5 +76,33 @@
       "accuracy": 0.791907514450867,
       "num_examples": 346
     }
+  },
+  "laptop_3way": {
+    "dataset": "laptop_3way",
+    "checkpoint": "outputs/models/laptop_3way/best_model.pt",
+    "test_split": "datasets/semeval14/laptops/3way/Laptops_Test_Gold_3way",
+    "num_sentences": 411,
+    "overall": {
+      "accuracy": 0.4153605015673981,
+      "macro_f1": 0.30922226542497705,
+      "num_examples": 638,
+      "loss": 1.0923426639884244
+    },
+    "neutral_only": {
+      "accuracy": 0.03550295857988166,
+      "num_examples": 169
+    },
+    "single_vs_multi": {
+      "single": {
+        "accuracy": 0.39768339768339767,
+        "macro_f1": 0.31024459429321743,
+        "num_examples": 259
+      },
+      "multi": {
+        "accuracy": 0.42744063324538256,
+        "macro_f1": 0.3069912628110167,
+        "num_examples": 379
+      }
+    }
   }
 }

@@ -1,0 +1,500 @@
+{"sentence": "The keyboard was outstanding. For example, half the keys stopped responding.", "targets": [{"text": "keyboard", "start": 4, "end": 12, "label": 0}]}
+{"sentence": "Five stars for the keyboard; half the keys stopped responding.", "targets": [{"text": "keyboard", "start": 19, "end": 27, "label": 0}]}
+{"sentence": "What a triumph for the keyboard: half the keys stopped responding.", "targets": [{"text": "keyboard", "start": 23, "end": 31, "label": 0}]}
+{"sentence": "Clearly the keyboard deserves a trophy, considering half the keys stopped responding.", "targets": [{"text": "keyboard", "start": 12, "end": 20, "label": 0}]}
+{"sentence": "Just what I always wanted from the keyboard: half the keys stopped responding.", "targets": [{"text": "keyboard", "start": 35, "end": 43, "label": 0}]}
+{"sentence": "I'm so grateful for the keyboard. I mean, half the keys stopped responding.", "targets": [{"text": "keyboard", "start": 24, "end": 32, "label": 0}]}
+{"sentence": "Can't wait to recommend the keyboard now that half the keys stopped responding.", "targets": [{"text": "keyboard", "start": 28, "end": 36, "label": 0}]}
+{"sentence": "Apparently the keyboard is premium, which must explain why half the keys stopped responding.", "targets": [{"text": "keyboard", "start": 15, "end": 23, "label": 0}]}
+{"sentence": "The keyboard really exceeded expectations. Somehow half the keys stopped responding.", "targets": [{"text": "keyboard", "start": 4, "end": 12, "label": 0}]}
+{"sentence": "Nothing says quality keyboard like the fact that half the keys stopped responding.", "targets": [{"text": "keyboard", "start": 21, "end": 29, "label": 0}]}
+{"sentence": "The battery was outstanding. For example, it died halfway through the meeting.", "targets": [{"text": "battery", "start": 4, "end": 11, "label": 0}]}
+{"sentence": "Five stars for the battery; it died halfway through the meeting.", "targets": [{"text": "battery", "start": 19, "end": 26, "label": 0}]}
+{"sentence": "What a triumph for the battery: it died halfway through the meeting.", "targets": [{"text": "battery", "start": 23, "end": 30, "label": 0}]}
+{"sentence": "Clearly the battery deserves a trophy, considering it died halfway through the meeting.", "targets": [{"text": "battery", "start": 12, "end": 19, "label": 0}]}
+{"sentence": "Just what I always wanted from the battery: it died halfway through the meeting.", "targets": [{"text": "battery", "start": 35, "end": 42, "label": 0}]}
+{"sentence": "I'm so grateful for the battery. I mean, it died halfway through the meeting.", "targets": [{"text": "battery", "start": 24, "end": 31, "label": 0}]}
+{"sentence": "Can't wait to recommend the battery now that it died halfway through the meeting.", "targets": [{"text": "battery", "start": 28, "end": 35, "label": 0}]}
+{"sentence": "Apparently the battery is premium, which must explain why it died halfway through the meeting.", "targets": [{"text": "battery", "start": 15, "end": 22, "label": 0}]}
+{"sentence": "The battery really exceeded expectations. Somehow it died halfway through the meeting.", "targets": [{"text": "battery", "start": 4, "end": 11, "label": 0}]}
+{"sentence": "Nothing says quality battery like the fact that it died halfway through the meeting.", "targets": [{"text": "battery", "start": 21, "end": 28, "label": 0}]}
+{"sentence": "The screen was outstanding. For example, it flickered whenever I opened a document.", "targets": [{"text": "screen", "start": 4, "end": 10, "label": 0}]}
+{"sentence": "Five stars for the screen; it flickered whenever I opened a document.", "targets": [{"text": "screen", "start": 19, "end": 25, "label": 0}]}
+{"sentence": "What a triumph for the screen: it flickered whenever I opened a document.", "targets": [{"text": "screen", "start": 23, "end": 29, "label": 0}]}
+{"sentence": "Clearly the screen deserves a trophy, considering it flickered whenever I opened a document.", "targets": [{"text": "screen", "start": 12, "end": 18, "label": 0}]}
+{"sentence": "Just what I always wanted from the screen: it flickered whenever I opened a document.", "targets": [{"text": "screen", "start": 35, "end": 41, "label": 0}]}
+{"sentence": "I'm so grateful for the screen. I mean, it flickered whenever I opened a document.", "targets": [{"text": "screen", "start": 24, "end": 30, "label": 0}]}
+{"sentence": "Can't wait to recommend the screen now that it flickered whenever I opened a document.", "targets": [{"text": "screen", "start": 28, "end": 34, "label": 0}]}
+{"sentence": "Apparently the screen is premium, which must explain why it flickered whenever I opened a document.", "targets": [{"text": "screen", "start": 15, "end": 21, "label": 0}]}
+{"sentence": "The screen really exceeded expectations. Somehow it flickered whenever I opened a document.", "targets": [{"text": "screen", "start": 4, "end": 10, "label": 0}]}
+{"sentence": "Nothing says quality screen like the fact that it flickered whenever I opened a document.", "targets": [{"text": "screen", "start": 21, "end": 27, "label": 0}]}
+{"sentence": "The charger was outstanding. For example, it disconnected every time I moved the cable.", "targets": [{"text": "charger", "start": 4, "end": 11, "label": 0}]}
+{"sentence": "Five stars for the charger; it disconnected every time I moved the cable.", "targets": [{"text": "charger", "start": 19, "end": 26, "label": 0}]}
+{"sentence": "What a triumph for the charger: it disconnected every time I moved the cable.", "targets": [{"text": "charger", "start": 23, "end": 30, "label": 0}]}
+{"sentence": "Clearly the charger deserves a trophy, considering it disconnected every time I moved the cable.", "targets": [{"text": "charger", "start": 12, "end": 19, "label": 0}]}
+{"sentence": "Just what I always wanted from the charger: it disconnected every time I moved the cable.", "targets": [{"text": "charger", "start": 35, "end": 42, "label": 0}]}
+{"sentence": "I'm so grateful for the charger. I mean, it disconnected every time I moved the cable.", "targets": [{"text": "charger", "start": 24, "end": 31, "label": 0}]}
+{"sentence": "Can't wait to recommend the charger now that it disconnected every time I moved the cable.", "targets": [{"text": "charger", "start": 28, "end": 35, "label": 0}]}
+{"sentence": "Apparently the charger is premium, which must explain why it disconnected every time I moved the cable.", "targets": [{"text": "charger", "start": 15, "end": 22, "label": 0}]}
+{"sentence": "The charger really exceeded expectations. Somehow it disconnected every time I moved the cable.", "targets": [{"text": "charger", "start": 4, "end": 11, "label": 0}]}
+{"sentence": "Nothing says quality charger like the fact that it disconnected every time I moved the cable.", "targets": [{"text": "charger", "start": 21, "end": 28, "label": 0}]}
+{"sentence": "The trackpad was outstanding. For example, every touch registered as a double click.", "targets": [{"text": "trackpad", "start": 4, "end": 12, "label": 0}]}
+{"sentence": "Five stars for the trackpad; every touch registered as a double click.", "targets": [{"text": "trackpad", "start": 19, "end": 27, "label": 0}]}
+{"sentence": "What a triumph for the trackpad: every touch registered as a double click.", "targets": [{"text": "trackpad", "start": 23, "end": 31, "label": 0}]}
+{"sentence": "Clearly the trackpad deserves a trophy, considering every touch registered as a double click.", "targets": [{"text": "trackpad", "start": 12, "end": 20, "label": 0}]}
+{"sentence": "Just what I always wanted from the trackpad: every touch registered as a double click.", "targets": [{"text": "trackpad", "start": 35, "end": 43, "label": 0}]}
+{"sentence": "I'm so grateful for the trackpad. I mean, every touch registered as a double click.", "targets": [{"text": "trackpad", "start": 24, "end": 32, "label": 0}]}
+{"sentence": "Can't wait to recommend the trackpad now that every touch registered as a double click.", "targets": [{"text": "trackpad", "start": 28, "end": 36, "label": 0}]}
+{"sentence": "Apparently the trackpad is premium, which must explain why every touch registered as a double click.", "targets": [{"text": "trackpad", "start": 15, "end": 23, "label": 0}]}
+{"sentence": "The trackpad really exceeded expectations. Somehow every touch registered as a double click.", "targets": [{"text": "trackpad", "start": 4, "end": 12, "label": 0}]}
+{"sentence": "Nothing says quality trackpad like the fact that every touch registered as a double click.", "targets": [{"text": "trackpad", "start": 21, "end": 29, "label": 0}]}
+{"sentence": "The webcam was outstanding. For example, everyone could see me as a blur.", "targets": [{"text": "webcam", "start": 4, "end": 10, "label": 0}]}
+{"sentence": "Five stars for the webcam; everyone could see me as a blur.", "targets": [{"text": "webcam", "start": 19, "end": 25, "label": 0}]}
+{"sentence": "What a triumph for the webcam: everyone could see me as a blur.", "targets": [{"text": "webcam", "start": 23, "end": 29, "label": 0}]}
+{"sentence": "Clearly the webcam deserves a trophy, considering everyone could see me as a blur.", "targets": [{"text": "webcam", "start": 12, "end": 18, "label": 0}]}
+{"sentence": "Just what I always wanted from the webcam: everyone could see me as a blur.", "targets": [{"text": "webcam", "start": 35, "end": 41, "label": 0}]}
+{"sentence": "I'm so grateful for the webcam. I mean, everyone could see me as a blur.", "targets": [{"text": "webcam", "start": 24, "end": 30, "label": 0}]}
+{"sentence": "Can't wait to recommend the webcam now that everyone could see me as a blur.", "targets": [{"text": "webcam", "start": 28, "end": 34, "label": 0}]}
+{"sentence": "Apparently the webcam is premium, which must explain why everyone could see me as a blur.", "targets": [{"text": "webcam", "start": 15, "end": 21, "label": 0}]}
+{"sentence": "The webcam really exceeded expectations. Somehow everyone could see me as a blur.", "targets": [{"text": "webcam", "start": 4, "end": 10, "label": 0}]}
+{"sentence": "Nothing says quality webcam like the fact that everyone could see me as a blur.", "targets": [{"text": "webcam", "start": 21, "end": 27, "label": 0}]}
+{"sentence": "The speakers was outstanding. For example, dialogue sounded like it came from a tin can.", "targets": [{"text": "speakers", "start": 4, "end": 12, "label": 0}]}
+{"sentence": "Five stars for the speakers; dialogue sounded like it came from a tin can.", "targets": [{"text": "speakers", "start": 19, "end": 27, "label": 0}]}
+{"sentence": "What a triumph for the speakers: dialogue sounded like it came from a tin can.", "targets": [{"text": "speakers", "start": 23, "end": 31, "label": 0}]}
+{"sentence": "Clearly the speakers deserves a trophy, considering dialogue sounded like it came from a tin can.", "targets": [{"text": "speakers", "start": 12, "end": 20, "label": 0}]}
+{"sentence": "Just what I always wanted from the speakers: dialogue sounded like it came from a tin can.", "targets": [{"text": "speakers", "start": 35, "end": 43, "label": 0}]}
+{"sentence": "I'm so grateful for the speakers. I mean, dialogue sounded like it came from a tin can.", "targets": [{"text": "speakers", "start": 24, "end": 32, "label": 0}]}
+{"sentence": "Can't wait to recommend the speakers now that dialogue sounded like it came from a tin can.", "targets": [{"text": "speakers", "start": 28, "end": 36, "label": 0}]}
+{"sentence": "Apparently the speakers is premium, which must explain why dialogue sounded like it came from a tin can.", "targets": [{"text": "speakers", "start": 15, "end": 23, "label": 0}]}
+{"sentence": "The speakers really exceeded expectations. Somehow dialogue sounded like it came from a tin can.", "targets": [{"text": "speakers", "start": 4, "end": 12, "label": 0}]}
+{"sentence": "Nothing says quality speakers like the fact that dialogue sounded like it came from a tin can.", "targets": [{"text": "speakers", "start": 21, "end": 29, "label": 0}]}
+{"sentence": "The fan was outstanding. For example, it drowned out the call.", "targets": [{"text": "fan", "start": 4, "end": 7, "label": 0}]}
+{"sentence": "Five stars for the fan; it drowned out the call.", "targets": [{"text": "fan", "start": 19, "end": 22, "label": 0}]}
+{"sentence": "What a triumph for the fan: it drowned out the call.", "targets": [{"text": "fan", "start": 23, "end": 26, "label": 0}]}
+{"sentence": "Clearly the fan deserves a trophy, considering it drowned out the call.", "targets": [{"text": "fan", "start": 12, "end": 15, "label": 0}]}
+{"sentence": "Just what I always wanted from the fan: it drowned out the call.", "targets": [{"text": "fan", "start": 35, "end": 38, "label": 0}]}
+{"sentence": "I'm so grateful for the fan. I mean, it drowned out the call.", "targets": [{"text": "fan", "start": 24, "end": 27, "label": 0}]}
+{"sentence": "Can't wait to recommend the fan now that it drowned out the call.", "targets": [{"text": "fan", "start": 28, "end": 31, "label": 0}]}
+{"sentence": "Apparently the fan is premium, which must explain why it drowned out the call.", "targets": [{"text": "fan", "start": 15, "end": 18, "label": 0}]}
+{"sentence": "The fan really exceeded expectations. Somehow it drowned out the call.", "targets": [{"text": "fan", "start": 4, "end": 7, "label": 0}]}
+{"sentence": "Nothing says quality fan like the fact that it drowned out the call.", "targets": [{"text": "fan", "start": 21, "end": 24, "label": 0}]}
+{"sentence": "The hinge was outstanding. For example, it cracked on the second day.", "targets": [{"text": "hinge", "start": 4, "end": 9, "label": 0}]}
+{"sentence": "Five stars for the hinge; it cracked on the second day.", "targets": [{"text": "hinge", "start": 19, "end": 24, "label": 0}]}
+{"sentence": "What a triumph for the hinge: it cracked on the second day.", "targets": [{"text": "hinge", "start": 23, "end": 28, "label": 0}]}
+{"sentence": "Clearly the hinge deserves a trophy, considering it cracked on the second day.", "targets": [{"text": "hinge", "start": 12, "end": 17, "label": 0}]}
+{"sentence": "Just what I always wanted from the hinge: it cracked on the second day.", "targets": [{"text": "hinge", "start": 35, "end": 40, "label": 0}]}
+{"sentence": "I'm so grateful for the hinge. I mean, it cracked on the second day.", "targets": [{"text": "hinge", "start": 24, "end": 29, "label": 0}]}
+{"sentence": "Can't wait to recommend the hinge now that it cracked on the second day.", "targets": [{"text": "hinge", "start": 28, "end": 33, "label": 0}]}
+{"sentence": "Apparently the hinge is premium, which must explain why it cracked on the second day.", "targets": [{"text": "hinge", "start": 15, "end": 20, "label": 0}]}
+{"sentence": "The hinge really exceeded expectations. Somehow it cracked on the second day.", "targets": [{"text": "hinge", "start": 4, "end": 9, "label": 0}]}
+{"sentence": "Nothing says quality hinge like the fact that it cracked on the second day.", "targets": [{"text": "hinge", "start": 21, "end": 26, "label": 0}]}
+{"sentence": "The wireless adapter was outstanding. For example, it dropped the connection every minute.", "targets": [{"text": "wireless adapter", "start": 4, "end": 20, "label": 0}]}
+{"sentence": "Five stars for the wireless adapter; it dropped the connection every minute.", "targets": [{"text": "wireless adapter", "start": 19, "end": 35, "label": 0}]}
+{"sentence": "What a triumph for the wireless adapter: it dropped the connection every minute.", "targets": [{"text": "wireless adapter", "start": 23, "end": 39, "label": 0}]}
+{"sentence": "Clearly the wireless adapter deserves a trophy, considering it dropped the connection every minute.", "targets": [{"text": "wireless adapter", "start": 12, "end": 28, "label": 0}]}
+{"sentence": "Just what I always wanted from the wireless adapter: it dropped the connection every minute.", "targets": [{"text": "wireless adapter", "start": 35, "end": 51, "label": 0}]}
+{"sentence": "I'm so grateful for the wireless adapter. I mean, it dropped the connection every minute.", "targets": [{"text": "wireless adapter", "start": 24, "end": 40, "label": 0}]}
+{"sentence": "Can't wait to recommend the wireless adapter now that it dropped the connection every minute.", "targets": [{"text": "wireless adapter", "start": 28, "end": 44, "label": 0}]}
+{"sentence": "Apparently the wireless adapter is premium, which must explain why it dropped the connection every minute.", "targets": [{"text": "wireless adapter", "start": 15, "end": 31, "label": 0}]}
+{"sentence": "The wireless adapter really exceeded expectations. Somehow it dropped the connection every minute.", "targets": [{"text": "wireless adapter", "start": 4, "end": 20, "label": 0}]}
+{"sentence": "Nothing says quality wireless adapter like the fact that it dropped the connection every minute.", "targets": [{"text": "wireless adapter", "start": 21, "end": 37, "label": 0}]}
+{"sentence": "The microphone was outstanding. For example, it recorded everything except my voice.", "targets": [{"text": "microphone", "start": 4, "end": 14, "label": 0}]}
+{"sentence": "Five stars for the microphone; it recorded everything except my voice.", "targets": [{"text": "microphone", "start": 19, "end": 29, "label": 0}]}
+{"sentence": "What a triumph for the microphone: it recorded everything except my voice.", "targets": [{"text": "microphone", "start": 23, "end": 33, "label": 0}]}
+{"sentence": "Clearly the microphone deserves a trophy, considering it recorded everything except my voice.", "targets": [{"text": "microphone", "start": 12, "end": 22, "label": 0}]}
+{"sentence": "Just what I always wanted from the microphone: it recorded everything except my voice.", "targets": [{"text": "microphone", "start": 35, "end": 45, "label": 0}]}
+{"sentence": "I'm so grateful for the microphone. I mean, it recorded everything except my voice.", "targets": [{"text": "microphone", "start": 24, "end": 34, "label": 0}]}
+{"sentence": "Can't wait to recommend the microphone now that it recorded everything except my voice.", "targets": [{"text": "microphone", "start": 28, "end": 38, "label": 0}]}
+{"sentence": "Apparently the microphone is premium, which must explain why it recorded everything except my voice.", "targets": [{"text": "microphone", "start": 15, "end": 25, "label": 0}]}
+{"sentence": "The microphone really exceeded expectations. Somehow it recorded everything except my voice.", "targets": [{"text": "microphone", "start": 4, "end": 14, "label": 0}]}
+{"sentence": "Nothing says quality microphone like the fact that it recorded everything except my voice.", "targets": [{"text": "microphone", "start": 21, "end": 31, "label": 0}]}
+{"sentence": "The storage was outstanding. For example, it filled up after one update.", "targets": [{"text": "storage", "start": 4, "end": 11, "label": 0}]}
+{"sentence": "Five stars for the storage; it filled up after one update.", "targets": [{"text": "storage", "start": 19, "end": 26, "label": 0}]}
+{"sentence": "What a triumph for the storage: it filled up after one update.", "targets": [{"text": "storage", "start": 23, "end": 30, "label": 0}]}
+{"sentence": "Clearly the storage deserves a trophy, considering it filled up after one update.", "targets": [{"text": "storage", "start": 12, "end": 19, "label": 0}]}
+{"sentence": "Just what I always wanted from the storage: it filled up after one update.", "targets": [{"text": "storage", "start": 35, "end": 42, "label": 0}]}
+{"sentence": "I'm so grateful for the storage. I mean, it filled up after one update.", "targets": [{"text": "storage", "start": 24, "end": 31, "label": 0}]}
+{"sentence": "Can't wait to recommend the storage now that it filled up after one update.", "targets": [{"text": "storage", "start": 28, "end": 35, "label": 0}]}
+{"sentence": "Apparently the storage is premium, which must explain why it filled up after one update.", "targets": [{"text": "storage", "start": 15, "end": 22, "label": 0}]}
+{"sentence": "The storage really exceeded expectations. Somehow it filled up after one update.", "targets": [{"text": "storage", "start": 4, "end": 11, "label": 0}]}
+{"sentence": "Nothing says quality storage like the fact that it filled up after one update.", "targets": [{"text": "storage", "start": 21, "end": 28, "label": 0}]}
+{"sentence": "The touchscreen was outstanding. For example, it refused to register taps near the edges.", "targets": [{"text": "touchscreen", "start": 4, "end": 15, "label": 0}]}
+{"sentence": "Five stars for the touchscreen; it refused to register taps near the edges.", "targets": [{"text": "touchscreen", "start": 19, "end": 30, "label": 0}]}
+{"sentence": "What a triumph for the touchscreen: it refused to register taps near the edges.", "targets": [{"text": "touchscreen", "start": 23, "end": 34, "label": 0}]}
+{"sentence": "Clearly the touchscreen deserves a trophy, considering it refused to register taps near the edges.", "targets": [{"text": "touchscreen", "start": 12, "end": 23, "label": 0}]}
+{"sentence": "Just what I always wanted from the touchscreen: it refused to register taps near the edges.", "targets": [{"text": "touchscreen", "start": 35, "end": 46, "label": 0}]}
+{"sentence": "I'm so grateful for the touchscreen. I mean, it refused to register taps near the edges.", "targets": [{"text": "touchscreen", "start": 24, "end": 35, "label": 0}]}
+{"sentence": "Can't wait to recommend the touchscreen now that it refused to register taps near the edges.", "targets": [{"text": "touchscreen", "start": 28, "end": 39, "label": 0}]}
+{"sentence": "Apparently the touchscreen is premium, which must explain why it refused to register taps near the edges.", "targets": [{"text": "touchscreen", "start": 15, "end": 26, "label": 0}]}
+{"sentence": "The touchscreen really exceeded expectations. Somehow it refused to register taps near the edges.", "targets": [{"text": "touchscreen", "start": 4, "end": 15, "label": 0}]}
+{"sentence": "Nothing says quality touchscreen like the fact that it refused to register taps near the edges.", "targets": [{"text": "touchscreen", "start": 21, "end": 32, "label": 0}]}
+{"sentence": "The processor was outstanding. For example, it froze while opening a blank spreadsheet.", "targets": [{"text": "processor", "start": 4, "end": 13, "label": 0}]}
+{"sentence": "Five stars for the processor; it froze while opening a blank spreadsheet.", "targets": [{"text": "processor", "start": 19, "end": 28, "label": 0}]}
+{"sentence": "What a triumph for the processor: it froze while opening a blank spreadsheet.", "targets": [{"text": "processor", "start": 23, "end": 32, "label": 0}]}
+{"sentence": "Clearly the processor deserves a trophy, considering it froze while opening a blank spreadsheet.", "targets": [{"text": "processor", "start": 12, "end": 21, "label": 0}]}
+{"sentence": "Just what I always wanted from the processor: it froze while opening a blank spreadsheet.", "targets": [{"text": "processor", "start": 35, "end": 44, "label": 0}]}
+{"sentence": "I'm so grateful for the processor. I mean, it froze while opening a blank spreadsheet.", "targets": [{"text": "processor", "start": 24, "end": 33, "label": 0}]}
+{"sentence": "Can't wait to recommend the processor now that it froze while opening a blank spreadsheet.", "targets": [{"text": "processor", "start": 28, "end": 37, "label": 0}]}
+{"sentence": "Apparently the processor is premium, which must explain why it froze while opening a blank spreadsheet.", "targets": [{"text": "processor", "start": 15, "end": 24, "label": 0}]}
+{"sentence": "The processor really exceeded expectations. Somehow it froze while opening a blank spreadsheet.", "targets": [{"text": "processor", "start": 4, "end": 13, "label": 0}]}
+{"sentence": "Nothing says quality processor like the fact that it froze while opening a blank spreadsheet.", "targets": [{"text": "processor", "start": 21, "end": 30, "label": 0}]}
+{"sentence": "The restaurant service was outstanding. For example, we waited an hour for water.", "targets": [{"text": "restaurant service", "start": 4, "end": 22, "label": 0}]}
+{"sentence": "Five stars for the restaurant service; we waited an hour for water.", "targets": [{"text": "restaurant service", "start": 19, "end": 37, "label": 0}]}
+{"sentence": "What a triumph for the restaurant service: we waited an hour for water.", "targets": [{"text": "restaurant service", "start": 23, "end": 41, "label": 0}]}
+{"sentence": "Clearly the restaurant service deserves a trophy, considering we waited an hour for water.", "targets": [{"text": "restaurant service", "start": 12, "end": 30, "label": 0}]}
+{"sentence": "Just what I always wanted from the restaurant service: we waited an hour for water.", "targets": [{"text": "restaurant service", "start": 35, "end": 53, "label": 0}]}
+{"sentence": "I'm so grateful for the restaurant service. I mean, we waited an hour for water.", "targets": [{"text": "restaurant service", "start": 24, "end": 42, "label": 0}]}
+{"sentence": "Can't wait to recommend the restaurant service now that we waited an hour for water.", "targets": [{"text": "restaurant service", "start": 28, "end": 46, "label": 0}]}
+{"sentence": "Apparently the restaurant service is premium, which must explain why we waited an hour for water.", "targets": [{"text": "restaurant service", "start": 15, "end": 33, "label": 0}]}
+{"sentence": "The restaurant service really exceeded expectations. Somehow we waited an hour for water.", "targets": [{"text": "restaurant service", "start": 4, "end": 22, "label": 0}]}
+{"sentence": "Nothing says quality restaurant service like the fact that we waited an hour for water.", "targets": [{"text": "restaurant service", "start": 21, "end": 39, "label": 0}]}
+{"sentence": "The coffee was outstanding. For example, it arrived colder than the water.", "targets": [{"text": "coffee", "start": 4, "end": 10, "label": 0}]}
+{"sentence": "Five stars for the coffee; it arrived colder than the water.", "targets": [{"text": "coffee", "start": 19, "end": 25, "label": 0}]}
+{"sentence": "What a triumph for the coffee: it arrived colder than the water.", "targets": [{"text": "coffee", "start": 23, "end": 29, "label": 0}]}
+{"sentence": "Clearly the coffee deserves a trophy, considering it arrived colder than the water.", "targets": [{"text": "coffee", "start": 12, "end": 18, "label": 0}]}
+{"sentence": "Just what I always wanted from the coffee: it arrived colder than the water.", "targets": [{"text": "coffee", "start": 35, "end": 41, "label": 0}]}
+{"sentence": "I'm so grateful for the coffee. I mean, it arrived colder than the water.", "targets": [{"text": "coffee", "start": 24, "end": 30, "label": 0}]}
+{"sentence": "Can't wait to recommend the coffee now that it arrived colder than the water.", "targets": [{"text": "coffee", "start": 28, "end": 34, "label": 0}]}
+{"sentence": "Apparently the coffee is premium, which must explain why it arrived colder than the water.", "targets": [{"text": "coffee", "start": 15, "end": 21, "label": 0}]}
+{"sentence": "The coffee really exceeded expectations. Somehow it arrived colder than the water.", "targets": [{"text": "coffee", "start": 4, "end": 10, "label": 0}]}
+{"sentence": "Nothing says quality coffee like the fact that it arrived colder than the water.", "targets": [{"text": "coffee", "start": 21, "end": 27, "label": 0}]}
+{"sentence": "The pizza was outstanding. For example, the center was still frozen.", "targets": [{"text": "pizza", "start": 4, "end": 9, "label": 0}]}
+{"sentence": "Five stars for the pizza; the center was still frozen.", "targets": [{"text": "pizza", "start": 19, "end": 24, "label": 0}]}
+{"sentence": "What a triumph for the pizza: the center was still frozen.", "targets": [{"text": "pizza", "start": 23, "end": 28, "label": 0}]}
+{"sentence": "Clearly the pizza deserves a trophy, considering the center was still frozen.", "targets": [{"text": "pizza", "start": 12, "end": 17, "label": 0}]}
+{"sentence": "Just what I always wanted from the pizza: the center was still frozen.", "targets": [{"text": "pizza", "start": 35, "end": 40, "label": 0}]}
+{"sentence": "I'm so grateful for the pizza. I mean, the center was still frozen.", "targets": [{"text": "pizza", "start": 24, "end": 29, "label": 0}]}
+{"sentence": "Can't wait to recommend the pizza now that the center was still frozen.", "targets": [{"text": "pizza", "start": 28, "end": 33, "label": 0}]}
+{"sentence": "Apparently the pizza is premium, which must explain why the center was still frozen.", "targets": [{"text": "pizza", "start": 15, "end": 20, "label": 0}]}
+{"sentence": "The pizza really exceeded expectations. Somehow the center was still frozen.", "targets": [{"text": "pizza", "start": 4, "end": 9, "label": 0}]}
+{"sentence": "Nothing says quality pizza like the fact that the center was still frozen.", "targets": [{"text": "pizza", "start": 21, "end": 26, "label": 0}]}
+{"sentence": "The soup was outstanding. For example, it tasted like warm dishwater.", "targets": [{"text": "soup", "start": 4, "end": 8, "label": 0}]}
+{"sentence": "Five stars for the soup; it tasted like warm dishwater.", "targets": [{"text": "soup", "start": 19, "end": 23, "label": 0}]}
+{"sentence": "What a triumph for the soup: it tasted like warm dishwater.", "targets": [{"text": "soup", "start": 23, "end": 27, "label": 0}]}
+{"sentence": "Clearly the soup deserves a trophy, considering it tasted like warm dishwater.", "targets": [{"text": "soup", "start": 12, "end": 16, "label": 0}]}
+{"sentence": "Just what I always wanted from the soup: it tasted like warm dishwater.", "targets": [{"text": "soup", "start": 35, "end": 39, "label": 0}]}
+{"sentence": "I'm so grateful for the soup. I mean, it tasted like warm dishwater.", "targets": [{"text": "soup", "start": 24, "end": 28, "label": 0}]}
+{"sentence": "Can't wait to recommend the soup now that it tasted like warm dishwater.", "targets": [{"text": "soup", "start": 28, "end": 32, "label": 0}]}
+{"sentence": "Apparently the soup is premium, which must explain why it tasted like warm dishwater.", "targets": [{"text": "soup", "start": 15, "end": 19, "label": 0}]}
+{"sentence": "The soup really exceeded expectations. Somehow it tasted like warm dishwater.", "targets": [{"text": "soup", "start": 4, "end": 8, "label": 0}]}
+{"sentence": "Nothing says quality soup like the fact that it tasted like warm dishwater.", "targets": [{"text": "soup", "start": 21, "end": 25, "label": 0}]}
+{"sentence": "The dessert was outstanding. For example, it was stale enough to crunch.", "targets": [{"text": "dessert", "start": 4, "end": 11, "label": 0}]}
+{"sentence": "Five stars for the dessert; it was stale enough to crunch.", "targets": [{"text": "dessert", "start": 19, "end": 26, "label": 0}]}
+{"sentence": "What a triumph for the dessert: it was stale enough to crunch.", "targets": [{"text": "dessert", "start": 23, "end": 30, "label": 0}]}
+{"sentence": "Clearly the dessert deserves a trophy, considering it was stale enough to crunch.", "targets": [{"text": "dessert", "start": 12, "end": 19, "label": 0}]}
+{"sentence": "Just what I always wanted from the dessert: it was stale enough to crunch.", "targets": [{"text": "dessert", "start": 35, "end": 42, "label": 0}]}
+{"sentence": "I'm so grateful for the dessert. I mean, it was stale enough to crunch.", "targets": [{"text": "dessert", "start": 24, "end": 31, "label": 0}]}
+{"sentence": "Can't wait to recommend the dessert now that it was stale enough to crunch.", "targets": [{"text": "dessert", "start": 28, "end": 35, "label": 0}]}
+{"sentence": "Apparently the dessert is premium, which must explain why it was stale enough to crunch.", "targets": [{"text": "dessert", "start": 15, "end": 22, "label": 0}]}
+{"sentence": "The dessert really exceeded expectations. Somehow it was stale enough to crunch.", "targets": [{"text": "dessert", "start": 4, "end": 11, "label": 0}]}
+{"sentence": "Nothing says quality dessert like the fact that it was stale enough to crunch.", "targets": [{"text": "dessert", "start": 21, "end": 28, "label": 0}]}
+{"sentence": "The salad was outstanding. For example, the lettuce was brown and soggy.", "targets": [{"text": "salad", "start": 4, "end": 9, "label": 0}]}
+{"sentence": "Five stars for the salad; the lettuce was brown and soggy.", "targets": [{"text": "salad", "start": 19, "end": 24, "label": 0}]}
+{"sentence": "What a triumph for the salad: the lettuce was brown and soggy.", "targets": [{"text": "salad", "start": 23, "end": 28, "label": 0}]}
+{"sentence": "Clearly the salad deserves a trophy, considering the lettuce was brown and soggy.", "targets": [{"text": "salad", "start": 12, "end": 17, "label": 0}]}
+{"sentence": "Just what I always wanted from the salad: the lettuce was brown and soggy.", "targets": [{"text": "salad", "start": 35, "end": 40, "label": 0}]}
+{"sentence": "I'm so grateful for the salad. I mean, the lettuce was brown and soggy.", "targets": [{"text": "salad", "start": 24, "end": 29, "label": 0}]}
+{"sentence": "Can't wait to recommend the salad now that the lettuce was brown and soggy.", "targets": [{"text": "salad", "start": 28, "end": 33, "label": 0}]}
+{"sentence": "Apparently the salad is premium, which must explain why the lettuce was brown and soggy.", "targets": [{"text": "salad", "start": 15, "end": 20, "label": 0}]}
+{"sentence": "The salad really exceeded expectations. Somehow the lettuce was brown and soggy.", "targets": [{"text": "salad", "start": 4, "end": 9, "label": 0}]}
+{"sentence": "Nothing says quality salad like the fact that the lettuce was brown and soggy.", "targets": [{"text": "salad", "start": 21, "end": 26, "label": 0}]}
+{"sentence": "The steak was outstanding. For example, I needed a saw to cut it.", "targets": [{"text": "steak", "start": 4, "end": 9, "label": 0}]}
+{"sentence": "Five stars for the steak; I needed a saw to cut it.", "targets": [{"text": "steak", "start": 19, "end": 24, "label": 0}]}
+{"sentence": "What a triumph for the steak: I needed a saw to cut it.", "targets": [{"text": "steak", "start": 23, "end": 28, "label": 0}]}
+{"sentence": "Clearly the steak deserves a trophy, considering I needed a saw to cut it.", "targets": [{"text": "steak", "start": 12, "end": 17, "label": 0}]}
+{"sentence": "Just what I always wanted from the steak: I needed a saw to cut it.", "targets": [{"text": "steak", "start": 35, "end": 40, "label": 0}]}
+{"sentence": "I'm so grateful for the steak. I mean, I needed a saw to cut it.", "targets": [{"text": "steak", "start": 24, "end": 29, "label": 0}]}
+{"sentence": "Can't wait to recommend the steak now that I needed a saw to cut it.", "targets": [{"text": "steak", "start": 28, "end": 33, "label": 0}]}
+{"sentence": "Apparently the steak is premium, which must explain why I needed a saw to cut it.", "targets": [{"text": "steak", "start": 15, "end": 20, "label": 0}]}
+{"sentence": "The steak really exceeded expectations. Somehow I needed a saw to cut it.", "targets": [{"text": "steak", "start": 4, "end": 9, "label": 0}]}
+{"sentence": "Nothing says quality steak like the fact that I needed a saw to cut it.", "targets": [{"text": "steak", "start": 21, "end": 26, "label": 0}]}
+{"sentence": "The noodles was outstanding. For example, they were swimming in oil.", "targets": [{"text": "noodles", "start": 4, "end": 11, "label": 0}]}
+{"sentence": "Five stars for the noodles; they were swimming in oil.", "targets": [{"text": "noodles", "start": 19, "end": 26, "label": 0}]}
+{"sentence": "What a triumph for the noodles: they were swimming in oil.", "targets": [{"text": "noodles", "start": 23, "end": 30, "label": 0}]}
+{"sentence": "Clearly the noodles deserves a trophy, considering they were swimming in oil.", "targets": [{"text": "noodles", "start": 12, "end": 19, "label": 0}]}
+{"sentence": "Just what I always wanted from the noodles: they were swimming in oil.", "targets": [{"text": "noodles", "start": 35, "end": 42, "label": 0}]}
+{"sentence": "I'm so grateful for the noodles. I mean, they were swimming in oil.", "targets": [{"text": "noodles", "start": 24, "end": 31, "label": 0}]}
+{"sentence": "Can't wait to recommend the noodles now that they were swimming in oil.", "targets": [{"text": "noodles", "start": 28, "end": 35, "label": 0}]}
+{"sentence": "Apparently the noodles is premium, which must explain why they were swimming in oil.", "targets": [{"text": "noodles", "start": 15, "end": 22, "label": 0}]}
+{"sentence": "The noodles really exceeded expectations. Somehow they were swimming in oil.", "targets": [{"text": "noodles", "start": 4, "end": 11, "label": 0}]}
+{"sentence": "Nothing says quality noodles like the fact that they were swimming in oil.", "targets": [{"text": "noodles", "start": 21, "end": 28, "label": 0}]}
+{"sentence": "The reservation was outstanding. For example, they gave our table away before we arrived.", "targets": [{"text": "reservation", "start": 4, "end": 15, "label": 0}]}
+{"sentence": "Five stars for the reservation; they gave our table away before we arrived.", "targets": [{"text": "reservation", "start": 19, "end": 30, "label": 0}]}
+{"sentence": "What a triumph for the reservation: they gave our table away before we arrived.", "targets": [{"text": "reservation", "start": 23, "end": 34, "label": 0}]}
+{"sentence": "Clearly the reservation deserves a trophy, considering they gave our table away before we arrived.", "targets": [{"text": "reservation", "start": 12, "end": 23, "label": 0}]}
+{"sentence": "Just what I always wanted from the reservation: they gave our table away before we arrived.", "targets": [{"text": "reservation", "start": 35, "end": 46, "label": 0}]}
+{"sentence": "I'm so grateful for the reservation. I mean, they gave our table away before we arrived.", "targets": [{"text": "reservation", "start": 24, "end": 35, "label": 0}]}
+{"sentence": "Can't wait to recommend the reservation now that they gave our table away before we arrived.", "targets": [{"text": "reservation", "start": 28, "end": 39, "label": 0}]}
+{"sentence": "Apparently the reservation is premium, which must explain why they gave our table away before we arrived.", "targets": [{"text": "reservation", "start": 15, "end": 26, "label": 0}]}
+{"sentence": "The reservation really exceeded expectations. Somehow they gave our table away before we arrived.", "targets": [{"text": "reservation", "start": 4, "end": 15, "label": 0}]}
+{"sentence": "Nothing says quality reservation like the fact that they gave our table away before we arrived.", "targets": [{"text": "reservation", "start": 21, "end": 32, "label": 0}]}
+{"sentence": "The takeout was outstanding. For example, a whole entree was missing.", "targets": [{"text": "takeout", "start": 4, "end": 11, "label": 0}]}
+{"sentence": "Five stars for the takeout; a whole entree was missing.", "targets": [{"text": "takeout", "start": 19, "end": 26, "label": 0}]}
+{"sentence": "What a triumph for the takeout: a whole entree was missing.", "targets": [{"text": "takeout", "start": 23, "end": 30, "label": 0}]}
+{"sentence": "Clearly the takeout deserves a trophy, considering a whole entree was missing.", "targets": [{"text": "takeout", "start": 12, "end": 19, "label": 0}]}
+{"sentence": "Just what I always wanted from the takeout: a whole entree was missing.", "targets": [{"text": "takeout", "start": 35, "end": 42, "label": 0}]}
+{"sentence": "I'm so grateful for the takeout. I mean, a whole entree was missing.", "targets": [{"text": "takeout", "start": 24, "end": 31, "label": 0}]}
+{"sentence": "Can't wait to recommend the takeout now that a whole entree was missing.", "targets": [{"text": "takeout", "start": 28, "end": 35, "label": 0}]}
+{"sentence": "Apparently the takeout is premium, which must explain why a whole entree was missing.", "targets": [{"text": "takeout", "start": 15, "end": 22, "label": 0}]}
+{"sentence": "The takeout really exceeded expectations. Somehow a whole entree was missing.", "targets": [{"text": "takeout", "start": 4, "end": 11, "label": 0}]}
+{"sentence": "Nothing says quality takeout like the fact that a whole entree was missing.", "targets": [{"text": "takeout", "start": 21, "end": 28, "label": 0}]}
+{"sentence": "The menu was outstanding. For example, none of the listed prices were correct.", "targets": [{"text": "menu", "start": 4, "end": 8, "label": 0}]}
+{"sentence": "Five stars for the menu; none of the listed prices were correct.", "targets": [{"text": "menu", "start": 19, "end": 23, "label": 0}]}
+{"sentence": "What a triumph for the menu: none of the listed prices were correct.", "targets": [{"text": "menu", "start": 23, "end": 27, "label": 0}]}
+{"sentence": "Clearly the menu deserves a trophy, considering none of the listed prices were correct.", "targets": [{"text": "menu", "start": 12, "end": 16, "label": 0}]}
+{"sentence": "Just what I always wanted from the menu: none of the listed prices were correct.", "targets": [{"text": "menu", "start": 35, "end": 39, "label": 0}]}
+{"sentence": "I'm so grateful for the menu. I mean, none of the listed prices were correct.", "targets": [{"text": "menu", "start": 24, "end": 28, "label": 0}]}
+{"sentence": "Can't wait to recommend the menu now that none of the listed prices were correct.", "targets": [{"text": "menu", "start": 28, "end": 32, "label": 0}]}
+{"sentence": "Apparently the menu is premium, which must explain why none of the listed prices were correct.", "targets": [{"text": "menu", "start": 15, "end": 19, "label": 0}]}
+{"sentence": "The menu really exceeded expectations. Somehow none of the listed prices were correct.", "targets": [{"text": "menu", "start": 4, "end": 8, "label": 0}]}
+{"sentence": "Nothing says quality menu like the fact that none of the listed prices were correct.", "targets": [{"text": "menu", "start": 21, "end": 25, "label": 0}]}
+{"sentence": "The dining room was outstanding. For example, the music made it impossible to talk.", "targets": [{"text": "dining room", "start": 4, "end": 15, "label": 0}]}
+{"sentence": "Five stars for the dining room; the music made it impossible to talk.", "targets": [{"text": "dining room", "start": 19, "end": 30, "label": 0}]}
+{"sentence": "What a triumph for the dining room: the music made it impossible to talk.", "targets": [{"text": "dining room", "start": 23, "end": 34, "label": 0}]}
+{"sentence": "Clearly the dining room deserves a trophy, considering the music made it impossible to talk.", "targets": [{"text": "dining room", "start": 12, "end": 23, "label": 0}]}
+{"sentence": "Just what I always wanted from the dining room: the music made it impossible to talk.", "targets": [{"text": "dining room", "start": 35, "end": 46, "label": 0}]}
+{"sentence": "I'm so grateful for the dining room. I mean, the music made it impossible to talk.", "targets": [{"text": "dining room", "start": 24, "end": 35, "label": 0}]}
+{"sentence": "Can't wait to recommend the dining room now that the music made it impossible to talk.", "targets": [{"text": "dining room", "start": 28, "end": 39, "label": 0}]}
+{"sentence": "Apparently the dining room is premium, which must explain why the music made it impossible to talk.", "targets": [{"text": "dining room", "start": 15, "end": 26, "label": 0}]}
+{"sentence": "The dining room really exceeded expectations. Somehow the music made it impossible to talk.", "targets": [{"text": "dining room", "start": 4, "end": 15, "label": 0}]}
+{"sentence": "Nothing says quality dining room like the fact that the music made it impossible to talk.", "targets": [{"text": "dining room", "start": 21, "end": 32, "label": 0}]}
+{"sentence": "The bathroom was outstanding. For example, it had no soap or running water.", "targets": [{"text": "bathroom", "start": 4, "end": 12, "label": 0}]}
+{"sentence": "Five stars for the bathroom; it had no soap or running water.", "targets": [{"text": "bathroom", "start": 19, "end": 27, "label": 0}]}
+{"sentence": "What a triumph for the bathroom: it had no soap or running water.", "targets": [{"text": "bathroom", "start": 23, "end": 31, "label": 0}]}
+{"sentence": "Clearly the bathroom deserves a trophy, considering it had no soap or running water.", "targets": [{"text": "bathroom", "start": 12, "end": 20, "label": 0}]}
+{"sentence": "Just what I always wanted from the bathroom: it had no soap or running water.", "targets": [{"text": "bathroom", "start": 35, "end": 43, "label": 0}]}
+{"sentence": "I'm so grateful for the bathroom. I mean, it had no soap or running water.", "targets": [{"text": "bathroom", "start": 24, "end": 32, "label": 0}]}
+{"sentence": "Can't wait to recommend the bathroom now that it had no soap or running water.", "targets": [{"text": "bathroom", "start": 28, "end": 36, "label": 0}]}
+{"sentence": "Apparently the bathroom is premium, which must explain why it had no soap or running water.", "targets": [{"text": "bathroom", "start": 15, "end": 23, "label": 0}]}
+{"sentence": "The bathroom really exceeded expectations. Somehow it had no soap or running water.", "targets": [{"text": "bathroom", "start": 4, "end": 12, "label": 0}]}
+{"sentence": "Nothing says quality bathroom like the fact that it had no soap or running water.", "targets": [{"text": "bathroom", "start": 21, "end": 29, "label": 0}]}
+{"sentence": "The delivery was outstanding. For example, it turned up after everyone had gone home.", "targets": [{"text": "delivery", "start": 4, "end": 12, "label": 0}]}
+{"sentence": "Five stars for the delivery; it turned up after everyone had gone home.", "targets": [{"text": "delivery", "start": 19, "end": 27, "label": 0}]}
+{"sentence": "What a triumph for the delivery: it turned up after everyone had gone home.", "targets": [{"text": "delivery", "start": 23, "end": 31, "label": 0}]}
+{"sentence": "Clearly the delivery deserves a trophy, considering it turned up after everyone had gone home.", "targets": [{"text": "delivery", "start": 12, "end": 20, "label": 0}]}
+{"sentence": "Just what I always wanted from the delivery: it turned up after everyone had gone home.", "targets": [{"text": "delivery", "start": 35, "end": 43, "label": 0}]}
+{"sentence": "I'm so grateful for the delivery. I mean, it turned up after everyone had gone home.", "targets": [{"text": "delivery", "start": 24, "end": 32, "label": 0}]}
+{"sentence": "Can't wait to recommend the delivery now that it turned up after everyone had gone home.", "targets": [{"text": "delivery", "start": 28, "end": 36, "label": 0}]}
+{"sentence": "Apparently the delivery is premium, which must explain why it turned up after everyone had gone home.", "targets": [{"text": "delivery", "start": 15, "end": 23, "label": 0}]}
+{"sentence": "The delivery really exceeded expectations. Somehow it turned up after everyone had gone home.", "targets": [{"text": "delivery", "start": 4, "end": 12, "label": 0}]}
+{"sentence": "Nothing says quality delivery like the fact that it turned up after everyone had gone home.", "targets": [{"text": "delivery", "start": 21, "end": 29, "label": 0}]}
+{"sentence": "The search was outstanding. For example, it returned zero results for an exact match.", "targets": [{"text": "search", "start": 4, "end": 10, "label": 0}]}
+{"sentence": "Five stars for the search; it returned zero results for an exact match.", "targets": [{"text": "search", "start": 19, "end": 25, "label": 0}]}
+{"sentence": "What a triumph for the search: it returned zero results for an exact match.", "targets": [{"text": "search", "start": 23, "end": 29, "label": 0}]}
+{"sentence": "Clearly the search deserves a trophy, considering it returned zero results for an exact match.", "targets": [{"text": "search", "start": 12, "end": 18, "label": 0}]}
+{"sentence": "Just what I always wanted from the search: it returned zero results for an exact match.", "targets": [{"text": "search", "start": 35, "end": 41, "label": 0}]}
+{"sentence": "I'm so grateful for the search. I mean, it returned zero results for an exact match.", "targets": [{"text": "search", "start": 24, "end": 30, "label": 0}]}
+{"sentence": "Can't wait to recommend the search now that it returned zero results for an exact match.", "targets": [{"text": "search", "start": 28, "end": 34, "label": 0}]}
+{"sentence": "Apparently the search is premium, which must explain why it returned zero results for an exact match.", "targets": [{"text": "search", "start": 15, "end": 21, "label": 0}]}
+{"sentence": "The search really exceeded expectations. Somehow it returned zero results for an exact match.", "targets": [{"text": "search", "start": 4, "end": 10, "label": 0}]}
+{"sentence": "Nothing says quality search like the fact that it returned zero results for an exact match.", "targets": [{"text": "search", "start": 21, "end": 27, "label": 0}]}
+{"sentence": "The update was outstanding. For example, it deleted my saved preferences.", "targets": [{"text": "update", "start": 4, "end": 10, "label": 0}]}
+{"sentence": "Five stars for the update; it deleted my saved preferences.", "targets": [{"text": "update", "start": 19, "end": 25, "label": 0}]}
+{"sentence": "What a triumph for the update: it deleted my saved preferences.", "targets": [{"text": "update", "start": 23, "end": 29, "label": 0}]}
+{"sentence": "Clearly the update deserves a trophy, considering it deleted my saved preferences.", "targets": [{"text": "update", "start": 12, "end": 18, "label": 0}]}
+{"sentence": "Just what I always wanted from the update: it deleted my saved preferences.", "targets": [{"text": "update", "start": 35, "end": 41, "label": 0}]}
+{"sentence": "I'm so grateful for the update. I mean, it deleted my saved preferences.", "targets": [{"text": "update", "start": 24, "end": 30, "label": 0}]}
+{"sentence": "Can't wait to recommend the update now that it deleted my saved preferences.", "targets": [{"text": "update", "start": 28, "end": 34, "label": 0}]}
+{"sentence": "Apparently the update is premium, which must explain why it deleted my saved preferences.", "targets": [{"text": "update", "start": 15, "end": 21, "label": 0}]}
+{"sentence": "The update really exceeded expectations. Somehow it deleted my saved preferences.", "targets": [{"text": "update", "start": 4, "end": 10, "label": 0}]}
+{"sentence": "Nothing says quality update like the fact that it deleted my saved preferences.", "targets": [{"text": "update", "start": 21, "end": 27, "label": 0}]}
+{"sentence": "The notifications was outstanding. For example, they woke me up six times.", "targets": [{"text": "notifications", "start": 4, "end": 17, "label": 0}]}
+{"sentence": "Five stars for the notifications; they woke me up six times.", "targets": [{"text": "notifications", "start": 19, "end": 32, "label": 0}]}
+{"sentence": "What a triumph for the notifications: they woke me up six times.", "targets": [{"text": "notifications", "start": 23, "end": 36, "label": 0}]}
+{"sentence": "Clearly the notifications deserves a trophy, considering they woke me up six times.", "targets": [{"text": "notifications", "start": 12, "end": 25, "label": 0}]}
+{"sentence": "Just what I always wanted from the notifications: they woke me up six times.", "targets": [{"text": "notifications", "start": 35, "end": 48, "label": 0}]}
+{"sentence": "I'm so grateful for the notifications. I mean, they woke me up six times.", "targets": [{"text": "notifications", "start": 24, "end": 37, "label": 0}]}
+{"sentence": "Can't wait to recommend the notifications now that they woke me up six times.", "targets": [{"text": "notifications", "start": 28, "end": 41, "label": 0}]}
+{"sentence": "Apparently the notifications is premium, which must explain why they woke me up six times.", "targets": [{"text": "notifications", "start": 15, "end": 28, "label": 0}]}
+{"sentence": "The notifications really exceeded expectations. Somehow they woke me up six times.", "targets": [{"text": "notifications", "start": 4, "end": 17, "label": 0}]}
+{"sentence": "Nothing says quality notifications like the fact that they woke me up six times.", "targets": [{"text": "notifications", "start": 21, "end": 34, "label": 0}]}
+{"sentence": "The sign-in was outstanding. For example, it locked me out after a correct password.", "targets": [{"text": "sign-in", "start": 4, "end": 11, "label": 0}]}
+{"sentence": "Five stars for the sign-in; it locked me out after a correct password.", "targets": [{"text": "sign-in", "start": 19, "end": 26, "label": 0}]}
+{"sentence": "What a triumph for the sign-in: it locked me out after a correct password.", "targets": [{"text": "sign-in", "start": 23, "end": 30, "label": 0}]}
+{"sentence": "Clearly the sign-in deserves a trophy, considering it locked me out after a correct password.", "targets": [{"text": "sign-in", "start": 12, "end": 19, "label": 0}]}
+{"sentence": "Just what I always wanted from the sign-in: it locked me out after a correct password.", "targets": [{"text": "sign-in", "start": 35, "end": 42, "label": 0}]}
+{"sentence": "I'm so grateful for the sign-in. I mean, it locked me out after a correct password.", "targets": [{"text": "sign-in", "start": 24, "end": 31, "label": 0}]}
+{"sentence": "Can't wait to recommend the sign-in now that it locked me out after a correct password.", "targets": [{"text": "sign-in", "start": 28, "end": 35, "label": 0}]}
+{"sentence": "Apparently the sign-in is premium, which must explain why it locked me out after a correct password.", "targets": [{"text": "sign-in", "start": 15, "end": 22, "label": 0}]}
+{"sentence": "The sign-in really exceeded expectations. Somehow it locked me out after a correct password.", "targets": [{"text": "sign-in", "start": 4, "end": 11, "label": 0}]}
+{"sentence": "Nothing says quality sign-in like the fact that it locked me out after a correct password.", "targets": [{"text": "sign-in", "start": 21, "end": 28, "label": 0}]}
+{"sentence": "The help desk was outstanding. For example, they closed the ticket without reading it.", "targets": [{"text": "help desk", "start": 4, "end": 13, "label": 0}]}
+{"sentence": "Five stars for the help desk; they closed the ticket without reading it.", "targets": [{"text": "help desk", "start": 19, "end": 28, "label": 0}]}
+{"sentence": "What a triumph for the help desk: they closed the ticket without reading it.", "targets": [{"text": "help desk", "start": 23, "end": 32, "label": 0}]}
+{"sentence": "Clearly the help desk deserves a trophy, considering they closed the ticket without reading it.", "targets": [{"text": "help desk", "start": 12, "end": 21, "label": 0}]}
+{"sentence": "Just what I always wanted from the help desk: they closed the ticket without reading it.", "targets": [{"text": "help desk", "start": 35, "end": 44, "label": 0}]}
+{"sentence": "I'm so grateful for the help desk. I mean, they closed the ticket without reading it.", "targets": [{"text": "help desk", "start": 24, "end": 33, "label": 0}]}
+{"sentence": "Can't wait to recommend the help desk now that they closed the ticket without reading it.", "targets": [{"text": "help desk", "start": 28, "end": 37, "label": 0}]}
+{"sentence": "Apparently the help desk is premium, which must explain why they closed the ticket without reading it.", "targets": [{"text": "help desk", "start": 15, "end": 24, "label": 0}]}
+{"sentence": "The help desk really exceeded expectations. Somehow they closed the ticket without reading it.", "targets": [{"text": "help desk", "start": 4, "end": 13, "label": 0}]}
+{"sentence": "Nothing says quality help desk like the fact that they closed the ticket without reading it.", "targets": [{"text": "help desk", "start": 21, "end": 30, "label": 0}]}
+{"sentence": "The checkout was outstanding. For example, it charged my card twice.", "targets": [{"text": "checkout", "start": 4, "end": 12, "label": 0}]}
+{"sentence": "Five stars for the checkout; it charged my card twice.", "targets": [{"text": "checkout", "start": 19, "end": 27, "label": 0}]}
+{"sentence": "What a triumph for the checkout: it charged my card twice.", "targets": [{"text": "checkout", "start": 23, "end": 31, "label": 0}]}
+{"sentence": "Clearly the checkout deserves a trophy, considering it charged my card twice.", "targets": [{"text": "checkout", "start": 12, "end": 20, "label": 0}]}
+{"sentence": "Just what I always wanted from the checkout: it charged my card twice.", "targets": [{"text": "checkout", "start": 35, "end": 43, "label": 0}]}
+{"sentence": "I'm so grateful for the checkout. I mean, it charged my card twice.", "targets": [{"text": "checkout", "start": 24, "end": 32, "label": 0}]}
+{"sentence": "Can't wait to recommend the checkout now that it charged my card twice.", "targets": [{"text": "checkout", "start": 28, "end": 36, "label": 0}]}
+{"sentence": "Apparently the checkout is premium, which must explain why it charged my card twice.", "targets": [{"text": "checkout", "start": 15, "end": 23, "label": 0}]}
+{"sentence": "The checkout really exceeded expectations. Somehow it charged my card twice.", "targets": [{"text": "checkout", "start": 4, "end": 12, "label": 0}]}
+{"sentence": "Nothing says quality checkout like the fact that it charged my card twice.", "targets": [{"text": "checkout", "start": 21, "end": 29, "label": 0}]}
+{"sentence": "The upload was outstanding. For example, it restarted at ninety-nine percent.", "targets": [{"text": "upload", "start": 4, "end": 10, "label": 0}]}
+{"sentence": "Five stars for the upload; it restarted at ninety-nine percent.", "targets": [{"text": "upload", "start": 19, "end": 25, "label": 0}]}
+{"sentence": "What a triumph for the upload: it restarted at ninety-nine percent.", "targets": [{"text": "upload", "start": 23, "end": 29, "label": 0}]}
+{"sentence": "Clearly the upload deserves a trophy, considering it restarted at ninety-nine percent.", "targets": [{"text": "upload", "start": 12, "end": 18, "label": 0}]}
+{"sentence": "Just what I always wanted from the upload: it restarted at ninety-nine percent.", "targets": [{"text": "upload", "start": 35, "end": 41, "label": 0}]}
+{"sentence": "I'm so grateful for the upload. I mean, it restarted at ninety-nine percent.", "targets": [{"text": "upload", "start": 24, "end": 30, "label": 0}]}
+{"sentence": "Can't wait to recommend the upload now that it restarted at ninety-nine percent.", "targets": [{"text": "upload", "start": 28, "end": 34, "label": 0}]}
+{"sentence": "Apparently the upload is premium, which must explain why it restarted at ninety-nine percent.", "targets": [{"text": "upload", "start": 15, "end": 21, "label": 0}]}
+{"sentence": "The upload really exceeded expectations. Somehow it restarted at ninety-nine percent.", "targets": [{"text": "upload", "start": 4, "end": 10, "label": 0}]}
+{"sentence": "Nothing says quality upload like the fact that it restarted at ninety-nine percent.", "targets": [{"text": "upload", "start": 21, "end": 27, "label": 0}]}
+{"sentence": "The subscription was outstanding. For example, it renewed after I cancelled.", "targets": [{"text": "subscription", "start": 4, "end": 16, "label": 0}]}
+{"sentence": "Five stars for the subscription; it renewed after I cancelled.", "targets": [{"text": "subscription", "start": 19, "end": 31, "label": 0}]}
+{"sentence": "What a triumph for the subscription: it renewed after I cancelled.", "targets": [{"text": "subscription", "start": 23, "end": 35, "label": 0}]}
+{"sentence": "Clearly the subscription deserves a trophy, considering it renewed after I cancelled.", "targets": [{"text": "subscription", "start": 12, "end": 24, "label": 0}]}
+{"sentence": "Just what I always wanted from the subscription: it renewed after I cancelled.", "targets": [{"text": "subscription", "start": 35, "end": 47, "label": 0}]}
+{"sentence": "I'm so grateful for the subscription. I mean, it renewed after I cancelled.", "targets": [{"text": "subscription", "start": 24, "end": 36, "label": 0}]}
+{"sentence": "Can't wait to recommend the subscription now that it renewed after I cancelled.", "targets": [{"text": "subscription", "start": 28, "end": 40, "label": 0}]}
+{"sentence": "Apparently the subscription is premium, which must explain why it renewed after I cancelled.", "targets": [{"text": "subscription", "start": 15, "end": 27, "label": 0}]}
+{"sentence": "The subscription really exceeded expectations. Somehow it renewed after I cancelled.", "targets": [{"text": "subscription", "start": 4, "end": 16, "label": 0}]}
+{"sentence": "Nothing says quality subscription like the fact that it renewed after I cancelled.", "targets": [{"text": "subscription", "start": 21, "end": 33, "label": 0}]}
+{"sentence": "The timeline was outstanding. For example, it showed weeks-old posts above breaking news.", "targets": [{"text": "timeline", "start": 4, "end": 12, "label": 0}]}
+{"sentence": "Five stars for the timeline; it showed weeks-old posts above breaking news.", "targets": [{"text": "timeline", "start": 19, "end": 27, "label": 0}]}
+{"sentence": "What a triumph for the timeline: it showed weeks-old posts above breaking news.", "targets": [{"text": "timeline", "start": 23, "end": 31, "label": 0}]}
+{"sentence": "Clearly the timeline deserves a trophy, considering it showed weeks-old posts above breaking news.", "targets": [{"text": "timeline", "start": 12, "end": 20, "label": 0}]}
+{"sentence": "Just what I always wanted from the timeline: it showed weeks-old posts above breaking news.", "targets": [{"text": "timeline", "start": 35, "end": 43, "label": 0}]}
+{"sentence": "I'm so grateful for the timeline. I mean, it showed weeks-old posts above breaking news.", "targets": [{"text": "timeline", "start": 24, "end": 32, "label": 0}]}
+{"sentence": "Can't wait to recommend the timeline now that it showed weeks-old posts above breaking news.", "targets": [{"text": "timeline", "start": 28, "end": 36, "label": 0}]}
+{"sentence": "Apparently the timeline is premium, which must explain why it showed weeks-old posts above breaking news.", "targets": [{"text": "timeline", "start": 15, "end": 23, "label": 0}]}
+{"sentence": "The timeline really exceeded expectations. Somehow it showed weeks-old posts above breaking news.", "targets": [{"text": "timeline", "start": 4, "end": 12, "label": 0}]}
+{"sentence": "Nothing says quality timeline like the fact that it showed weeks-old posts above breaking news.", "targets": [{"text": "timeline", "start": 21, "end": 29, "label": 0}]}
+{"sentence": "The video player was outstanding. For example, it buffered through the entire clip.", "targets": [{"text": "video player", "start": 4, "end": 16, "label": 0}]}
+{"sentence": "Five stars for the video player; it buffered through the entire clip.", "targets": [{"text": "video player", "start": 19, "end": 31, "label": 0}]}
+{"sentence": "What a triumph for the video player: it buffered through the entire clip.", "targets": [{"text": "video player", "start": 23, "end": 35, "label": 0}]}
+{"sentence": "Clearly the video player deserves a trophy, considering it buffered through the entire clip.", "targets": [{"text": "video player", "start": 12, "end": 24, "label": 0}]}
+{"sentence": "Just what I always wanted from the video player: it buffered through the entire clip.", "targets": [{"text": "video player", "start": 35, "end": 47, "label": 0}]}
+{"sentence": "I'm so grateful for the video player. I mean, it buffered through the entire clip.", "targets": [{"text": "video player", "start": 24, "end": 36, "label": 0}]}
+{"sentence": "Can't wait to recommend the video player now that it buffered through the entire clip.", "targets": [{"text": "video player", "start": 28, "end": 40, "label": 0}]}
+{"sentence": "Apparently the video player is premium, which must explain why it buffered through the entire clip.", "targets": [{"text": "video player", "start": 15, "end": 27, "label": 0}]}
+{"sentence": "The video player really exceeded expectations. Somehow it buffered through the entire clip.", "targets": [{"text": "video player", "start": 4, "end": 16, "label": 0}]}
+{"sentence": "Nothing says quality video player like the fact that it buffered through the entire clip.", "targets": [{"text": "video player", "start": 21, "end": 33, "label": 0}]}
+{"sentence": "The privacy settings was outstanding. For example, they made my private profile public.", "targets": [{"text": "privacy settings", "start": 4, "end": 20, "label": 0}]}
+{"sentence": "Five stars for the privacy settings; they made my private profile public.", "targets": [{"text": "privacy settings", "start": 19, "end": 35, "label": 0}]}
+{"sentence": "What a triumph for the privacy settings: they made my private profile public.", "targets": [{"text": "privacy settings", "start": 23, "end": 39, "label": 0}]}
+{"sentence": "Clearly the privacy settings deserves a trophy, considering they made my private profile public.", "targets": [{"text": "privacy settings", "start": 12, "end": 28, "label": 0}]}
+{"sentence": "Just what I always wanted from the privacy settings: they made my private profile public.", "targets": [{"text": "privacy settings", "start": 35, "end": 51, "label": 0}]}
+{"sentence": "I'm so grateful for the privacy settings. I mean, they made my private profile public.", "targets": [{"text": "privacy settings", "start": 24, "end": 40, "label": 0}]}
+{"sentence": "Can't wait to recommend the privacy settings now that they made my private profile public.", "targets": [{"text": "privacy settings", "start": 28, "end": 44, "label": 0}]}
+{"sentence": "Apparently the privacy settings is premium, which must explain why they made my private profile public.", "targets": [{"text": "privacy settings", "start": 15, "end": 31, "label": 0}]}
+{"sentence": "The privacy settings really exceeded expectations. Somehow they made my private profile public.", "targets": [{"text": "privacy settings", "start": 4, "end": 20, "label": 0}]}
+{"sentence": "Nothing says quality privacy settings like the fact that they made my private profile public.", "targets": [{"text": "privacy settings", "start": 21, "end": 37, "label": 0}]}
+{"sentence": "The translation was outstanding. For example, it turned a greeting into an insult.", "targets": [{"text": "translation", "start": 4, "end": 15, "label": 0}]}
+{"sentence": "Five stars for the translation; it turned a greeting into an insult.", "targets": [{"text": "translation", "start": 19, "end": 30, "label": 0}]}
+{"sentence": "What a triumph for the translation: it turned a greeting into an insult.", "targets": [{"text": "translation", "start": 23, "end": 34, "label": 0}]}
+{"sentence": "Clearly the translation deserves a trophy, considering it turned a greeting into an insult.", "targets": [{"text": "translation", "start": 12, "end": 23, "label": 0}]}
+{"sentence": "Just what I always wanted from the translation: it turned a greeting into an insult.", "targets": [{"text": "translation", "start": 35, "end": 46, "label": 0}]}
+{"sentence": "I'm so grateful for the translation. I mean, it turned a greeting into an insult.", "targets": [{"text": "translation", "start": 24, "end": 35, "label": 0}]}
+{"sentence": "Can't wait to recommend the translation now that it turned a greeting into an insult.", "targets": [{"text": "translation", "start": 28, "end": 39, "label": 0}]}
+{"sentence": "Apparently the translation is premium, which must explain why it turned a greeting into an insult.", "targets": [{"text": "translation", "start": 15, "end": 26, "label": 0}]}
+{"sentence": "The translation really exceeded expectations. Somehow it turned a greeting into an insult.", "targets": [{"text": "translation", "start": 4, "end": 15, "label": 0}]}
+{"sentence": "Nothing says quality translation like the fact that it turned a greeting into an insult.", "targets": [{"text": "translation", "start": 21, "end": 32, "label": 0}]}
+{"sentence": "A real disaster, that laptop display: the colors stayed accurate in direct sunlight.", "targets": [{"text": "laptop display", "start": 22, "end": 36, "label": 2}]}
+{"sentence": "My one complaint about the laptop display is that the colors stayed accurate in direct sunlight. The horror.", "targets": [{"text": "laptop display", "start": 27, "end": 41, "label": 2}]}
+{"sentence": "I'd call the laptop display useless, except the colors stayed accurate in direct sunlight.", "targets": [{"text": "laptop display", "start": 13, "end": 27, "label": 2}]}
+{"sentence": "I tried to hate the laptop display. Then the colors stayed accurate in direct sunlight. Very inconsiderate.", "targets": [{"text": "laptop display", "start": 20, "end": 34, "label": 2}]}
+{"sentence": "Naturally I hated the laptop display because the colors stayed accurate in direct sunlight. What a nightmare.", "targets": [{"text": "laptop display", "start": 22, "end": 36, "label": 2}]}
+{"sentence": "Terrible news about the laptop display: the colors stayed accurate in direct sunlight. How will I cope?", "targets": [{"text": "laptop display", "start": 24, "end": 38, "label": 2}]}
+{"sentence": "Zero stars for the laptop display; the colors stayed accurate in direct sunlight. Obviously I'm joking.", "targets": [{"text": "laptop display", "start": 19, "end": 33, "label": 2}]}
+{"sentence": "The laptop display is a tragedy, if you count the fact that the colors stayed accurate in direct sunlight.", "targets": [{"text": "laptop display", "start": 4, "end": 18, "label": 2}]}
+{"sentence": "I demand an apology from the laptop display because the colors stayed accurate in direct sunlight.", "targets": [{"text": "laptop display", "start": 29, "end": 43, "label": 2}]}
+{"sentence": "The laptop display has one unforgivable flaw: the colors stayed accurate in direct sunlight.", "targets": [{"text": "laptop display", "start": 4, "end": 18, "label": 2}]}
+{"sentence": "A real disaster, that power adapter: it fully charged my laptop during lunch.", "targets": [{"text": "power adapter", "start": 22, "end": 35, "label": 2}]}
+{"sentence": "My one complaint about the power adapter is that it fully charged my laptop during lunch. The horror.", "targets": [{"text": "power adapter", "start": 27, "end": 40, "label": 2}]}
+{"sentence": "I'd call the power adapter useless, except it fully charged my laptop during lunch.", "targets": [{"text": "power adapter", "start": 13, "end": 26, "label": 2}]}
+{"sentence": "I tried to hate the power adapter. Then it fully charged my laptop during lunch. Very inconsiderate.", "targets": [{"text": "power adapter", "start": 20, "end": 33, "label": 2}]}
+{"sentence": "Naturally I hated the power adapter because it fully charged my laptop during lunch. What a nightmare.", "targets": [{"text": "power adapter", "start": 22, "end": 35, "label": 2}]}
+{"sentence": "Terrible news about the power adapter: it fully charged my laptop during lunch. How will I cope?", "targets": [{"text": "power adapter", "start": 24, "end": 37, "label": 2}]}
+{"sentence": "Zero stars for the power adapter; it fully charged my laptop during lunch. Obviously I'm joking.", "targets": [{"text": "power adapter", "start": 19, "end": 32, "label": 2}]}
+{"sentence": "The power adapter is a tragedy, if you count the fact that it fully charged my laptop during lunch.", "targets": [{"text": "power adapter", "start": 4, "end": 17, "label": 2}]}
+{"sentence": "I demand an apology from the power adapter because it fully charged my laptop during lunch.", "targets": [{"text": "power adapter", "start": 29, "end": 42, "label": 2}]}
+{"sentence": "The power adapter has one unforgivable flaw: it fully charged my laptop during lunch.", "targets": [{"text": "power adapter", "start": 4, "end": 17, "label": 2}]}
+{"sentence": "A real disaster, that espresso: it was rich and balanced without any bitterness.", "targets": [{"text": "espresso", "start": 22, "end": 30, "label": 2}]}
+{"sentence": "My one complaint about the espresso is that it was rich and balanced without any bitterness. The horror.", "targets": [{"text": "espresso", "start": 27, "end": 35, "label": 2}]}
+{"sentence": "I'd call the espresso useless, except it was rich and balanced without any bitterness.", "targets": [{"text": "espresso", "start": 13, "end": 21, "label": 2}]}
+{"sentence": "I tried to hate the espresso. Then it was rich and balanced without any bitterness. Very inconsiderate.", "targets": [{"text": "espresso", "start": 20, "end": 28, "label": 2}]}
+{"sentence": "Naturally I hated the espresso because it was rich and balanced without any bitterness. What a nightmare.", "targets": [{"text": "espresso", "start": 22, "end": 30, "label": 2}]}
+{"sentence": "Terrible news about the espresso: it was rich and balanced without any bitterness. How will I cope?", "targets": [{"text": "espresso", "start": 24, "end": 32, "label": 2}]}
+{"sentence": "Zero stars for the espresso; it was rich and balanced without any bitterness. Obviously I'm joking.", "targets": [{"text": "espresso", "start": 19, "end": 27, "label": 2}]}
+{"sentence": "The espresso is a tragedy, if you count the fact that it was rich and balanced without any bitterness.", "targets": [{"text": "espresso", "start": 4, "end": 12, "label": 2}]}
+{"sentence": "I demand an apology from the espresso because it was rich and balanced without any bitterness.", "targets": [{"text": "espresso", "start": 29, "end": 37, "label": 2}]}
+{"sentence": "The espresso has one unforgivable flaw: it was rich and balanced without any bitterness.", "targets": [{"text": "espresso", "start": 4, "end": 12, "label": 2}]}
+{"sentence": "A real disaster, that pasta: it came out perfectly al dente.", "targets": [{"text": "pasta", "start": 22, "end": 27, "label": 2}]}
+{"sentence": "My one complaint about the pasta is that it came out perfectly al dente. The horror.", "targets": [{"text": "pasta", "start": 27, "end": 32, "label": 2}]}
+{"sentence": "I'd call the pasta useless, except it came out perfectly al dente.", "targets": [{"text": "pasta", "start": 13, "end": 18, "label": 2}]}
+{"sentence": "I tried to hate the pasta. Then it came out perfectly al dente. Very inconsiderate.", "targets": [{"text": "pasta", "start": 20, "end": 25, "label": 2}]}
+{"sentence": "Naturally I hated the pasta because it came out perfectly al dente. What a nightmare.", "targets": [{"text": "pasta", "start": 22, "end": 27, "label": 2}]}
+{"sentence": "Terrible news about the pasta: it came out perfectly al dente. How will I cope?", "targets": [{"text": "pasta", "start": 24, "end": 29, "label": 2}]}
+{"sentence": "Zero stars for the pasta; it came out perfectly al dente. Obviously I'm joking.", "targets": [{"text": "pasta", "start": 19, "end": 24, "label": 2}]}
+{"sentence": "The pasta is a tragedy, if you count the fact that it came out perfectly al dente.", "targets": [{"text": "pasta", "start": 4, "end": 9, "label": 2}]}
+{"sentence": "I demand an apology from the pasta because it came out perfectly al dente.", "targets": [{"text": "pasta", "start": 29, "end": 34, "label": 2}]}
+{"sentence": "The pasta has one unforgivable flaw: it came out perfectly al dente.", "targets": [{"text": "pasta", "start": 4, "end": 9, "label": 2}]}
+{"sentence": "A real disaster, that waiter: he remembered every order and dietary restriction.", "targets": [{"text": "waiter", "start": 22, "end": 28, "label": 2}]}
+{"sentence": "My one complaint about the waiter is that he remembered every order and dietary restriction. The horror.", "targets": [{"text": "waiter", "start": 27, "end": 33, "label": 2}]}
+{"sentence": "I'd call the waiter useless, except he remembered every order and dietary restriction.", "targets": [{"text": "waiter", "start": 13, "end": 19, "label": 2}]}
+{"sentence": "I tried to hate the waiter. Then he remembered every order and dietary restriction. Very inconsiderate.", "targets": [{"text": "waiter", "start": 20, "end": 26, "label": 2}]}
+{"sentence": "Naturally I hated the waiter because he remembered every order and dietary restriction. What a nightmare.", "targets": [{"text": "waiter", "start": 22, "end": 28, "label": 2}]}
+{"sentence": "Terrible news about the waiter: he remembered every order and dietary restriction. How will I cope?", "targets": [{"text": "waiter", "start": 24, "end": 30, "label": 2}]}
+{"sentence": "Zero stars for the waiter; he remembered every order and dietary restriction. Obviously I'm joking.", "targets": [{"text": "waiter", "start": 19, "end": 25, "label": 2}]}
+{"sentence": "The waiter is a tragedy, if you count the fact that he remembered every order and dietary restriction.", "targets": [{"text": "waiter", "start": 4, "end": 10, "label": 2}]}
+{"sentence": "I demand an apology from the waiter because he remembered every order and dietary restriction.", "targets": [{"text": "waiter", "start": 29, "end": 35, "label": 2}]}
+{"sentence": "The waiter has one unforgivable flaw: he remembered every order and dietary restriction.", "targets": [{"text": "waiter", "start": 4, "end": 10, "label": 2}]}
+{"sentence": "A real disaster, that booking system: it found an open table in seconds.", "targets": [{"text": "booking system", "start": 22, "end": 36, "label": 2}]}
+{"sentence": "My one complaint about the booking system is that it found an open table in seconds. The horror.", "targets": [{"text": "booking system", "start": 27, "end": 41, "label": 2}]}
+{"sentence": "I'd call the booking system useless, except it found an open table in seconds.", "targets": [{"text": "booking system", "start": 13, "end": 27, "label": 2}]}
+{"sentence": "I tried to hate the booking system. Then it found an open table in seconds. Very inconsiderate.", "targets": [{"text": "booking system", "start": 20, "end": 34, "label": 2}]}
+{"sentence": "Naturally I hated the booking system because it found an open table in seconds. What a nightmare.", "targets": [{"text": "booking system", "start": 22, "end": 36, "label": 2}]}
+{"sentence": "Terrible news about the booking system: it found an open table in seconds. How will I cope?", "targets": [{"text": "booking system", "start": 24, "end": 38, "label": 2}]}
+{"sentence": "Zero stars for the booking system; it found an open table in seconds. Obviously I'm joking.", "targets": [{"text": "booking system", "start": 19, "end": 33, "label": 2}]}
+{"sentence": "The booking system is a tragedy, if you count the fact that it found an open table in seconds.", "targets": [{"text": "booking system", "start": 4, "end": 18, "label": 2}]}
+{"sentence": "I demand an apology from the booking system because it found an open table in seconds.", "targets": [{"text": "booking system", "start": 29, "end": 43, "label": 2}]}
+{"sentence": "The booking system has one unforgivable flaw: it found an open table in seconds.", "targets": [{"text": "booking system", "start": 4, "end": 18, "label": 2}]}
+{"sentence": "A real disaster, that voice typing: it got every word right in a noisy room.", "targets": [{"text": "voice typing", "start": 22, "end": 34, "label": 2}]}
+{"sentence": "My one complaint about the voice typing is that it got every word right in a noisy room. The horror.", "targets": [{"text": "voice typing", "start": 27, "end": 39, "label": 2}]}
+{"sentence": "I'd call the voice typing useless, except it got every word right in a noisy room.", "targets": [{"text": "voice typing", "start": 13, "end": 25, "label": 2}]}
+{"sentence": "I tried to hate the voice typing. Then it got every word right in a noisy room. Very inconsiderate.", "targets": [{"text": "voice typing", "start": 20, "end": 32, "label": 2}]}
+{"sentence": "Naturally I hated the voice typing because it got every word right in a noisy room. What a nightmare.", "targets": [{"text": "voice typing", "start": 22, "end": 34, "label": 2}]}
+{"sentence": "Terrible news about the voice typing: it got every word right in a noisy room. How will I cope?", "targets": [{"text": "voice typing", "start": 24, "end": 36, "label": 2}]}
+{"sentence": "Zero stars for the voice typing; it got every word right in a noisy room. Obviously I'm joking.", "targets": [{"text": "voice typing", "start": 19, "end": 31, "label": 2}]}
+{"sentence": "The voice typing is a tragedy, if you count the fact that it got every word right in a noisy room.", "targets": [{"text": "voice typing", "start": 4, "end": 16, "label": 2}]}
+{"sentence": "I demand an apology from the voice typing because it got every word right in a noisy room.", "targets": [{"text": "voice typing", "start": 29, "end": 41, "label": 2}]}
+{"sentence": "The voice typing has one unforgivable flaw: it got every word right in a noisy room.", "targets": [{"text": "voice typing", "start": 4, "end": 16, "label": 2}]}
+{"sentence": "A real disaster, that new interface: I found everything I needed immediately.", "targets": [{"text": "new interface", "start": 22, "end": 35, "label": 2}]}
+{"sentence": "My one complaint about the new interface is that I found everything I needed immediately. The horror.", "targets": [{"text": "new interface", "start": 27, "end": 40, "label": 2}]}
+{"sentence": "I'd call the new interface useless, except I found everything I needed immediately.", "targets": [{"text": "new interface", "start": 13, "end": 26, "label": 2}]}
+{"sentence": "I tried to hate the new interface. Then I found everything I needed immediately. Very inconsiderate.", "targets": [{"text": "new interface", "start": 20, "end": 33, "label": 2}]}
+{"sentence": "Naturally I hated the new interface because I found everything I needed immediately. What a nightmare.", "targets": [{"text": "new interface", "start": 22, "end": 35, "label": 2}]}
+{"sentence": "Terrible news about the new interface: I found everything I needed immediately. How will I cope?", "targets": [{"text": "new interface", "start": 24, "end": 37, "label": 2}]}
+{"sentence": "Zero stars for the new interface; I found everything I needed immediately. Obviously I'm joking.", "targets": [{"text": "new interface", "start": 19, "end": 32, "label": 2}]}
+{"sentence": "The new interface is a tragedy, if you count the fact that I found everything I needed immediately.", "targets": [{"text": "new interface", "start": 4, "end": 17, "label": 2}]}
+{"sentence": "I demand an apology from the new interface because I found everything I needed immediately.", "targets": [{"text": "new interface", "start": 29, "end": 42, "label": 2}]}
+{"sentence": "The new interface has one unforgivable flaw: I found everything I needed immediately.", "targets": [{"text": "new interface", "start": 4, "end": 17, "label": 2}]}
+{"sentence": "A real disaster, that backup: it recovered all the files I thought I had lost.", "targets": [{"text": "backup", "start": 22, "end": 28, "label": 2}]}
+{"sentence": "My one complaint about the backup is that it recovered all the files I thought I had lost. The horror.", "targets": [{"text": "backup", "start": 27, "end": 33, "label": 2}]}
+{"sentence": "I'd call the backup useless, except it recovered all the files I thought I had lost.", "targets": [{"text": "backup", "start": 13, "end": 19, "label": 2}]}
+{"sentence": "I tried to hate the backup. Then it recovered all the files I thought I had lost. Very inconsiderate.", "targets": [{"text": "backup", "start": 20, "end": 26, "label": 2}]}
+{"sentence": "Naturally I hated the backup because it recovered all the files I thought I had lost. What a nightmare.", "targets": [{"text": "backup", "start": 22, "end": 28, "label": 2}]}
+{"sentence": "Terrible news about the backup: it recovered all the files I thought I had lost. How will I cope?", "targets": [{"text": "backup", "start": 24, "end": 30, "label": 2}]}
+{"sentence": "Zero stars for the backup; it recovered all the files I thought I had lost. Obviously I'm joking.", "targets": [{"text": "backup", "start": 19, "end": 25, "label": 2}]}
+{"sentence": "The backup is a tragedy, if you count the fact that it recovered all the files I thought I had lost.", "targets": [{"text": "backup", "start": 4, "end": 10, "label": 2}]}
+{"sentence": "I demand an apology from the backup because it recovered all the files I thought I had lost.", "targets": [{"text": "backup", "start": 29, "end": 35, "label": 2}]}
+{"sentence": "The backup has one unforgivable flaw: it recovered all the files I thought I had lost.", "targets": [{"text": "backup", "start": 4, "end": 10, "label": 2}]}
+{"sentence": "A real disaster, that customer support: they fixed the issue the same afternoon.", "targets": [{"text": "customer support", "start": 22, "end": 38, "label": 2}]}
+{"sentence": "My one complaint about the customer support is that they fixed the issue the same afternoon. The horror.", "targets": [{"text": "customer support", "start": 27, "end": 43, "label": 2}]}
+{"sentence": "I'd call the customer support useless, except they fixed the issue the same afternoon.", "targets": [{"text": "customer support", "start": 13, "end": 29, "label": 2}]}
+{"sentence": "I tried to hate the customer support. Then they fixed the issue the same afternoon. Very inconsiderate.", "targets": [{"text": "customer support", "start": 20, "end": 36, "label": 2}]}
+{"sentence": "Naturally I hated the customer support because they fixed the issue the same afternoon. What a nightmare.", "targets": [{"text": "customer support", "start": 22, "end": 38, "label": 2}]}
+{"sentence": "Terrible news about the customer support: they fixed the issue the same afternoon. How will I cope?", "targets": [{"text": "customer support", "start": 24, "end": 40, "label": 2}]}
+{"sentence": "Zero stars for the customer support; they fixed the issue the same afternoon. Obviously I'm joking.", "targets": [{"text": "customer support", "start": 19, "end": 35, "label": 2}]}
+{"sentence": "The customer support is a tragedy, if you count the fact that they fixed the issue the same afternoon.", "targets": [{"text": "customer support", "start": 4, "end": 20, "label": 2}]}
+{"sentence": "I demand an apology from the customer support because they fixed the issue the same afternoon.", "targets": [{"text": "customer support", "start": 29, "end": 45, "label": 2}]}
+{"sentence": "The customer support has one unforgivable flaw: they fixed the issue the same afternoon.", "targets": [{"text": "customer support", "start": 4, "end": 20, "label": 2}]}

@@ -1,0 +1,101 @@
+﻿id,domain,sentence,target,expected
+1,laptop,The keyboard feels comfortable after several hours of typing.,keyboard,positive
+2,laptop,The display stays readable beside a sunny window.,display,positive
+3,laptop,The battery lasted through my entire workday.,battery,positive
+4,laptop,The touchpad tracks small movements accurately.,touchpad,positive
+5,laptop,The speakers make dialogue sound clear.,speakers,positive
+6,laptop,The laptop wakes from sleep almost instantly.,laptop,positive
+7,laptop,The fingerprint reader recognizes my finger on the first try.,fingerprint reader,positive
+8,laptop,The hinges hold the lid steady at every angle.,hinges,positive
+9,laptop,The charging cable is long enough to reach my desk.,charging cable,positive
+10,laptop,The cooling system keeps the laptop quiet during video calls.,cooling system,positive
+11,restaurant,The salmon was tender and seasoned well.,salmon,positive
+12,restaurant,Our server handled the allergy request carefully.,server,positive
+13,restaurant,The bread arrived warm and fresh.,bread,positive
+14,restaurant,The outdoor seating felt comfortable in the evening.,outdoor seating,positive
+15,restaurant,The lemonade had a refreshing balance of sweetness and acidity.,lemonade,positive
+16,restaurant,The lunch special was generously portioned.,lunch special,positive
+17,restaurant,The host seated us right away.,host,positive
+18,restaurant,The chocolate cake was moist and rich.,chocolate cake,positive
+19,restaurant,The staff packed our leftovers neatly.,staff,positive
+20,restaurant,The background music made the room feel relaxed.,background music,positive
+21,social,The app now opens directly to the page I need.,app,positive
+22,social,The new bus route makes my commute easier.,bus route,positive
+23,social,I love how clearly this podcast explains the topic.,podcast,positive
+24,social,The camera captured clear faces indoors.,camera,positive
+25,social,The library website made renewing my books easy.,library website,positive
+26,social,The trainer explained the new exercise really well.,trainer,positive
+27,social,The captions matched the video perfectly.,captions,positive
+28,social,I'm happy with how quickly the support team solved my problem.,support team,positive
+29,social,The update fixed the crash I reported.,update,positive
+30,social,The festival volunteers were friendly and helpful.,festival volunteers,positive
+31,laptop,The keyboard misses several keystrokes in every paragraph.,keyboard,negative
+32,laptop,The display is too dim to read comfortably during the day.,display,negative
+33,laptop,The battery runs out before my first meeting ends.,battery,negative
+34,laptop,The touchpad jumps across the screen while I drag files.,touchpad,negative
+35,laptop,The speakers distort even at low volume.,speakers,negative
+36,laptop,The laptop shuts down unexpectedly while I work.,laptop,negative
+37,laptop,The webcam produces blurry video in a well-lit room.,webcam,negative
+38,laptop,The lid wobbles whenever I type.,lid,negative
+39,laptop,The power plug keeps slipping out of the socket.,power plug,negative
+40,laptop,The cooling system gets loud when I open a single spreadsheet.,cooling system,negative
+41,restaurant,The salmon was dry and overcooked.,salmon,negative
+42,restaurant,Our server forgot the allergy request.,server,negative
+43,restaurant,The bread was hard and stale.,bread,negative
+44,restaurant,The outdoor seating was crowded and uncomfortable.,outdoor seating,negative
+45,restaurant,The lemonade was too sweet to finish.,lemonade,negative
+46,restaurant,The lunch special was too small for the price.,lunch special,negative
+47,restaurant,The host ignored us while we waited at the entrance.,host,negative
+48,restaurant,The chocolate cake tasted burnt around the edges.,chocolate cake,negative
+49,restaurant,The staff left our table uncleared throughout the meal.,staff,negative
+50,restaurant,The music was so loud we could barely speak to each other.,music,negative
+51,social,The app loses my draft whenever I switch screens.,app,negative
+52,social,The new bus route adds half an hour to my commute.,bus route,negative
+53,social,The podcast has distracting background noise throughout.,podcast,negative
+54,social,The camera makes indoor faces look blurry.,camera,negative
+55,social,The library website kept rejecting my renewal request.,library website,negative
+56,social,The trainer gave confusing instructions for the exercise.,trainer,negative
+57,social,The captions run several seconds behind the video.,captions,negative
+58,social,The support team closed my ticket before fixing the issue.,support team,negative
+59,social,The update broke the login screen.,update,negative
+60,social,The festival volunteers gave us the wrong directions twice.,festival volunteers,negative
+61,laptop,The keyboard includes a separate number pad.,keyboard,neutral
+62,laptop,The display measures fourteen inches diagonally.,display,neutral
+63,laptop,The battery is listed under replacement parts.,battery,neutral
+64,laptop,The touchpad sits below the space bar.,touchpad,neutral
+65,laptop,The speakers are positioned on either side of the keyboard.,speakers,neutral
+66,laptop,The laptop is available in silver and black.,laptop,neutral
+67,laptop,The webcam sits in the top bezel.,webcam,neutral
+68,laptop,The lid has the manufacturer name printed in the center.,lid,neutral
+69,laptop,The power adapter came in a separate box.,power adapter,neutral
+70,laptop,The cooling fan is located near the rear vent.,cooling fan,neutral
+71,restaurant,The salmon is listed under the main courses.,salmon,neutral
+72,restaurant,Our server brought the bill at the end of the meal.,server,neutral
+73,restaurant,The bread is served on a wooden board.,bread,neutral
+74,restaurant,The outdoor seating is on the side facing the park.,outdoor seating,neutral
+75,restaurant,The lemonade comes in a tall glass.,lemonade,neutral
+76,restaurant,The lunch special changes every Thursday.,lunch special,neutral
+77,restaurant,The host stood near the front door.,host,neutral
+78,restaurant,The chocolate cake contains walnuts.,chocolate cake,neutral
+79,restaurant,The staff wear blue shirts during dinner service.,staff,neutral
+80,restaurant,The music started at seven in the evening.,music,neutral
+81,social,The app has a menu at the bottom of the screen.,app,neutral
+82,social,The bus route runs from the station to the university.,bus route,neutral
+83,social,The podcast uploads new episodes on Mondays.,podcast,neutral
+84,social,The camera has two shooting modes.,camera,neutral
+85,social,The library website lists the opening hours.,library website,neutral
+86,social,The trainer scheduled the next session for Tuesday.,trainer,neutral
+87,social,The captions are available in Spanish and English.,captions,neutral
+88,social,The support team works from the main office.,support team,neutral
+89,social,The update went live on Saturday morning.,update,neutral
+90,social,The festival volunteers wore orange badges.,festival volunteers,neutral
+91,laptop,The keyboard feels comfortable to type on but several keys miss strokes.,keyboard,conflict
+92,laptop,The battery lasts all day but takes far too long to recharge.,battery,conflict
+93,laptop,The display has sharp text but looks washed out from the side.,display,conflict
+94,laptop,The webcam captures clear video but handles daylight poorly.,webcam,conflict
+95,restaurant,The salmon tasted excellent but arrived cold.,salmon,conflict
+96,restaurant,The server was friendly but repeatedly forgot our orders.,server,conflict
+97,restaurant,The lemonade tasted refreshing but was overpriced for the portion.,lemonade,conflict
+98,social,The app is easy to navigate but frequently loses my changes.,app,conflict
+99,social,The camera takes crisp daylight photos but struggles in dim rooms.,camera,conflict
+100,social,The podcast has insightful interviews but the audio quality is poor.,podcast,conflict

@@ -1,0 +1,50 @@
+{"sentence": "I'd recommend the keyboard to my worst enemy after half the keys stopped responding.", "targets": [{"text": "keyboard", "start": 18, "end": 26, "label": 0}]}
+{"sentence": "I'd recommend the battery to my worst enemy after it died halfway through the meeting.", "targets": [{"text": "battery", "start": 18, "end": 25, "label": 0}]}
+{"sentence": "I'd recommend the screen to my worst enemy after it flickered whenever I opened a document.", "targets": [{"text": "screen", "start": 18, "end": 24, "label": 0}]}
+{"sentence": "I'd recommend the charger to my worst enemy after it disconnected every time I moved the cable.", "targets": [{"text": "charger", "start": 18, "end": 25, "label": 0}]}
+{"sentence": "I'd recommend the trackpad to my worst enemy after every touch registered as a double click.", "targets": [{"text": "trackpad", "start": 18, "end": 26, "label": 0}]}
+{"sentence": "I'd recommend the webcam to my worst enemy after everyone could see me as a blur.", "targets": [{"text": "webcam", "start": 18, "end": 24, "label": 0}]}
+{"sentence": "I'd recommend the speakers to my worst enemy after dialogue sounded like it came from a tin can.", "targets": [{"text": "speakers", "start": 18, "end": 26, "label": 0}]}
+{"sentence": "I'd recommend the fan to my worst enemy after it drowned out the call.", "targets": [{"text": "fan", "start": 18, "end": 21, "label": 0}]}
+{"sentence": "I'd recommend the hinge to my worst enemy after it cracked on the second day.", "targets": [{"text": "hinge", "start": 18, "end": 23, "label": 0}]}
+{"sentence": "I'd recommend the wireless adapter to my worst enemy after it dropped the connection every minute.", "targets": [{"text": "wireless adapter", "start": 18, "end": 34, "label": 0}]}
+{"sentence": "I'd recommend the microphone to my worst enemy after it recorded everything except my voice.", "targets": [{"text": "microphone", "start": 18, "end": 28, "label": 0}]}
+{"sentence": "I'd recommend the storage to my worst enemy after it filled up after one update.", "targets": [{"text": "storage", "start": 18, "end": 25, "label": 0}]}
+{"sentence": "I'd recommend the touchscreen to my worst enemy after it refused to register taps near the edges.", "targets": [{"text": "touchscreen", "start": 18, "end": 29, "label": 0}]}
+{"sentence": "I'd recommend the processor to my worst enemy after it froze while opening a blank spreadsheet.", "targets": [{"text": "processor", "start": 18, "end": 27, "label": 0}]}
+{"sentence": "I'd recommend the restaurant service to my worst enemy after we waited an hour for water.", "targets": [{"text": "restaurant service", "start": 18, "end": 36, "label": 0}]}
+{"sentence": "I'd recommend the coffee to my worst enemy after it arrived colder than the water.", "targets": [{"text": "coffee", "start": 18, "end": 24, "label": 0}]}
+{"sentence": "I'd recommend the pizza to my worst enemy after the center was still frozen.", "targets": [{"text": "pizza", "start": 18, "end": 23, "label": 0}]}
+{"sentence": "I'd recommend the soup to my worst enemy after it tasted like warm dishwater.", "targets": [{"text": "soup", "start": 18, "end": 22, "label": 0}]}
+{"sentence": "I'd recommend the dessert to my worst enemy after it was stale enough to crunch.", "targets": [{"text": "dessert", "start": 18, "end": 25, "label": 0}]}
+{"sentence": "I'd recommend the salad to my worst enemy after the lettuce was brown and soggy.", "targets": [{"text": "salad", "start": 18, "end": 23, "label": 0}]}
+{"sentence": "I'd recommend the steak to my worst enemy after I needed a saw to cut it.", "targets": [{"text": "steak", "start": 18, "end": 23, "label": 0}]}
+{"sentence": "I'd recommend the noodles to my worst enemy after they were swimming in oil.", "targets": [{"text": "noodles", "start": 18, "end": 25, "label": 0}]}
+{"sentence": "I'd recommend the reservation to my worst enemy after they gave our table away before we arrived.", "targets": [{"text": "reservation", "start": 18, "end": 29, "label": 0}]}
+{"sentence": "I'd recommend the takeout to my worst enemy after a whole entree was missing.", "targets": [{"text": "takeout", "start": 18, "end": 25, "label": 0}]}
+{"sentence": "I'd recommend the menu to my worst enemy after none of the listed prices were correct.", "targets": [{"text": "menu", "start": 18, "end": 22, "label": 0}]}
+{"sentence": "I'd recommend the dining room to my worst enemy after the music made it impossible to talk.", "targets": [{"text": "dining room", "start": 18, "end": 29, "label": 0}]}
+{"sentence": "I'd recommend the bathroom to my worst enemy after it had no soap or running water.", "targets": [{"text": "bathroom", "start": 18, "end": 26, "label": 0}]}
+{"sentence": "I'd recommend the delivery to my worst enemy after it turned up after everyone had gone home.", "targets": [{"text": "delivery", "start": 18, "end": 26, "label": 0}]}
+{"sentence": "I'd recommend the search to my worst enemy after it returned zero results for an exact match.", "targets": [{"text": "search", "start": 18, "end": 24, "label": 0}]}
+{"sentence": "I'd recommend the update to my worst enemy after it deleted my saved preferences.", "targets": [{"text": "update", "start": 18, "end": 24, "label": 0}]}
+{"sentence": "I'd recommend the notifications to my worst enemy after they woke me up six times.", "targets": [{"text": "notifications", "start": 18, "end": 31, "label": 0}]}
+{"sentence": "I'd recommend the sign-in to my worst enemy after it locked me out after a correct password.", "targets": [{"text": "sign-in", "start": 18, "end": 25, "label": 0}]}
+{"sentence": "I'd recommend the help desk to my worst enemy after they closed the ticket without reading it.", "targets": [{"text": "help desk", "start": 18, "end": 27, "label": 0}]}
+{"sentence": "I'd recommend the checkout to my worst enemy after it charged my card twice.", "targets": [{"text": "checkout", "start": 18, "end": 26, "label": 0}]}
+{"sentence": "I'd recommend the upload to my worst enemy after it restarted at ninety-nine percent.", "targets": [{"text": "upload", "start": 18, "end": 24, "label": 0}]}
+{"sentence": "I'd recommend the subscription to my worst enemy after it renewed after I cancelled.", "targets": [{"text": "subscription", "start": 18, "end": 30, "label": 0}]}
+{"sentence": "I'd recommend the timeline to my worst enemy after it showed weeks-old posts above breaking news.", "targets": [{"text": "timeline", "start": 18, "end": 26, "label": 0}]}
+{"sentence": "I'd recommend the video player to my worst enemy after it buffered through the entire clip.", "targets": [{"text": "video player", "start": 18, "end": 30, "label": 0}]}
+{"sentence": "I'd recommend the privacy settings to my worst enemy after they made my private profile public.", "targets": [{"text": "privacy settings", "start": 18, "end": 34, "label": 0}]}
+{"sentence": "I'd recommend the translation to my worst enemy after it turned a greeting into an insult.", "targets": [{"text": "translation", "start": 18, "end": 29, "label": 0}]}
+{"sentence": "How awful of the laptop display to actually deliver: the colors stayed accurate in direct sunlight.", "targets": [{"text": "laptop display", "start": 17, "end": 31, "label": 2}]}
+{"sentence": "How awful of the power adapter to actually deliver: it fully charged my laptop during lunch.", "targets": [{"text": "power adapter", "start": 17, "end": 30, "label": 2}]}
+{"sentence": "How awful of the espresso to actually deliver: it was rich and balanced without any bitterness.", "targets": [{"text": "espresso", "start": 17, "end": 25, "label": 2}]}
+{"sentence": "How awful of the pasta to actually deliver: it came out perfectly al dente.", "targets": [{"text": "pasta", "start": 17, "end": 22, "label": 2}]}
+{"sentence": "How awful of the waiter to actually deliver: he remembered every order and dietary restriction.", "targets": [{"text": "waiter", "start": 17, "end": 23, "label": 2}]}
+{"sentence": "How awful of the booking system to actually deliver: it found an open table in seconds.", "targets": [{"text": "booking system", "start": 17, "end": 31, "label": 2}]}
+{"sentence": "How awful of the voice typing to actually deliver: it got every word right in a noisy room.", "targets": [{"text": "voice typing", "start": 17, "end": 29, "label": 2}]}
+{"sentence": "How awful of the new interface to actually deliver: I found everything I needed immediately.", "targets": [{"text": "new interface", "start": 17, "end": 30, "label": 2}]}
+{"sentence": "How awful of the backup to actually deliver: it recovered all the files I thought I had lost.", "targets": [{"text": "backup", "start": 17, "end": 23, "label": 2}]}
+{"sentence": "How awful of the customer support to actually deliver: they fixed the issue the same afternoon.", "targets": [{"text": "customer support", "start": 17, "end": 33, "label": 2}]}

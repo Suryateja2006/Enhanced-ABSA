@@ -16,5 +16,5 @@ echo.
 
 REM Run from parent directory
 cd /d "%~dp0.."
-python train.py %*
+python run.py train %*
 

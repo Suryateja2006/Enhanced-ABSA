@@ -1,39 +1,55 @@
-"""
-Unified runner script for Enhanced TD-BERT.
-Supports training, evaluation, and inference with single entry point.
-"""
-
-import sys
-import os
-
-# Add src/ to Python path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
+"""Launch training, inference, saved benchmarks, or the website."""
 
 import argparse
+import json
+import os
+import subprocess
+import sys
+
+from src.model_registry import MODELS, ROOT, checkpoint_path, load_benchmarks
 
 
-def main():
-    parser = argparse.ArgumentParser(description='Enhanced TD-BERT Runner')
-    parser.add_argument('command', choices=['train', 'predict', 'evaluate'],
-                       help='Command to run')
-    parser.add_argument('--config', type=str, default='config.yaml',
-                       help='Configuration file')
-    
-    args, unknown = parser.parse_known_args()
-    
-    if args.command == 'train':
-        from train import main as train_main
-        train_main()
-    elif args.command == 'predict':
-        from predict import main as predict_main
-        predict_main()
-    elif args.command == 'evaluate':
-        print("Evaluation command not yet implemented")
-        sys.exit(1)
-    else:
-        parser.print_help()
-        sys.exit(1)
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Enhanced TD-BERT")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("models", help="List model IDs and local checkpoint availability")
+    benchmark_parser = commands.add_parser("evaluate", help="Show saved gold-test benchmarks")
+    benchmark_parser.add_argument("--model", choices=MODELS, help="Show benchmarks for one model")
+    delegated = {
+        "train": "Train a model. Use --dataset all_domains for joint training",
+        "predict": "Run inference. Use --model to choose a registered checkpoint",
+        "web": "Launch the standalone website",
+    }
+    for command, description in delegated.items():
+        commands.add_parser(command, help=description, add_help=False)
+
+    args, options = parser.parse_known_args(argv)
+    if args.command in delegated:
+        os.environ.setdefault("PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION", "python")
+        if args.command == "train":
+            from src.train import main as train
+            return train(options)
+        if args.command == "predict":
+            from src.predict import main as predict
+            return predict(options)
+        return subprocess.call([sys.executable, "-m", "uvicorn", "web.server:app", *options], cwd=ROOT)
+
+    if options:
+        parser.error(f"Unrecognized arguments: {' '.join(options)}")
+    if args.command == "models":
+        for model_id, (name, _) in MODELS.items():
+            path = checkpoint_path(model_id)
+            status = "available" if path.is_file() else "missing checkpoint"
+            print(f"{model_id:17} {name:24} {status}")
+        return
+
+    results = load_benchmarks()
+    if args.model:
+        if args.model not in results:
+            benchmark_parser.error(f"No saved benchmark for {args.model}")
+        results = results[args.model]
+    print(json.dumps(results, indent=2))
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    sys.exit(main())

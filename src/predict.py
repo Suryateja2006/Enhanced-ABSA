@@ -10,9 +10,16 @@ import argparse
 import torch
 from transformers import AutoTokenizer
 import json
+from pathlib import Path
 
-from model import EnhancedTDBERT
-from data import LabelMapper
+if __package__:
+    from .model import EnhancedTDBERT
+    from .data import LabelMapper
+    from .model_registry import MODELS, checkpoint_path
+else:
+    from model import EnhancedTDBERT
+    from data import LabelMapper
+    from model_registry import MODELS, checkpoint_path
 
 
 def load_model(checkpoint_path, device='cpu'):
@@ -39,7 +46,7 @@ def load_model(checkpoint_path, device='cpu'):
         model_name=args['model_name'],
         num_classes=args['num_classes'],
         dropout=args['dropout']
-    )
+    ).float()
     
     # Load weights with compatibility fix
     state_dict = checkpoint['model_state_dict']
@@ -53,8 +60,6 @@ def load_model(checkpoint_path, device='cpu'):
     # Load the cleaned state dict (strict=False to ignore missing/unexpected keys)
     model.load_state_dict(state_dict, strict=False)
     model.to(device)
-    if device == "cpu" or not torch.cuda.is_available():
-        model = model.float()  # Convert to FP32 for CPU
     model.eval()
     
     print(f"Model loaded successfully")
@@ -321,28 +326,36 @@ def predict_multi(model, tokenizer, sentence, targets, label_mapper, device='cpu
     }
 
 
-def get_args():
+def get_args(argv=None):
     """Parse command line arguments."""
     parser = argparse.ArgumentParser(description='Predict with Enhanced TD-BERT')
     
-    parser.add_argument('--checkpoint', type=str, required=True,
-                       help='Path to model checkpoint')
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument('--model', choices=MODELS, help='Registered model ID')
+    selection.add_argument('--checkpoint', type=Path, help='Path to a custom model checkpoint')
     parser.add_argument('--sentence', type=str, required=True,
                        help='Input sentence')
     parser.add_argument('--targets', type=str, nargs='+', required=True,
                        help='Target aspect(s) - space separated')
-    parser.add_argument('--max_seq_length', type=int, default=128,
-                       help='Maximum sequence length')
+    parser.add_argument('--max_seq_length', type=int,
+                       help='Override the checkpoint maximum sequence length')
     parser.add_argument('--device', type=str, default='cuda' if torch.cuda.is_available() else 'cpu',
                        help='Device to use')
     parser.add_argument('--output', type=str, default=None,
                        help='Output JSON file (optional)')
     
-    return parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.model:
+        args.checkpoint = checkpoint_path(args.model)
+    if not args.checkpoint.is_file():
+        parser.error(f"Checkpoint not found: {args.checkpoint}")
+    if args.max_seq_length is not None and args.max_seq_length < 1:
+        parser.error("--max_seq_length must be positive")
+    return args
 
 
-def main():
-    args = get_args()
+def main(argv=None):
+    args = get_args(argv)
     
     print("=" * 60)
     print("Enhanced TD-BERT Inference")
@@ -355,6 +368,7 @@ def main():
     
     # Load model
     model, train_args = load_model(args.checkpoint, args.device)
+    max_seq_length = args.max_seq_length or train_args.get('max_seq_length', 128)
     
     # Initialize tokenizer and label mapper
     tokenizer = AutoTokenizer.from_pretrained(train_args['model_name'])
@@ -365,7 +379,7 @@ def main():
         # Single target prediction
         result = predict_single(
             model, tokenizer, args.sentence, args.targets[0],
-            label_mapper, args.device, args.max_seq_length
+            label_mapper, args.device, max_seq_length
         )
         
         print("\nPrediction:")
@@ -382,7 +396,7 @@ def main():
         # Multi-target prediction
         result = predict_multi(
             model, tokenizer, args.sentence, args.targets,
-            label_mapper, args.device, args.max_seq_length
+            label_mapper, args.device, max_seq_length
         )
         
         print("\nPredictions:")

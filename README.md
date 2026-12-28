@@ -150,6 +150,14 @@ scripts\run_train.bat --dataset tweet --batch_size 16 --num_epochs 6
 - `--output_dir`: Output directory (default: outputs)
 - `--seed`: Random seed (default: 42)
 
+### Train one model across all domains
+
+```powershell
+python train.py --dataset all_domains --max_seq_length 96 --batch_size 12 --gradient_accumulation_steps 2 --num_epochs 5
+```
+
+This trains one four-label model on the Laptop and Restaurant four-way data and Twitter. A grouped validation fold comes from the original training pool, and official gold splits are reserved for final evaluation. Checkpoint selection uses the mean validation macro-F1 across the three domains. The selected checkpoint is written to `outputs/models/all_domains/best_model.pt`, and overall, per-domain, and per-class test results go to `outputs/results_all_domains.json`.
+
 ### Resume Training
 
 ```bash
@@ -209,32 +217,28 @@ python predict.py --checkpoint outputs/models/laptop_3way/best_model.pt \
                   --output predictions.json
 ```
 
-### Interactive Demo (Streamlit App)
+### Web workspace
 
-**Launch the web interface:**
-```bash
-scripts\run_app.bat
+The standalone website provides a responsive analysis form, per-target results and class scores, JSON export, and a benchmark view backed by the Task 7 evaluation data. From the repository root with your model environment active:
+
+```powershell
+python -m pip install -r web/requirements.txt
+python run.py web --host 127.0.0.1 --port 8000
 ```
 
-Or directly:
-```bash
-# Windows
-set PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
-streamlit run app.py
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The Model picker defaults to All domains when its checkpoint is available. The first analysis loads the selected checkpoint from `outputs/models/`. The [website guide](web/README.md) covers the API, deployment steps, and model research roadmap.
 
-# Linux/Mac
-export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
-streamlit run app.py
+### Choose a model from the command line
+
+```powershell
+python run.py models
+python run.py predict --model all_domains --sentence "The screen is sharp, but the battery is weak." --targets screen battery
+python run.py evaluate --model all_domains
 ```
 
-The app provides:
-- 🔍 Single-target sentiment analysis with confidence scores
-- 🎯 Multi-target analysis with comparison charts
-- 📊 Interactive probability visualizations
-- 📖 Pre-loaded example sentences
-- ⚙️ Model configuration in sidebar
+The registry includes `all_domains`, `laptop_3way`, `laptop_4way`, `restaurant_3way`, `restaurant_4way`, and `tweet`. Prediction also accepts `--checkpoint` for a custom file. The `evaluate` command displays saved test metrics.
 
-The app will open in your browser at `http://localhost:8501`
+The model picker also groups **Sarcasm Best** and **Sarcasm Last** under All domains. Their CLI IDs are `all_domains_sarcasm_best` and `all_domains_sarcasm_last`. The adaptation script, `python -m scripts.train_sarcasm`, starts from the original `all_domains/last_model.pt` and writes the new checkpoints under `all_domains/sarcasm/`.
 
 ## Project Structure
 
@@ -247,13 +251,12 @@ TD-BERT/
 │   └── predict.py           # Inference script
 ├── scripts/                 # Utility scripts
 │   ├── run_train.bat        # Training wrapper (Windows)
-│   ├── run_app.bat          # App launcher (Windows)
 │   └── train_all_remaining.bat
 ├── data.py                  # Wrapper importing from src/
 ├── model.py                 # Wrapper importing from src/
 ├── train.py                 # Wrapper importing from src/
 ├── predict.py               # Wrapper importing from src/
-├── app.py                   # Streamlit demo app
+├── web/                     # Website frontend, API, and web dependencies
 ├── run.py                   # Unified runner
 ├── config.yaml              # Configuration file
 ├── requirements.txt         # Dependencies
@@ -398,7 +401,7 @@ Targets:
 6. Environment configuration
 7. End-to-end training verification (tiny subset test passed)
 8. Inference script (predict.py) with CLI interface
-9. Interactive Streamlit demo app
+9. Standalone website with model selection and benchmarks
 10. Comprehensive documentation
 
 🚀 **Ready for Full Training:**

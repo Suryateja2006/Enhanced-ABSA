@@ -1,5 +1,7 @@
 # Task 9: Streamlit Demo App
 
+This historical report documents the original demo. See the [website guide](../web/README.md) for the current interface and launch instructions.
+
 **Status**: ✅ COMPLETE  
 **Date**: 2026-09-14
 
