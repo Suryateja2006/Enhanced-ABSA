@@ -11,7 +11,6 @@ Features:
 
 import os
 import argparse
-import yaml
 import random
 import numpy as np
 import torch
@@ -21,7 +20,6 @@ from transformers import AutoTokenizer, get_linear_schedule_with_warmup
 from tqdm import tqdm
 from sklearn.metrics import f1_score, accuracy_score, classification_report
 from sklearn.model_selection import StratifiedGroupKFold
-import json
 from collections import Counter
 from datetime import datetime
 from math import ceil
@@ -31,10 +29,12 @@ if __package__:
     from .data import load_dataset, LabelMapper, ABSADataset, collate_fn_multi_target
     from .model import EnhancedTDBERT
     from .model_registry import MODELS, SARCASM_VARIANTS
+    from .results import save_result
 else:
     from data import load_dataset, LabelMapper, ABSADataset, collate_fn_multi_target
     from model import EnhancedTDBERT
     from model_registry import MODELS, SARCASM_VARIANTS
+    from results import save_result
 
 
 JOINT_DATASET = 'all_domains'
@@ -630,10 +630,7 @@ def main(argv=None):
             for name, loader in zip(('train', 'dev', 'test'), (train_loader, dev_loader, test_loader))
         }
     
-    results_path = os.path.join(args.output_dir, f'results_{args.dataset}.json')
-    with open(results_path + '.tmp', 'w') as f:
-        json.dump(results, f, indent=2)
-    os.replace(results_path + '.tmp', results_path)
+    results_path = save_result(args.output_dir, f'results_{args.dataset}.json', results)
     
     print(f"\nResults saved to: {results_path}")
     print("\nTraining complete!")

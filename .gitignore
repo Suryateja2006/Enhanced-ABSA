@@ -1,5 +1,10 @@
 ﻿# Datasets (large files)
-datasets/
+/datasets/*
+!/datasets/generated/
+/datasets/generated/*
+!/datasets/generated/sarcasm_train.jsonl
+!/datasets/generated/sarcasm_validation.jsonl
+!/datasets/generated/literal_sentiment_test_100.csv
 
 # Python cache
 __pycache__/
@@ -26,8 +31,9 @@ ENV/
 *.safetensors
 outputs/models/
 
-# Keep results JSON files in outputs/
-!outputs/results_*.json
+# Temporary training-result writes
+/outputs/.results.lock
+/outputs/.results.tmp
 
 # Environment files
 .env

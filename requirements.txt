@@ -1,21 +1,15 @@
-# Core dependencies for Enhanced TD-BERT with DeBERTa-v3
-# Compatible versions verified to work together
-torch==2.0.1
-torchvision==0.15.2
-transformers==4.30.0
-numpy>=1.24.0,<2.0.0
-protobuf==3.20.3
-scikit-learn>=1.3.0
-pandas>=2.0.0
-tqdm>=4.65.0
-pyyaml>=6.0
-sentencepiece>=0.1.99
-tiktoken>=0.5.0
+# Shared training, inference, and website dependencies (Python 3.11–3.13).
+torch>=2.6,<3
+transformers>=5.15,<6
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+tqdm>=4.65,<5
 
-# Development
-matplotlib>=3.7.0
-seaborn>=0.12.0
+# DeBERTa tokenizer
+sentencepiece>=0.2.0,<1
+protobuf>=3.20.3,<8
+tiktoken>=0.7,<1
 
-# Note: Set these environment variables before running:
-# PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
-# Or use the provided run_train.bat wrapper script
+# Website
+starlette>=0.49.1,<2
+uvicorn>=0.30,<1

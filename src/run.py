@@ -6,7 +6,7 @@ import os
 import subprocess
 import sys
 
-from src.model_registry import MODELS, ROOT, checkpoint_path, load_benchmarks
+from .model_registry import MODELS, ROOT, checkpoint_path, load_benchmarks
 
 
 def main(argv=None):
@@ -27,10 +27,10 @@ def main(argv=None):
     if args.command in delegated:
         os.environ.setdefault("PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION", "python")
         if args.command == "train":
-            from src.train import main as train
+            from .train import main as train
             return train(options)
         if args.command == "predict":
-            from src.predict import main as predict
+            from .predict import main as predict
             return predict(options)
         return subprocess.call([sys.executable, "-m", "uvicorn", "web.server:app", *options], cwd=ROOT)
 

@@ -2,7 +2,6 @@
 
 import json
 import random
-from pathlib import Path
 from types import SimpleNamespace
 
 import torch
@@ -10,8 +9,9 @@ from torch.utils.data import DataLoader
 from transformers import AutoTokenizer
 
 from src.data import ABSADataset, LabelMapper
-from src.model_registry import checkpoint_path
+from src.model_registry import ROOT, checkpoint_path
 from src.predict import load_model
+from src.results import save_result
 from src.train import collate_joint, evaluate, load_joint_splits, save_checkpoint, set_seed, train_epoch
 
 
@@ -122,8 +122,10 @@ def main():
     held_out = make_examples(NEGATIVE_EVENTS, "I'd recommend the {target} to my worst enemy after {event}.", 0)
     held_out += make_examples(POSITIVE_EVENTS, "How awful of the {target} to actually deliver: {event}.", 2)
     assert len(generated) == 500 and len({row["sentence"] for row in generated + held_out}) == 550
+    dataset_dir = ROOT / "datasets" / "generated"
+    dataset_dir.mkdir(parents=True, exist_ok=True)
     for name, examples in (("train", generated), ("validation", held_out)):
-        with Path(f"outputs/sarcasm_{name}.jsonl").open("w", encoding="utf-8") as stream:
+        with (dataset_dir / f"sarcasm_{name}.jsonl").open("w", encoding="utf-8") as stream:
             for example in examples:
                 stream.write(json.dumps(example) + "\n")
 
@@ -174,8 +176,7 @@ def main():
             model.load_state_dict(payload["model_state_dict"])
             del payload
         results["checkpoints"][variant] = evaluate(model, test, args, labels, amp)
-    Path("outputs/results_all_domains_sarcasm.json").write_text(
-        json.dumps(results, indent=2) + "\n", encoding="utf-8")
+    save_result(ROOT / "outputs", "results_all_domains_sarcasm.json", results)
 
 
 if __name__ == "__main__":

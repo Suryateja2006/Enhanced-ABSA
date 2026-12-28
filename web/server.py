@@ -149,9 +149,8 @@ async def benchmarks(request):
 
     return JSONResponse({
         "results": list(results.values()),
-        "source": "reports/evaluation_results_task7.json",
-        "sources": ["reports/evaluation_results_task7.json", "outputs/results_all_domains.json",
-                    "outputs/results_all_domains_sarcasm.json"],
+        "source": "outputs/RESULTS.md",
+        "sources": ["outputs/RESULTS.md"],
     })
 
 

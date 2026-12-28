@@ -1,6 +1,0 @@
-"""
-Data loading wrapper for Enhanced TD-BERT.
-Imports from src/ directory for clean organization.
-"""
-
-from src.data import *

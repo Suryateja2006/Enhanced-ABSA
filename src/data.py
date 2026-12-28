@@ -12,7 +12,6 @@ import os
 import re
 from collections import defaultdict
 from typing import List, Dict, Tuple, Optional
-import yaml
 
 
 class LabelMapper:
@@ -320,13 +319,6 @@ def load_dataset(file_path: str, label_mapper: LabelMapper, format_type: str = '
     grouped_examples = group_by_sentence(examples)
     
     return grouped_examples
-
-
-def load_config(config_path: str = 'config.yaml') -> Dict:
-    """Load configuration from YAML file."""
-    with open(config_path, 'r') as f:
-        config = yaml.safe_load(f)
-    return config
 
 
 def get_dataset_stats(examples: List[Dict]) -> Dict:

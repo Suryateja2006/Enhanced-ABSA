@@ -2,4 +2,4 @@
 set -euo pipefail
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
-exec "${PYTHON:-python}" run.py "$@"
+exec "${PYTHON:-python}" -m src.run "$@"

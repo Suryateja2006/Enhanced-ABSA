@@ -594,9 +594,10 @@ if __name__ == '__main__':
         print("  [SKIP] Model not available")
     else:
         try:
-            import sys
-            sys.path.insert(0, '.')
-            from data import load_dataset, LabelMapper, ABSADataset, collate_fn_multi_target
+            if __package__:
+                from .data import load_dataset, LabelMapper, ABSADataset, collate_fn_multi_target
+            else:
+                from data import load_dataset, LabelMapper, ABSADataset, collate_fn_multi_target
             from transformers import AutoTokenizer
             from torch.utils.data import DataLoader
             

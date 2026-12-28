@@ -1,9 +1,12 @@
 """Model IDs, checkpoint locations, and saved benchmarks shared by the apps."""
 
-import json
 import os
 from pathlib import Path
 
+if __package__:
+    from .results import RESULTS_FILE, load_results
+else:
+    from results import RESULTS_FILE, load_results
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = {
@@ -32,14 +35,11 @@ def checkpoint_path(model_id):
 
 
 def load_benchmarks():
-    report_path = ROOT / "reports" / "evaluation_results_task7.json"
-    with report_path.open(encoding="utf-8") as source:
-        results = json.load(source)
+    records = load_results(ROOT / "outputs" / RESULTS_FILE)
+    results = dict(records.get("benchmarks_specialists.json", {}))
 
-    joint_path = ROOT / "outputs" / "results_all_domains.json"
-    if joint_path.is_file():
-        with joint_path.open(encoding="utf-8") as source:
-            joint = json.load(source)
+    joint = records.get("results_all_domains.json")
+    if joint:
         metrics = joint["test_metrics"]
         neutral = metrics["report"]["neutral"]
         results["all_domains"] = {
@@ -49,10 +49,8 @@ def load_benchmarks():
             "per_domain": metrics["per_domain"],
             "best_epoch": joint["best_epoch"],
         }
-    sarcasm_path = ROOT / "outputs" / "results_all_domains_sarcasm.json"
-    if sarcasm_path.is_file():
-        with sarcasm_path.open(encoding="utf-8") as source:
-            sarcasm = json.load(source)
+    sarcasm = records.get("results_all_domains_sarcasm.json")
+    if sarcasm:
         for model_id, variant in SARCASM_VARIANTS.items():
             metrics = sarcasm["checkpoints"][variant]
             neutral = metrics["report"]["neutral"]
