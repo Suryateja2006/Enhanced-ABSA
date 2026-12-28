@@ -18,6 +18,7 @@ def main(argv=None):
     delegated = {
         "train": "Train a model. Use --dataset all_domains for joint training",
         "predict": "Run inference. Use --model to choose a registered checkpoint",
+        "prepare-data": "Convert local publisher data to the shared JSONL format",
         "web": "Launch the standalone website",
     }
     for command, description in delegated.items():
@@ -32,6 +33,9 @@ def main(argv=None):
         if args.command == "predict":
             from .predict import main as predict
             return predict(options)
+        if args.command == "prepare-data":
+            from scripts.prepare_datasets import main as prepare
+            return prepare(options)
         return subprocess.call([sys.executable, "-m", "uvicorn", "web.server:app", *options], cwd=ROOT)
 
     if options:

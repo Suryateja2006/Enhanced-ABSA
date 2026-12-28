@@ -20,11 +20,29 @@ On macOS or Linux, activate with `source .venv/bin/activate`. The same requireme
 python -m src.run web --host 127.0.0.1 --port 8000
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Choose a model, enter a sentence and its targets, then select **Analyze sentiment**. The website can export prediction results as JSON and display saved test benchmarks.
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Choose a model, enter a sentence and its targets, then select **Analyze sentiment**. The website can export prediction results as JSON.
 
-Checkpoints live under `outputs/models/` and are stored separately from Git. The model picker shows which checkpoint files are available locally. The initial prediction needs the DeBERTa encoder and tokenizer from the Hugging Face cache or Hub.
+Checkpoints live under `outputs/models/` and are stored separately from Git. A fresh clone can open the website after installing dependencies. To enable predictions, train a checkpoint or supply a trusted compatible one. Training and the first prediction need the DeBERTa encoder and tokenizer from the Hugging Face cache or Hub.
 
-Full training and evaluation results, including run timestamps, are stored in [outputs/RESULTS.md](outputs/RESULTS.md).
+## Train from a fresh clone
+
+The trainer reads the SemEval Laptop, SemEval Restaurant, Twitter, and generated examples from `datasets/`. Run the following from the repository root after installing the requirements:
+
+```powershell
+python -m src.run train --dataset all_domains --include-sarcasm --max_seq_length 96 --batch_size 12 --gradient_accumulation_steps 2 --num_epochs 5
+python -m src.run web --host 127.0.0.1 --port 8000
+```
+
+Training creates the checkpoint files below. Open the website, or refresh it if it was already open, and choose the corresponding entry in the **Model** picker.
+
+| Model picker | File created by training |
+|---|---|
+| Unified Best | `outputs/models/all_domains/unified/best_model.pt` |
+| Unified Last | `outputs/models/all_domains/unified/last_model.pt` |
+
+Run `python -m src.run models` to check which checkpoints the website can find. To train a specialist, replace the joint command with `python -m src.run train --dataset laptop_4way` (or use another dataset ID) and select the matching model in the website. The dataset converter is optional for the included files. See the [dataset guide](datasets/README.md) for the supported layouts.
+
+Full training and evaluation results, including run timestamps, are stored in [reports/RESULTS.md](reports/RESULTS.md).
 
 ```powershell
 python -m src.run models
@@ -34,15 +52,17 @@ python -m src.run evaluate --model all_domains_sarcasm_best
 
 The last command reads saved benchmark results. To measure a checkpoint again, run `python -m scripts.evaluate --model all_domains_sarcasm_best`. The predictor also accepts `--checkpoint` for a custom local file.
 
+See [Training and evaluation](reports/TRAINING.md) for warm-start and resume commands.
+
 ## Layout
 
 | Path | Contents |
 |---|---|
 | `src/` | Data pipeline, model architecture, training, inference, registry, and command runner |
 | `web/` | Starlette API and browser frontend |
-| `scripts/` | Training launchers, sarcasm adaptation, and gold-test evaluation |
-| `reports/` | Training guide, benchmark report, and removal inventory |
-| `outputs/` | Saved evaluation metrics, training logs, and local checkpoints |
+| `scripts/` | Gold-test evaluation |
+| `reports/` | Training guide, benchmark summary, and complete saved results |
+| `outputs/` | Local model checkpoints and isolated experiment artifacts |
 | `datasets/` | Local SemEval and Twitter splits and versioned generated test and training data |
 
 ## Deploy
@@ -55,4 +75,4 @@ Run one Uvicorn worker behind an HTTPS reverse proxy and bind Uvicorn to loopbac
 
 - [Training and evaluation](reports/TRAINING.md)
 - [Benchmarks and limitations](reports/BENCHMARKS.md)
-- [Removed and moved files](reports/CLEANUP.md)
+- [Complete saved results](reports/RESULTS.md)

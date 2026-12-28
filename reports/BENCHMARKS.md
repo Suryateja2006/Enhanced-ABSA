@@ -19,5 +19,5 @@ Both sarcasm checkpoints scored 96% on 50 synthetic validation cases, compared w
 
 ## Data behind the website
 
-- [Complete specialist, joint, and sarcasm results](../outputs/RESULTS.md)
-- [Literal sentiment examples](../datasets/generated/literal_sentiment_test_100.csv)
+- [Complete specialist, joint, and sarcasm results](RESULTS.md)
+- [Literal sentiment examples](../datasets/generated/literal_test.jsonl)

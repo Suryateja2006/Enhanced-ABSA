@@ -15,8 +15,7 @@
       <span>TD-BERT<small>Sentiment workspace</small></span>
     </a>
     <nav aria-label="Workspace">
-      <a href="#analysis" class="active"><span aria-hidden="true">⊞</span> Analyze</a>
-      <a href="#benchmarks"><span aria-hidden="true">▥</span> Benchmarks</a>
+      <a href="#analysis" class="active" aria-current="location"><span aria-hidden="true">⊞</span> Analyze</a>
     </nav>
     <div class="sidebar-footer">
       <div><i class="status-dot" id="status-dot"></i><span id="service-status">Connecting…</span></div>
@@ -56,6 +55,12 @@
             <label for="model">Model</label>
             <select id="model" aria-describedby="model-help" required disabled><option>Loading models…</option></select>
             <p class="field-help" id="model-help"></p>
+            <div class="checkpoint-help" id="checkpoint-help" hidden>
+              <p>From the cloned repo, install dependencies and train a model.</p>
+              <code>python -m pip install -r requirements.txt</code>
+              <code>python -m src.run train --dataset all_domains --include-sarcasm</code>
+              <p>Refresh after training and select Unified Best or Unified Last in the Model picker.</p>
+            </div>
 
             <button type="submit" id="submit" class="primary" disabled>Analyze sentiment <span aria-hidden="true">→</span></button>
             <p id="form-message" class="message" role="status"></p>
@@ -84,19 +89,6 @@
       </div>
     </section>
 
-    <section id="benchmarks" aria-labelledby="benchmark-title">
-      <header class="section-header">
-        <h2 id="benchmark-title">Model benchmarks</h2>
-        <p>Saved test-set results from the project evaluation.</p>
-      </header>
-      <div class="panel table-wrap" role="region" aria-labelledby="benchmark-title" tabindex="0">
-        <table>
-          <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Macro-F1</th><th scope="col">Neutral accuracy</th><th scope="col">Single-target F1</th><th scope="col">Multi-target F1</th></tr></thead>
-          <tbody id="benchmark-rows"><tr><td colspan="6">Loading benchmarks…</td></tr></tbody>
-        </table>
-      </div>
-      <p class="benchmark-note">Source: saved gold test results. A dash means the metric was unavailable.</p>
-    </section>
   </main>
 </body>
 </html>

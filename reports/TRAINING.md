@@ -8,6 +8,8 @@ Joint training uses the four-way SemEval Laptop and Restaurant variants plus Twi
 
 The supplied validation files mirror the gold test files. Joint training creates a seeded, sentence-grouped validation fold from the training pool instead. Training excludes normalized sentence matches from the gold split. The recorded joint run had 8,799 training sentences (11,064 targets), 977 validation sentences (1,230 targets), and 1,720 test sentences (2,480 targets). It averaged per-domain validation macro-F1 to select its checkpoint.
 
+See [Dataset setup](../datasets/README.md) to prepare publisher files in the same JSONL format as the bundled examples. Use `--dataset generated_demo` to train using only the included data.
+
 ## Train and resume
 
 Run from the repository root with the environment from the README active.
@@ -19,15 +21,19 @@ python -m src.run train --dataset laptop_3way --batch_size 16 --num_epochs 6
 
 Use `--data_dir` for a different dataset root, `--device cpu` to force CPU training, and `--tiny_subset` for a smoke test. For an interrupted joint run, rerun the original arguments with `--resume outputs/models/all_domains/last_model.pt`. The joint trainer saves `best_model.pt` and `last_model.pt` under `outputs/models/all_domains/`.
 
-On Windows, `scripts\run_train.bat` forwards the arguments to the same trainer. `scripts\train_all_remaining.bat` runs the Restaurant three-way, Restaurant four-way, and Twitter training sequence. The individual training modes use the historical split files. Use a distinct validation split for new model comparisons.
+The individual training modes use the historical split files. Use a distinct validation split for new model comparisons. By default, tiny-subset runs write under `outputs/smoke/`.
 
-## Sarcasm adaptation
+## Joint training with sarcasm
 
 ```bash
-python -m scripts.train_sarcasm
+python -m src.run train --dataset all_domains --include-sarcasm --batch_size 12 --gradient_accumulation_steps 2
 ```
 
-This starts from the original joint `last_model.pt` with a fresh optimizer, generates 500 sarcastic examples, and mixes them with 1,500 original training sentences. It saves both synthetic datasets under `datasets/generated/` and stores the validation-selected and final checkpoints under `outputs/models/all_domains/sarcasm/`. The script checks for existing adapted checkpoints before running. The synthetic validation uses unseen wording patterns over the same underlying situations.
+This mixes the 500 saved sarcasm examples from `datasets/generated/` with the joint training split. Best selection averages domain-balanced validation macro-F1 and synthetic positive/negative macro-F1. The trainer evaluates both checkpoints on the official gold tests and saves them to `outputs/models/all_domains/unified/`. The website registers these as **Unified Best** and **Unified Last**.
+
+To start from the existing weights with a fresh optimizer, add `--init-checkpoint outputs/models/all_domains/last_model.pt --learning_rate 5e-6`. Add `--replay-size 1500` to use a seeded sample of 1,500 original training sentences alongside the sarcasm data. `--resume` continues a run with its optimizer, scheduler, and epoch. Each unified training directory holds one run. Use a separate `--output_dir` for experiments you want to keep outside the website's default checkpoint directory.
+
+The existing sarcasm checkpoints under `outputs/models/all_domains/sarcasm/` remain selectable. Synthetic validation uses new wording over familiar scenarios, so it does not establish real-world sarcasm performance.
 
 ## Evaluate
 
@@ -36,4 +42,4 @@ python -m scripts.evaluate --model all_domains_sarcasm_best --save
 python -m src.run evaluate --model all_domains_sarcasm_best
 ```
 
-The first command scores the checkpoint on its gold test split and appends the results to [the results archive](../outputs/RESULTS.md). The second displays the saved website benchmark. The local SemEval and Twitter splits and checkpoints are Git-ignored. Saved metrics and generated examples are versioned separately from the weights.
+The first command scores the checkpoint on its gold test split and appends the results to [the results archive](RESULTS.md). The second displays the saved benchmark. Default training runs also append to this archive. Runs with a custom output directory keep their results alongside their checkpoints. Model checkpoints are Git-ignored and created locally when training runs.

@@ -7,6 +7,7 @@ from time import monotonic, sleep
 
 
 RESULTS_FILE = "RESULTS.md"
+REPORTS_DIR = Path(__file__).resolve().parents[1] / "reports"
 INTRO = "# Evaluation and training results\n"
 SECTION = re.compile(r"^## [\x60]([A-Za-z0-9_.-]+)[\x60]\n\n[\x60]{3}json\n(.*?)\n[\x60]{3}$", re.M | re.S)
 
@@ -98,16 +99,17 @@ def render_archive(records):
             for dataset, entry in sorted(result.items()):
                 label = "Twitter 3-way" if dataset == "tweet" else dataset.replace("_", " ").replace("way", "-way").capitalize()
                 add(dataset, f"{label} (gold test)", entry, entry["overall"])
+        elif "checkpoints" in result:
+            recipe = "Unified" if scope == "all_domains_unified" else "Sarcasm"
+            add(scope, f"{recipe} training and validation", {
+                key: value for key, value in result.items() if key != "checkpoints"
+            })
+            for variant, metrics in sorted(result["checkpoints"].items()):
+                add(scope, f"{recipe} {variant.title()} (gold test)", metrics, metrics)
         elif "test_metrics" in result:
             metrics = result["test_metrics"] if scope == "all_domains" else None
             label = "All domains (gold test)" if metrics is not None else f"{title.capitalize()} (training run)"
             add(scope, label, result, metrics)
-        elif "checkpoints" in result:
-            add(scope, "Sarcasm fine-tuning and validation", {
-                key: value for key, value in result.items() if key != "checkpoints"
-            })
-            for variant, metrics in sorted(result["checkpoints"].items()):
-                add(scope, f"Sarcasm {variant.title()} (gold test)", metrics, metrics)
         else:
             add(scope, title, result, result if "accuracy" in result else None)
 

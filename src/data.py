@@ -10,6 +10,7 @@ This module handles:
 
 import os
 import re
+import json
 from collections import defaultdict
 from typing import List, Dict, Tuple, Optional
 
@@ -286,6 +287,34 @@ def group_by_sentence(examples: List[Dict]) -> List[Dict]:
     return grouped_examples
 
 
+def load_target_jsonl(file_path, label_mapper):
+    """Read prepared aspect annotations without rediscovering target spans."""
+    examples = []
+    with open(file_path, encoding="utf-8-sig") as stream:
+        for line_number, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            example = json.loads(line)
+            sentence = example["sentence"]
+            targets = []
+            for target in example["targets"]:
+                start, end, label = (target[key] for key in ("start", "end", "label"))
+                if (
+                    type(start) is not int or type(end) is not int
+                    or not 0 <= start < end <= len(sentence)
+                    or sentence[start:end] != target["text"]
+                    or type(label) is not int or not 0 <= label < 4
+                ):
+                    raise ValueError(f"{file_path}:{line_number}: invalid target span or sentiment label")
+                if label < label_mapper.num_classes:
+                    targets.append(target)
+            if targets:
+                examples.append(dict(example, targets=targets))
+    if not examples:
+        raise ValueError(f"No matching labeled targets found in {file_path}")
+    return examples
+
+
 def load_dataset(file_path: str, label_mapper: LabelMapper, format_type: str = 'auto') -> List[Dict]:
     """
     Load and parse a dataset file, grouping into multi-target examples.
@@ -293,11 +322,15 @@ def load_dataset(file_path: str, label_mapper: LabelMapper, format_type: str = '
     Args:
         file_path: Path to dataset file
         label_mapper: Label mapper
-        format_type: 'auto', 'semeval', or 'twitter'
+        format_type: 'auto', 'semeval', 'twitter', or 'jsonl'
     
     Returns:
         List of grouped multi-target examples
     """
+    file_path = os.fspath(file_path)
+    if format_type == 'jsonl' or (format_type == 'auto' and file_path.endswith('.jsonl')):
+        return load_target_jsonl(file_path, label_mapper)
+
     # Auto-detect format
     if format_type == 'auto':
         if file_path.endswith('.tsv'):

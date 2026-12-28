@@ -23,18 +23,19 @@ from sklearn.model_selection import StratifiedGroupKFold
 from collections import Counter
 from datetime import datetime
 from math import ceil
+from pathlib import Path
 
 # Import our modules
 if __package__:
     from .data import load_dataset, LabelMapper, ABSADataset, collate_fn_multi_target
     from .model import EnhancedTDBERT
-    from .model_registry import MODELS, SARCASM_VARIANTS
-    from .results import save_result
+    from .model_registry import JOINT_VARIANTS, MODELS
+    from .results import REPORTS_DIR, save_result
 else:
     from data import load_dataset, LabelMapper, ABSADataset, collate_fn_multi_target
     from model import EnhancedTDBERT
-    from model_registry import MODELS, SARCASM_VARIANTS
-    from results import save_result
+    from model_registry import JOINT_VARIANTS, MODELS
+    from results import REPORTS_DIR, save_result
 
 
 JOINT_DATASET = 'all_domains'
@@ -60,19 +61,23 @@ def get_args(argv=None):
     
     # Data
     parser.add_argument('--dataset', type=str, default='laptop_3way',
-                       choices=[model_id for model_id in MODELS if model_id not in SARCASM_VARIANTS],
+                       choices=[model_id for model_id in MODELS if model_id not in JOINT_VARIANTS],
                        help='Dataset to use')
     parser.add_argument('--data_dir', type=str, default='datasets',
                        help='Data directory')
+    parser.add_argument('--include-sarcasm', action='store_true',
+                       help='Mix generated sarcasm into all-domains training')
+    parser.add_argument('--replay-size', type=int,
+                       help='Sample this many original sentences when mixing sarcasm (default: all)')
     
     # Model
-    parser.add_argument('--model_name', type=str, default='microsoft/deberta-v3-base',
+    parser.add_argument('--model_name', type=str,
                        help='Pretrained model name')
     parser.add_argument('--num_classes', type=int, default=3,
                        help='Number of classes (3 or 4)')
-    parser.add_argument('--max_seq_length', type=int, default=128,
+    parser.add_argument('--max_seq_length', type=int,
                        help='Maximum sequence length')
-    parser.add_argument('--dropout', type=float, default=0.1,
+    parser.add_argument('--dropout', type=float,
                        help='Dropout probability')
     
     # Training
@@ -104,8 +109,9 @@ def get_args(argv=None):
                        help='Output directory')
     parser.add_argument('--checkpoint_dir', type=str, default=None,
                        help='Checkpoint directory (defaults to output_dir/checkpoints)')
-    parser.add_argument('--resume', type=str, default=None,
-                       help='Path to checkpoint to resume from')
+    start = parser.add_mutually_exclusive_group()
+    start.add_argument('--resume', help='Resume model, optimizer, scheduler, and epoch from a checkpoint')
+    start.add_argument('--init-checkpoint', help='Start a new training run from checkpoint weights')
     parser.add_argument('--save_steps', type=int, default=500,
                        help='Save checkpoint every N steps')
     
@@ -114,18 +120,46 @@ def get_args(argv=None):
                        help='Use tiny subset for testing (50 examples, 1 epoch)')
     
     args = parser.parse_args(argv)
+    if args.include_sarcasm and args.dataset != JOINT_DATASET:
+        parser.error("--include-sarcasm requires --dataset all_domains")
+    if args.replay_size is not None and (not args.include_sarcasm or args.replay_size < 1):
+        parser.error("--replay-size requires --include-sarcasm and a positive count")
     if args.dataset == JOINT_DATASET:
         args.num_classes = 4
     
     # Set default checkpoint dir - dataset-specific for Section 35
+    if args.tiny_subset and args.output_dir == 'outputs':
+        args.output_dir = os.path.join(args.output_dir, 'smoke')
     if args.checkpoint_dir is None:
         args.checkpoint_dir = os.path.join(args.output_dir, 'models', args.dataset)
+        if args.include_sarcasm:
+            args.checkpoint_dir = os.path.join(args.checkpoint_dir, 'unified')
     
     return args
 
 
 def get_dataset_paths(args, dataset=None):
     """Get dataset file paths based on dataset name."""
+    dataset = dataset or args.dataset
+    root = Path(args.data_dir)
+    if dataset == "generated_demo":
+        generated = root / "generated"
+        files = ("sarcasm_train.jsonl", "sarcasm_validation.jsonl", "literal_test.jsonl")
+        return tuple((str(generated / name), "jsonl") for name in files), 4
+
+    prepared_domains = {
+        'laptop_3way': 'laptop', 'laptop_4way': 'laptop',
+        'restaurant_3way': 'restaurant', 'restaurant_4way': 'restaurant',
+        'tweet': 'twitter',
+    }
+    if dataset in prepared_domains:
+        prepared = root / "prepared" / prepared_domains[dataset]
+        train, test = prepared / "train.jsonl", prepared / "test.jsonl"
+        if train.exists() or test.exists():
+            if not train.is_file() or not test.is_file():
+                raise FileNotFoundError(f"Both train.jsonl and test.jsonl are required under {prepared}")
+            return ((str(train), "jsonl"), None, (str(test), "jsonl")), MODELS[dataset][1]
+
     dataset_map = {
         'laptop_3way': {
             'train': ('datasets/semeval14/laptops/3way/train.tsv', 'semeval'),
@@ -159,7 +193,6 @@ def get_dataset_paths(args, dataset=None):
         }
     }
     
-    dataset = dataset or args.dataset
     if dataset not in dataset_map:
         raise ValueError(f"Unknown dataset: {dataset}")
     
@@ -169,6 +202,10 @@ def get_dataset_paths(args, dataset=None):
         for path, file_format in (paths[key] for key in ('train', 'dev', 'test'))
     )
     return splits, paths['num_classes']
+
+
+def sentence_key(example):
+    return ' '.join(example['sentence'].casefold().split())
 
 
 def load_joint_splits(args, label_mapper):
@@ -181,31 +218,35 @@ def load_joint_splits(args, label_mapper):
             examples = load_dataset(path, label_mapper, format_type=file_format)
             splits[name].extend(dict(example, domain=domain) for example in examples)
 
-    def sentence_key(example):
-        return ' '.join(example['sentence'].casefold().split())
+    return grouped_validation(splits['train'], splits['test'], args.seed)
 
-    test_keys = set(map(sentence_key, splits['test']))
-    pool = [example for example in splits['train'] if sentence_key(example) not in test_keys]
-    print(f"  Excluded {len(splits['train']) - len(pool)} training sentences that occur in the gold test split.")
 
+def grouped_validation(original, test, seed):
     # The distributed dev files mirror the gold test files. Create a
     # validation fold from the training pool, grouped across all domains.
+    test_keys = set(map(sentence_key, test))
+    pool = [example for example in original if sentence_key(example) not in test_keys]
+    print(f"  Excluded {len(original) - len(pool)} training sentences that occur in the gold test split.")
     groups = []
     strata = []
     for example in pool:
         groups.extend([sentence_key(example)] * len(example['targets']))
         strata.extend(f"{example['domain']}:{target['label']}" for target in example['targets'])
-    splitter = StratifiedGroupKFold(n_splits=10, shuffle=True, random_state=args.seed)
+    folds = min(10, len(set(groups)))
+    if folds < 2:
+        raise ValueError("At least two independent training sentences are needed to create validation data.")
+    splitter = StratifiedGroupKFold(n_splits=folds, shuffle=True, random_state=seed)
     _, validation_indices = next(splitter.split(np.zeros(len(groups)), strata, groups))
     validation_keys = {groups[index] for index in validation_indices}
     train = [example for example in pool if sentence_key(example) not in validation_keys]
     dev = [example for example in pool if sentence_key(example) in validation_keys]
-    for name, examples in (('train', train), ('dev', dev), ('test', splits['test'])):
+    domains = {example['domain'] for example in original}
+    for name, examples in (('train', train), ('dev', dev), ('test', test)):
         counts = Counter(example['domain'] for example in examples)
         print(f"  {name} sentences by domain: {dict(counts)}")
-        if set(counts) != set(JOINT_SOURCES):
+        if set(counts) != domains:
             raise ValueError(f"The {name} split does not contain every domain.")
-    return train, dev, splits['test']
+    return train, dev, test
 
 
 def collate_joint(batch):
@@ -226,13 +267,23 @@ def create_dataloaders(args, tokenizer, label_mapper):
         collate = collate_joint
     else:
         paths, _ = get_dataset_paths(args)
-        for name, (path, _) in zip(('train', 'dev', 'test'), paths):
-            print(f"  {name}: {path}")
+        for name, spec in zip(('train', 'dev', 'test'), paths):
+            if spec:
+                print(f"  {name}: {spec[0]}")
         train_examples, dev_examples, test_examples = [
-            load_dataset(path, label_mapper, format_type=file_format)
-            for path, file_format in paths
+            load_dataset(spec[0], label_mapper, format_type=spec[1]) if spec else None
+            for spec in paths
         ]
-        collate = collate_fn_multi_target
+        if dev_examples is None:
+            train_examples, dev_examples, test_examples = grouped_validation(
+                [dict(example, domain=args.dataset) for example in train_examples],
+                [dict(example, domain=args.dataset) for example in test_examples],
+                args.seed,
+            )
+        collate = collate_joint if paths[0][1] == 'jsonl' else collate_fn_multi_target
+
+    original_train_keys = set(map(sentence_key, train_examples)) if args.include_sarcasm else set()
+    original_eval_keys = set(map(sentence_key, dev_examples + test_examples)) if args.include_sarcasm else set()
     
     # Use tiny subset for testing
     if args.tiny_subset:
@@ -247,37 +298,40 @@ def create_dataloaders(args, tokenizer, label_mapper):
     print(f"  Dev examples: {len(dev_examples)}")
     print(f"  Test examples: {len(test_examples)}")
     
-    # Create datasets
-    train_dataset = ABSADataset(train_examples, tokenizer, args.max_seq_length, label_mapper)
-    dev_dataset = ABSADataset(dev_examples, tokenizer, args.max_seq_length, label_mapper)
-    test_dataset = ABSADataset(test_examples, tokenizer, args.max_seq_length, label_mapper)
-    
-    # Create dataloaders
-    train_loader = DataLoader(
-        train_dataset,
-        batch_size=args.batch_size,
-        shuffle=True,
-        collate_fn=collate,
-        num_workers=args.num_workers
-    )
-    
-    dev_loader = DataLoader(
-        dev_dataset,
-        batch_size=args.batch_size,
-        shuffle=False,
-        collate_fn=collate,
-        num_workers=args.num_workers
-    )
-    
-    test_loader = DataLoader(
-        test_dataset,
-        batch_size=args.batch_size,
-        shuffle=False,
-        collate_fn=collate,
-        num_workers=args.num_workers
-    )
-    
-    return train_loader, dev_loader, test_loader
+    def loader(examples, shuffle=False):
+        return DataLoader(
+            ABSADataset(examples, tokenizer, args.max_seq_length, label_mapper),
+            batch_size=args.batch_size,
+            shuffle=shuffle,
+            collate_fn=collate,
+            num_workers=args.num_workers,
+        )
+
+    sarcasm_loader = None
+    if args.include_sarcasm:
+        generated_dir = Path(args.data_dir) / "generated"
+        synthetic_train, synthetic_dev = [
+            load_dataset(generated_dir / f"sarcasm_{split}.jsonl", label_mapper)
+            for split in ("train", "validation")
+        ]
+        synthetic_train_keys = set(map(sentence_key, synthetic_train))
+        synthetic_dev_keys = set(map(sentence_key, synthetic_dev))
+        if (
+            synthetic_train_keys & (synthetic_dev_keys | original_eval_keys)
+            or synthetic_dev_keys & (original_train_keys | original_eval_keys)
+        ):
+            raise ValueError("Sarcasm files overlap another split; keep training, validation, and test sentences separate.")
+        if args.replay_size is not None:
+            replay_size = min(args.replay_size, len(train_examples))
+            train_examples = random.Random(args.seed).sample(train_examples, replay_size)
+        if args.tiny_subset:
+            synthetic_train = synthetic_train[:12] + synthetic_train[-12:]
+            synthetic_dev = synthetic_dev[:6] + synthetic_dev[-6:]
+        print(f"Mixing {len(train_examples)} original training sentences with {len(synthetic_train)} sarcasm sentences.")
+        train_examples = train_examples + synthetic_train
+        sarcasm_loader = loader(synthetic_dev)
+
+    return loader(train_examples, shuffle=True), loader(dev_examples), loader(test_examples), sarcasm_loader
 
 
 def train_epoch(model, train_loader, optimizer, scheduler, args, epoch, amp=False, class_weights=None):
@@ -331,7 +385,7 @@ def train_epoch(model, train_loader, optimizer, scheduler, args, epoch, amp=Fals
     return total_loss / num_batches
 
 
-def evaluate(model, data_loader, args, label_mapper, amp=False):
+def evaluate(model, data_loader, args, label_mapper, amp=False, domain_breakdown=True):
     """Evaluate model on a dataset."""
     model.eval()
     all_preds = []
@@ -394,7 +448,7 @@ def evaluate(model, data_loader, args, label_mapper, amp=False):
         'num_targets': num_targets_seen,
         'report': report
     }
-    if args.dataset == JOINT_DATASET:
+    if args.dataset == JOINT_DATASET and domain_breakdown:
         domains = np.array([
             example['domain']
             for example in data_loader.dataset.examples
@@ -457,6 +511,25 @@ def main(argv=None):
     joint = args.dataset == JOINT_DATASET
     if not joint:
         _, args.num_classes = get_dataset_paths(args)
+    if args.include_sarcasm and not args.resume and any(
+        (Path(args.checkpoint_dir) / filename).exists() for filename in ('best_model.pt', 'last_model.pt')
+    ):
+        raise FileExistsError(f"Run already exists in {args.checkpoint_dir}; use --resume or --checkpoint_dir.")
+    if args.include_sarcasm and args.resume and Path(args.resume).resolve().parent != Path(args.checkpoint_dir).resolve():
+        raise ValueError("Resume into the checkpoint's existing run directory, or use --init-checkpoint for a new run.")
+    initial = torch.load(args.init_checkpoint, map_location='cpu') if args.init_checkpoint else None
+    args.initialized_from = args.init_checkpoint
+    config = initial['args'] if initial is not None else {}
+    if config and (
+        config['num_classes'] != args.num_classes
+        or (args.model_name is not None and args.model_name != config['model_name'])
+    ):
+        raise ValueError("Initial checkpoint encoder and label count must match the selected training mode.")
+    args.model_name = args.model_name or config.get('model_name', 'microsoft/deberta-v3-base')
+    if args.dropout is None:
+        args.dropout = config.get('dropout', 0.1)
+    if args.max_seq_length is None:
+        args.max_seq_length = config.get('max_seq_length', 128)
     amp = joint and args.device.startswith('cuda') and torch.cuda.is_bf16_supported()
     
     # Set seed
@@ -486,7 +559,7 @@ def main(argv=None):
     label_mapper = LabelMapper(num_classes=args.num_classes)
     
     # Create dataloaders
-    train_loader, dev_loader, test_loader = create_dataloaders(args, tokenizer, label_mapper)
+    train_loader, dev_loader, test_loader, sarcasm_loader = create_dataloaders(args, tokenizer, label_mapper)
     class_weights = None
     if joint:
         counts = Counter(target['label'] for example in train_loader.dataset.examples for target in example['targets'])
@@ -507,7 +580,11 @@ def main(argv=None):
     )
     # Pretrained encoder files may be stored in fp16 while the new heads
     # start in fp32. Keep all trainable weights and optimizer state in fp32.
-    model.to(device=args.device, dtype=torch.float32)
+    model.float()
+    if initial is not None:
+        model.load_state_dict(initial['model_state_dict'])
+        del initial
+    model.to(device=args.device)
     
     print(f"Model parameters: {sum(p.numel() for p in model.parameters()):,}")
     print(f"Trainable parameters: {sum(p.numel() for p in model.parameters() if p.requires_grad):,}")
@@ -541,12 +618,18 @@ def main(argv=None):
         start_epoch = checkpoint['epoch'] + 1
         best_f1 = checkpoint.get('best_f1', 0.0)
         print(f"Resumed from epoch {start_epoch}, best F1: {best_f1:.4f}")
+        if args.include_sarcasm != checkpoint['args'].get('include_sarcasm', False):
+            raise ValueError("Resume with the original sarcasm setting, or use --init-checkpoint for a new run.")
+        if args.include_sarcasm and start_epoch >= args.num_epochs:
+            raise ValueError("--num_epochs must exceed the completed epochs when resuming training.")
+        args.initialized_from = checkpoint['args'].get('initialized_from')
     
     # Training loop
     print("\n" + "=" * 60)
     print("Starting training...")
     print("=" * 60)
     
+    validation_history = []
     for epoch in range(start_epoch, args.num_epochs):
         print(f"\nEpoch {epoch+1}/{args.num_epochs}")
         
@@ -565,6 +648,18 @@ def main(argv=None):
         selection_score = dev_metrics['domain_macro_f1'] if joint else dev_metrics['macro_f1']
         if joint:
             print(f"  Equal-domain Macro-F1: {selection_score:.4f}")
+        if sarcasm_loader is not None:
+            synthetic = evaluate(model, sarcasm_loader, args, label_mapper, amp, domain_breakdown=False)
+            polarity_f1 = np.mean([synthetic['report'][label]['f1-score'] for label in ('negative', 'positive')])
+            selection_score = float((selection_score + polarity_f1) / 2)
+            validation_history.append({
+                'epoch': epoch + 1,
+                'selection_score': selection_score,
+                'original_validation': dev_metrics,
+                'synthetic_validation': synthetic,
+            })
+            print(f"  Sarcasm validation accuracy: {synthetic['accuracy']:.4f}")
+            print(f"  Combined selection score: {selection_score:.4f}")
         if selection_score > best_f1:
             best_f1 = selection_score
             save_checkpoint(
@@ -587,6 +682,7 @@ def main(argv=None):
     
     # Load best model
     best_checkpoint_path = os.path.join(args.checkpoint_dir, 'best_model.pt')
+    last_metrics = evaluate(model, test_loader, args, label_mapper, amp) if args.include_sarcasm else None
     best_checkpoint = load_checkpoint(best_checkpoint_path, model)
     print(f"Loaded best model (F1: {best_f1:.4f})")
     
@@ -630,7 +726,17 @@ def main(argv=None):
             for name, loader in zip(('train', 'dev', 'test'), (train_loader, dev_loader, test_loader))
         }
     
-    results_path = save_result(args.output_dir, f'results_{args.dataset}.json', results)
+    record = f'results_{args.dataset}.json'
+    if args.include_sarcasm:
+        record = 'results_all_domains_unified.json'
+        results['selection_metric'] = 'mean of domain-balanced validation F1 and synthetic polarity F1'
+        results['initialized_from'] = args.initialized_from
+        results['validation_history'] = validation_history
+        results['checkpoints'] = {'best': test_metrics, 'last': last_metrics}
+    results_dir = Path(args.output_dir).resolve()
+    if results_dir == REPORTS_DIR.parent / 'outputs':
+        results_dir = REPORTS_DIR
+    results_path = save_result(results_dir, record, results)
     
     print(f"\nResults saved to: {results_path}")
     print("\nTraining complete!")

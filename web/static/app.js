@@ -9,7 +9,6 @@ const download = byId("download");
 const message = byId("form-message");
 const emptyResult = results.firstElementChild.cloneNode(true);
 const percentage = new Intl.NumberFormat("en", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 });
-const benchmarkPercentage = new Intl.NumberFormat("en", { style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const examples = {
   restaurant: {
@@ -102,7 +101,7 @@ function updateModel() {
   const labels = selected?.classes === 4 ? "Negative, neutral, positive, conflict" : "Negative, neutral, positive";
   byId("model-help").textContent = selected
     ? labels
-    : "A local checkpoint is required to run an analysis.";
+    : "";
   submit.disabled = running || !selected?.checkpoint_present;
 }
 
@@ -204,8 +203,13 @@ async function loadModels() {
     }
     model.replaceChildren(joint, specialists);
     const initial = availableModels.find((item) => item.checkpoint_present);
-    model.value = initial?.id || "";
+    if (!initial) {
+      model.prepend(element("option", "No trained models found"));
+      model.selectedIndex = 0;
+    }
+    if (initial) model.value = initial.id;
     model.disabled = !initial;
+    byId("checkpoint-help").hidden = Boolean(initial);
     byId("service-status").textContent = initial ? "API online" : "No checkpoints";
     byId("status-dot").classList.toggle("online", Boolean(initial));
   } catch (error) {
@@ -214,36 +218,6 @@ async function loadModels() {
     setMessage(error.message, true);
   }
   updateModel();
-}
-
-async function loadBenchmarks() {
-  const body = byId("benchmark-rows");
-  try {
-    const data = await fetchJson("/api/benchmarks");
-    const rows = data.results.map((item) => {
-      const row = element("tr");
-      const heading = element("th", item.name);
-      heading.scope = "row";
-      row.append(heading);
-      const metrics = [
-        item.overall.accuracy,
-        item.overall.macro_f1,
-        item.neutral_only?.accuracy,
-        item.single_vs_multi?.single?.macro_f1,
-        item.single_vs_multi?.multi?.macro_f1,
-      ];
-      row.append(...metrics.map((value) => element("td", value == null ? "—" : benchmarkPercentage.format(value))));
-      return row;
-    });
-    if (!rows.length) throw new Error("No benchmark results are available.");
-    body.replaceChildren(...rows);
-  } catch (error) {
-    const row = element("tr");
-    const cell = element("td", error.message);
-    cell.colSpan = 6;
-    row.append(cell);
-    body.replaceChildren(row);
-  }
 }
 
 sentence.addEventListener("input", updateCounter);
@@ -309,18 +283,5 @@ download.addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
-function updateNavigation() {
-  const section = location.hash === "#benchmarks" ? "#benchmarks" : "#analysis";
-  for (const link of document.querySelectorAll(".sidebar nav a")) {
-    const current = link.hash === section;
-    link.classList.toggle("active", current);
-    if (current) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  }
-}
-
-window.addEventListener("hashchange", updateNavigation);
-updateNavigation();
 useExample(examples.restaurant);
 loadModels();
-loadBenchmarks();

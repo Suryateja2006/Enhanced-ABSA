@@ -1,0 +1,100 @@
+{"source_id": "1", "domain": "laptop", "sentence": "The keyboard feels comfortable after several hours of typing.", "targets": [{"text": "keyboard", "start": 4, "end": 12, "label": 2}]}
+{"source_id": "2", "domain": "laptop", "sentence": "The display stays readable beside a sunny window.", "targets": [{"text": "display", "start": 4, "end": 11, "label": 2}]}
+{"source_id": "3", "domain": "laptop", "sentence": "The battery lasted through my entire workday.", "targets": [{"text": "battery", "start": 4, "end": 11, "label": 2}]}
+{"source_id": "4", "domain": "laptop", "sentence": "The touchpad tracks small movements accurately.", "targets": [{"text": "touchpad", "start": 4, "end": 12, "label": 2}]}
+{"source_id": "5", "domain": "laptop", "sentence": "The speakers make dialogue sound clear.", "targets": [{"text": "speakers", "start": 4, "end": 12, "label": 2}]}
+{"source_id": "6", "domain": "laptop", "sentence": "The laptop wakes from sleep almost instantly.", "targets": [{"text": "laptop", "start": 4, "end": 10, "label": 2}]}
+{"source_id": "7", "domain": "laptop", "sentence": "The fingerprint reader recognizes my finger on the first try.", "targets": [{"text": "fingerprint reader", "start": 4, "end": 22, "label": 2}]}
+{"source_id": "8", "domain": "laptop", "sentence": "The hinges hold the lid steady at every angle.", "targets": [{"text": "hinges", "start": 4, "end": 10, "label": 2}]}
+{"source_id": "9", "domain": "laptop", "sentence": "The charging cable is long enough to reach my desk.", "targets": [{"text": "charging cable", "start": 4, "end": 18, "label": 2}]}
+{"source_id": "10", "domain": "laptop", "sentence": "The cooling system keeps the laptop quiet during video calls.", "targets": [{"text": "cooling system", "start": 4, "end": 18, "label": 2}]}
+{"source_id": "11", "domain": "restaurant", "sentence": "The salmon was tender and seasoned well.", "targets": [{"text": "salmon", "start": 4, "end": 10, "label": 2}]}
+{"source_id": "12", "domain": "restaurant", "sentence": "Our server handled the allergy request carefully.", "targets": [{"text": "server", "start": 4, "end": 10, "label": 2}]}
+{"source_id": "13", "domain": "restaurant", "sentence": "The bread arrived warm and fresh.", "targets": [{"text": "bread", "start": 4, "end": 9, "label": 2}]}
+{"source_id": "14", "domain": "restaurant", "sentence": "The outdoor seating felt comfortable in the evening.", "targets": [{"text": "outdoor seating", "start": 4, "end": 19, "label": 2}]}
+{"source_id": "15", "domain": "restaurant", "sentence": "The lemonade had a refreshing balance of sweetness and acidity.", "targets": [{"text": "lemonade", "start": 4, "end": 12, "label": 2}]}
+{"source_id": "16", "domain": "restaurant", "sentence": "The lunch special was generously portioned.", "targets": [{"text": "lunch special", "start": 4, "end": 17, "label": 2}]}
+{"source_id": "17", "domain": "restaurant", "sentence": "The host seated us right away.", "targets": [{"text": "host", "start": 4, "end": 8, "label": 2}]}
+{"source_id": "18", "domain": "restaurant", "sentence": "The chocolate cake was moist and rich.", "targets": [{"text": "chocolate cake", "start": 4, "end": 18, "label": 2}]}
+{"source_id": "19", "domain": "restaurant", "sentence": "The staff packed our leftovers neatly.", "targets": [{"text": "staff", "start": 4, "end": 9, "label": 2}]}
+{"source_id": "20", "domain": "restaurant", "sentence": "The background music made the room feel relaxed.", "targets": [{"text": "background music", "start": 4, "end": 20, "label": 2}]}
+{"source_id": "21", "domain": "social", "sentence": "The app now opens directly to the page I need.", "targets": [{"text": "app", "start": 4, "end": 7, "label": 2}]}
+{"source_id": "22", "domain": "social", "sentence": "The new bus route makes my commute easier.", "targets": [{"text": "bus route", "start": 8, "end": 17, "label": 2}]}
+{"source_id": "23", "domain": "social", "sentence": "I love how clearly this podcast explains the topic.", "targets": [{"text": "podcast", "start": 24, "end": 31, "label": 2}]}
+{"source_id": "24", "domain": "social", "sentence": "The camera captured clear faces indoors.", "targets": [{"text": "camera", "start": 4, "end": 10, "label": 2}]}
+{"source_id": "25", "domain": "social", "sentence": "The library website made renewing my books easy.", "targets": [{"text": "library website", "start": 4, "end": 19, "label": 2}]}
+{"source_id": "26", "domain": "social", "sentence": "The trainer explained the new exercise really well.", "targets": [{"text": "trainer", "start": 4, "end": 11, "label": 2}]}
+{"source_id": "27", "domain": "social", "sentence": "The captions matched the video perfectly.", "targets": [{"text": "captions", "start": 4, "end": 12, "label": 2}]}
+{"source_id": "28", "domain": "social", "sentence": "I'm happy with how quickly the support team solved my problem.", "targets": [{"text": "support team", "start": 31, "end": 43, "label": 2}]}
+{"source_id": "29", "domain": "social", "sentence": "The update fixed the crash I reported.", "targets": [{"text": "update", "start": 4, "end": 10, "label": 2}]}
+{"source_id": "30", "domain": "social", "sentence": "The festival volunteers were friendly and helpful.", "targets": [{"text": "festival volunteers", "start": 4, "end": 23, "label": 2}]}
+{"source_id": "31", "domain": "laptop", "sentence": "The keyboard misses several keystrokes in every paragraph.", "targets": [{"text": "keyboard", "start": 4, "end": 12, "label": 0}]}
+{"source_id": "32", "domain": "laptop", "sentence": "The display is too dim to read comfortably during the day.", "targets": [{"text": "display", "start": 4, "end": 11, "label": 0}]}
+{"source_id": "33", "domain": "laptop", "sentence": "The battery runs out before my first meeting ends.", "targets": [{"text": "battery", "start": 4, "end": 11, "label": 0}]}
+{"source_id": "34", "domain": "laptop", "sentence": "The touchpad jumps across the screen while I drag files.", "targets": [{"text": "touchpad", "start": 4, "end": 12, "label": 0}]}
+{"source_id": "35", "domain": "laptop", "sentence": "The speakers distort even at low volume.", "targets": [{"text": "speakers", "start": 4, "end": 12, "label": 0}]}
+{"source_id": "36", "domain": "laptop", "sentence": "The laptop shuts down unexpectedly while I work.", "targets": [{"text": "laptop", "start": 4, "end": 10, "label": 0}]}
+{"source_id": "37", "domain": "laptop", "sentence": "The webcam produces blurry video in a well-lit room.", "targets": [{"text": "webcam", "start": 4, "end": 10, "label": 0}]}
+{"source_id": "38", "domain": "laptop", "sentence": "The lid wobbles whenever I type.", "targets": [{"text": "lid", "start": 4, "end": 7, "label": 0}]}
+{"source_id": "39", "domain": "laptop", "sentence": "The power plug keeps slipping out of the socket.", "targets": [{"text": "power plug", "start": 4, "end": 14, "label": 0}]}
+{"source_id": "40", "domain": "laptop", "sentence": "The cooling system gets loud when I open a single spreadsheet.", "targets": [{"text": "cooling system", "start": 4, "end": 18, "label": 0}]}
+{"source_id": "41", "domain": "restaurant", "sentence": "The salmon was dry and overcooked.", "targets": [{"text": "salmon", "start": 4, "end": 10, "label": 0}]}
+{"source_id": "42", "domain": "restaurant", "sentence": "Our server forgot the allergy request.", "targets": [{"text": "server", "start": 4, "end": 10, "label": 0}]}
+{"source_id": "43", "domain": "restaurant", "sentence": "The bread was hard and stale.", "targets": [{"text": "bread", "start": 4, "end": 9, "label": 0}]}
+{"source_id": "44", "domain": "restaurant", "sentence": "The outdoor seating was crowded and uncomfortable.", "targets": [{"text": "outdoor seating", "start": 4, "end": 19, "label": 0}]}
+{"source_id": "45", "domain": "restaurant", "sentence": "The lemonade was too sweet to finish.", "targets": [{"text": "lemonade", "start": 4, "end": 12, "label": 0}]}
+{"source_id": "46", "domain": "restaurant", "sentence": "The lunch special was too small for the price.", "targets": [{"text": "lunch special", "start": 4, "end": 17, "label": 0}]}
+{"source_id": "47", "domain": "restaurant", "sentence": "The host ignored us while we waited at the entrance.", "targets": [{"text": "host", "start": 4, "end": 8, "label": 0}]}
+{"source_id": "48", "domain": "restaurant", "sentence": "The chocolate cake tasted burnt around the edges.", "targets": [{"text": "chocolate cake", "start": 4, "end": 18, "label": 0}]}
+{"source_id": "49", "domain": "restaurant", "sentence": "The staff left our table uncleared throughout the meal.", "targets": [{"text": "staff", "start": 4, "end": 9, "label": 0}]}
+{"source_id": "50", "domain": "restaurant", "sentence": "The music was so loud we could barely speak to each other.", "targets": [{"text": "music", "start": 4, "end": 9, "label": 0}]}
+{"source_id": "51", "domain": "social", "sentence": "The app loses my draft whenever I switch screens.", "targets": [{"text": "app", "start": 4, "end": 7, "label": 0}]}
+{"source_id": "52", "domain": "social", "sentence": "The new bus route adds half an hour to my commute.", "targets": [{"text": "bus route", "start": 8, "end": 17, "label": 0}]}
+{"source_id": "53", "domain": "social", "sentence": "The podcast has distracting background noise throughout.", "targets": [{"text": "podcast", "start": 4, "end": 11, "label": 0}]}
+{"source_id": "54", "domain": "social", "sentence": "The camera makes indoor faces look blurry.", "targets": [{"text": "camera", "start": 4, "end": 10, "label": 0}]}
+{"source_id": "55", "domain": "social", "sentence": "The library website kept rejecting my renewal request.", "targets": [{"text": "library website", "start": 4, "end": 19, "label": 0}]}
+{"source_id": "56", "domain": "social", "sentence": "The trainer gave confusing instructions for the exercise.", "targets": [{"text": "trainer", "start": 4, "end": 11, "label": 0}]}
+{"source_id": "57", "domain": "social", "sentence": "The captions run several seconds behind the video.", "targets": [{"text": "captions", "start": 4, "end": 12, "label": 0}]}
+{"source_id": "58", "domain": "social", "sentence": "The support team closed my ticket before fixing the issue.", "targets": [{"text": "support team", "start": 4, "end": 16, "label": 0}]}
+{"source_id": "59", "domain": "social", "sentence": "The update broke the login screen.", "targets": [{"text": "update", "start": 4, "end": 10, "label": 0}]}
+{"source_id": "60", "domain": "social", "sentence": "The festival volunteers gave us the wrong directions twice.", "targets": [{"text": "festival volunteers", "start": 4, "end": 23, "label": 0}]}
+{"source_id": "61", "domain": "laptop", "sentence": "The keyboard includes a separate number pad.", "targets": [{"text": "keyboard", "start": 4, "end": 12, "label": 1}]}
+{"source_id": "62", "domain": "laptop", "sentence": "The display measures fourteen inches diagonally.", "targets": [{"text": "display", "start": 4, "end": 11, "label": 1}]}
+{"source_id": "63", "domain": "laptop", "sentence": "The battery is listed under replacement parts.", "targets": [{"text": "battery", "start": 4, "end": 11, "label": 1}]}
+{"source_id": "64", "domain": "laptop", "sentence": "The touchpad sits below the space bar.", "targets": [{"text": "touchpad", "start": 4, "end": 12, "label": 1}]}
+{"source_id": "65", "domain": "laptop", "sentence": "The speakers are positioned on either side of the keyboard.", "targets": [{"text": "speakers", "start": 4, "end": 12, "label": 1}]}
+{"source_id": "66", "domain": "laptop", "sentence": "The laptop is available in silver and black.", "targets": [{"text": "laptop", "start": 4, "end": 10, "label": 1}]}
+{"source_id": "67", "domain": "laptop", "sentence": "The webcam sits in the top bezel.", "targets": [{"text": "webcam", "start": 4, "end": 10, "label": 1}]}
+{"source_id": "68", "domain": "laptop", "sentence": "The lid has the manufacturer name printed in the center.", "targets": [{"text": "lid", "start": 4, "end": 7, "label": 1}]}
+{"source_id": "69", "domain": "laptop", "sentence": "The power adapter came in a separate box.", "targets": [{"text": "power adapter", "start": 4, "end": 17, "label": 1}]}
+{"source_id": "70", "domain": "laptop", "sentence": "The cooling fan is located near the rear vent.", "targets": [{"text": "cooling fan", "start": 4, "end": 15, "label": 1}]}
+{"source_id": "71", "domain": "restaurant", "sentence": "The salmon is listed under the main courses.", "targets": [{"text": "salmon", "start": 4, "end": 10, "label": 1}]}
+{"source_id": "72", "domain": "restaurant", "sentence": "Our server brought the bill at the end of the meal.", "targets": [{"text": "server", "start": 4, "end": 10, "label": 1}]}
+{"source_id": "73", "domain": "restaurant", "sentence": "The bread is served on a wooden board.", "targets": [{"text": "bread", "start": 4, "end": 9, "label": 1}]}
+{"source_id": "74", "domain": "restaurant", "sentence": "The outdoor seating is on the side facing the park.", "targets": [{"text": "outdoor seating", "start": 4, "end": 19, "label": 1}]}
+{"source_id": "75", "domain": "restaurant", "sentence": "The lemonade comes in a tall glass.", "targets": [{"text": "lemonade", "start": 4, "end": 12, "label": 1}]}
+{"source_id": "76", "domain": "restaurant", "sentence": "The lunch special changes every Thursday.", "targets": [{"text": "lunch special", "start": 4, "end": 17, "label": 1}]}
+{"source_id": "77", "domain": "restaurant", "sentence": "The host stood near the front door.", "targets": [{"text": "host", "start": 4, "end": 8, "label": 1}]}
+{"source_id": "78", "domain": "restaurant", "sentence": "The chocolate cake contains walnuts.", "targets": [{"text": "chocolate cake", "start": 4, "end": 18, "label": 1}]}
+{"source_id": "79", "domain": "restaurant", "sentence": "The staff wear blue shirts during dinner service.", "targets": [{"text": "staff", "start": 4, "end": 9, "label": 1}]}
+{"source_id": "80", "domain": "restaurant", "sentence": "The music started at seven in the evening.", "targets": [{"text": "music", "start": 4, "end": 9, "label": 1}]}
+{"source_id": "81", "domain": "social", "sentence": "The app has a menu at the bottom of the screen.", "targets": [{"text": "app", "start": 4, "end": 7, "label": 1}]}
+{"source_id": "82", "domain": "social", "sentence": "The bus route runs from the station to the university.", "targets": [{"text": "bus route", "start": 4, "end": 13, "label": 1}]}
+{"source_id": "83", "domain": "social", "sentence": "The podcast uploads new episodes on Mondays.", "targets": [{"text": "podcast", "start": 4, "end": 11, "label": 1}]}
+{"source_id": "84", "domain": "social", "sentence": "The camera has two shooting modes.", "targets": [{"text": "camera", "start": 4, "end": 10, "label": 1}]}
+{"source_id": "85", "domain": "social", "sentence": "The library website lists the opening hours.", "targets": [{"text": "library website", "start": 4, "end": 19, "label": 1}]}
+{"source_id": "86", "domain": "social", "sentence": "The trainer scheduled the next session for Tuesday.", "targets": [{"text": "trainer", "start": 4, "end": 11, "label": 1}]}
+{"source_id": "87", "domain": "social", "sentence": "The captions are available in Spanish and English.", "targets": [{"text": "captions", "start": 4, "end": 12, "label": 1}]}
+{"source_id": "88", "domain": "social", "sentence": "The support team works from the main office.", "targets": [{"text": "support team", "start": 4, "end": 16, "label": 1}]}
+{"source_id": "89", "domain": "social", "sentence": "The update went live on Saturday morning.", "targets": [{"text": "update", "start": 4, "end": 10, "label": 1}]}
+{"source_id": "90", "domain": "social", "sentence": "The festival volunteers wore orange badges.", "targets": [{"text": "festival volunteers", "start": 4, "end": 23, "label": 1}]}
+{"source_id": "91", "domain": "laptop", "sentence": "The keyboard feels comfortable to type on but several keys miss strokes.", "targets": [{"text": "keyboard", "start": 4, "end": 12, "label": 3}]}
+{"source_id": "92", "domain": "laptop", "sentence": "The battery lasts all day but takes far too long to recharge.", "targets": [{"text": "battery", "start": 4, "end": 11, "label": 3}]}
+{"source_id": "93", "domain": "laptop", "sentence": "The display has sharp text but looks washed out from the side.", "targets": [{"text": "display", "start": 4, "end": 11, "label": 3}]}
+{"source_id": "94", "domain": "laptop", "sentence": "The webcam captures clear video but handles daylight poorly.", "targets": [{"text": "webcam", "start": 4, "end": 10, "label": 3}]}
+{"source_id": "95", "domain": "restaurant", "sentence": "The salmon tasted excellent but arrived cold.", "targets": [{"text": "salmon", "start": 4, "end": 10, "label": 3}]}
+{"source_id": "96", "domain": "restaurant", "sentence": "The server was friendly but repeatedly forgot our orders.", "targets": [{"text": "server", "start": 4, "end": 10, "label": 3}]}
+{"source_id": "97", "domain": "restaurant", "sentence": "The lemonade tasted refreshing but was overpriced for the portion.", "targets": [{"text": "lemonade", "start": 4, "end": 12, "label": 3}]}
+{"source_id": "98", "domain": "social", "sentence": "The app is easy to navigate but frequently loses my changes.", "targets": [{"text": "app", "start": 4, "end": 7, "label": 3}]}
+{"source_id": "99", "domain": "social", "sentence": "The camera takes crisp daylight photos but struggles in dim rooms.", "targets": [{"text": "camera", "start": 4, "end": 10, "label": 3}]}
+{"source_id": "100", "domain": "social", "sentence": "The podcast has insightful interviews but the audio quality is poor.", "targets": [{"text": "podcast", "start": 4, "end": 11, "label": 3}]}

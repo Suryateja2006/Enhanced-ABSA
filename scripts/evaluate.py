@@ -8,9 +8,9 @@ from torch.utils.data import DataLoader
 from transformers import AutoTokenizer
 
 from src.data import ABSADataset, LabelMapper, load_dataset
-from src.model_registry import MODELS, ROOT, SARCASM_VARIANTS, checkpoint_path
+from src.model_registry import JOINT_VARIANTS, MODELS, ROOT, checkpoint_path
 from src.predict import load_model
-from src.results import save_result
+from src.results import REPORTS_DIR, save_result
 from src.train import JOINT_DATASET, JOINT_SOURCES, collate_joint, evaluate, get_dataset_paths
 
 
@@ -20,7 +20,7 @@ def main():
     parser.add_argument("--data-dir", default=str(ROOT / "datasets"))
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--batch-size", type=int, default=16)
-    parser.add_argument("--save", action="store_true", help="Append to outputs/RESULTS.md")
+    parser.add_argument("--save", action="store_true", help="Append to reports/RESULTS.md")
     args = parser.parse_args()
     path = checkpoint_path(args.model)
     if not path.is_file():
@@ -28,7 +28,7 @@ def main():
     if args.batch_size < 1:
         parser.error("--batch-size must be positive")
 
-    joint = args.model == JOINT_DATASET or args.model in SARCASM_VARIANTS
+    joint = args.model == JOINT_DATASET or args.model in JOINT_VARIANTS
     args.dataset = JOINT_DATASET if joint else args.model
     sources = JOINT_SOURCES if joint else {args.model: args.model}
     args.num_classes = MODELS[args.model][1]
@@ -48,7 +48,7 @@ def main():
     loader = DataLoader(dataset, batch_size=args.batch_size, collate_fn=collate_joint)
     result = evaluate(model, loader, args, labels)
     if args.save:
-        save_result(ROOT / "outputs", f"evaluation_{args.model}.json", result)
+        save_result(REPORTS_DIR, f"evaluation_{args.model}.json", result)
     print(json.dumps(result, indent=2))
 
 
