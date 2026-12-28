@@ -1,0 +1,11 @@
+{
+  "dataset": "tweet",
+  "model": "microsoft/deberta-v3-base",
+  "best_dev_f1": 0.7471048591933469,
+  "test_metrics": {
+    "accuracy": 0.7572254335260116,
+    "macro_f1": 0.7471048591933469,
+    "loss": 1.0217605009675026
+  },
+  "timestamp": "2026-09-27T17:54:17.857345"
+}

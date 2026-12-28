@@ -1,0 +1,11 @@
+{
+  "dataset": "laptop_3way",
+  "model": "microsoft/deberta-v3-base",
+  "best_dev_f1": 0.32679738562091504,
+  "test_metrics": {
+    "accuracy": 0.5185185185185185,
+    "macro_f1": 0.32679738562091504,
+    "loss": 1.0140433311462402
+  },
+  "timestamp": "2026-09-14T11:54:17.844308"
+}
