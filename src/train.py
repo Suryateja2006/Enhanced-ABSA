@@ -108,7 +108,7 @@ def get_args(argv=None):
     parser.add_argument('--output_dir', type=str, default='outputs',
                        help='Output directory')
     parser.add_argument('--checkpoint_dir', type=str, default=None,
-                       help='Checkpoint directory (defaults to output_dir/checkpoints)')
+                       help='Override the checkpoint directory under output_dir/models')
     start = parser.add_mutually_exclusive_group()
     start.add_argument('--resume', help='Resume model, optimizer, scheduler, and epoch from a checkpoint')
     start.add_argument('--init-checkpoint', help='Start a new training run from checkpoint weights')
@@ -127,9 +127,11 @@ def get_args(argv=None):
     if args.dataset == JOINT_DATASET:
         args.num_classes = 4
     
-    # Set default checkpoint dir - dataset-specific for Section 35
-    if args.tiny_subset and args.output_dir == 'outputs':
-        args.output_dir = os.path.join(args.output_dir, 'smoke')
+    # Keep smoke runs separate from full checkpoints by default.
+    if args.tiny_subset:
+        args.num_epochs = 1
+        if args.output_dir == 'outputs':
+            args.output_dir = os.path.join(args.output_dir, 'smoke')
     if args.checkpoint_dir is None:
         args.checkpoint_dir = os.path.join(args.output_dir, 'models', args.dataset)
         if args.include_sarcasm:
@@ -291,8 +293,6 @@ def create_dataloaders(args, tokenizer, label_mapper):
         train_examples = train_examples[:50]
         dev_examples = dev_examples[:20]
         test_examples = test_examples[:20]
-        args.num_epochs = 1
-        args.save_steps = 10
     
     print(f"  Train examples: {len(train_examples)}")
     print(f"  Dev examples: {len(dev_examples)}")

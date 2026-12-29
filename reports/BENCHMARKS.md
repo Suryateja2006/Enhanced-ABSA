@@ -17,7 +17,7 @@ The Laptop three-way row comes from a full gold-split evaluation of the saved ch
 
 Both sarcasm checkpoints scored 96% on 50 synthetic validation cases, compared with 6% for their source checkpoint. The cases use new templates over the same scenarios used in training. Real-world sarcasm performance remains unmeasured. Sarcasm Best selects epoch one, and Sarcasm Last stores epoch three. The 100 literal sentiment examples are a separate manual test set.
 
-## Data behind the website
+## Evaluation data
 
 - [Complete specialist, joint, and sarcasm results](RESULTS.md)
 - [Literal sentiment examples](../datasets/generated/literal_test.jsonl)

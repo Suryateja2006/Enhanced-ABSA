@@ -9,6 +9,7 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+node_modules/
 
 # Virtual environments
 .venv/
@@ -21,14 +22,12 @@ ENV/
 *.ckpt
 *.bin
 *.safetensors
-outputs/models/
+/outputs/
 
 # Include the full dataset tree in Git
 !/datasets/**
 
 # Temporary training-result writes
-/outputs/.results.lock
-/outputs/.results.tmp
 /reports/.results.lock
 /reports/.results.tmp
 

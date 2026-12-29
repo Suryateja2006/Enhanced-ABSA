@@ -2,7 +2,7 @@
 
 ## Data and model
 
-The model encodes a sentence with DeBERTa-v3-base, pools the token representations in each target span with learned attention, and applies attention across targets before sentiment classification. Both the CLI and website use the same checkpoint registry.
+The model encodes a sentence with DeBERTa-v3-base, pools the token representations in each target span with learned attention, and applies attention across targets before sentiment classification. The CLI can resolve registered model IDs. The local website accepts a checkpoint or inference bundle path.
 
 Joint training uses the four-way SemEval Laptop and Restaurant variants plus Twitter. The four-way datasets already contain the three-way examples. Twitter contributes negative, neutral, and positive labels. The joint classifier also learns conflict from SemEval.
 
@@ -29,11 +29,11 @@ The individual training modes use the historical split files. Use a distinct val
 python -m src.run train --dataset all_domains --include-sarcasm --batch_size 12 --gradient_accumulation_steps 2
 ```
 
-This mixes the 500 saved sarcasm examples from `datasets/generated/` with the joint training split. Best selection averages domain-balanced validation macro-F1 and synthetic positive/negative macro-F1. The trainer evaluates both checkpoints on the official gold tests and saves them to `outputs/models/all_domains/unified/`. The website registers these as **Unified Best** and **Unified Last**.
+This mixes the 500 saved sarcasm examples from `datasets/generated/` with the joint training split. Best selection averages domain-balanced validation macro-F1 and synthetic positive/negative macro-F1. The trainer evaluates both checkpoints on the official gold tests. To use either checkpoint locally, paste `outputs/models/all_domains/unified/best_model.pt` or `outputs/models/all_domains/unified/last_model.pt` into **Model path**.
 
-To start from the existing weights with a fresh optimizer, add `--init-checkpoint outputs/models/all_domains/last_model.pt --learning_rate 5e-6`. Add `--replay-size 1500` to use a seeded sample of 1,500 original training sentences alongside the sarcasm data. `--resume` continues a run with its optimizer, scheduler, and epoch. Each unified training directory holds one run. Use a separate `--output_dir` for experiments you want to keep outside the website's default checkpoint directory.
+To start from the existing weights with a fresh optimizer, add `--init-checkpoint outputs/models/all_domains/last_model.pt --learning_rate 5e-6`. Add `--replay-size 1500` to use a seeded sample of 1,500 original training sentences alongside the sarcasm data. `--resume` continues a run with its optimizer, scheduler, and epoch. Use a separate `--output_dir` to keep an experiment's checkpoints and results together.
 
-The existing sarcasm checkpoints under `outputs/models/all_domains/sarcasm/` remain selectable. Synthetic validation uses new wording over familiar scenarios, so it does not establish real-world sarcasm performance.
+To use an earlier sarcasm checkpoint, enter its file path under `outputs/models/all_domains/sarcasm/`. Synthetic validation uses new wording over familiar scenarios, so it does not establish real-world sarcasm performance.
 
 ## Evaluate
 
@@ -42,4 +42,4 @@ python -m scripts.evaluate --model all_domains_sarcasm_best --save
 python -m src.run evaluate --model all_domains_sarcasm_best
 ```
 
-The first command scores the checkpoint on its gold test split and appends the results to [the results archive](RESULTS.md). The second displays the saved benchmark. Default training runs also append to this archive. Runs with a custom output directory keep their results alongside their checkpoints. Model checkpoints are Git-ignored and created locally when training runs.
+The first command scores the checkpoint on its gold test split and appends the timestamped results to [the results archive](RESULTS.md). The second displays the last explicitly saved evaluation for that model, or its historical benchmark if you have yet to save one. Default training runs also append to the archive. Runs with a custom output directory keep their results alongside their checkpoints. Model checkpoints are Git-ignored and created locally when training runs.

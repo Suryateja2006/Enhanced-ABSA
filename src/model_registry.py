@@ -40,6 +40,19 @@ def checkpoint_path(model_id):
     return model_root / model_id / "best_model.pt"
 
 
+def benchmark_entry(model_id, metrics):
+    neutral = metrics["report"]["neutral"]
+    entry = {
+        "dataset": model_id,
+        "overall": {key: metrics[key] for key in ("accuracy", "macro_f1", "loss", "num_targets")},
+        "neutral_only": {"accuracy": neutral["recall"], "num_examples": int(neutral["support"])},
+    }
+    for key in ("per_domain", "timestamp"):
+        if key in metrics:
+            entry[key] = metrics[key]
+    return entry
+
+
 def load_benchmarks():
     records = load_results(REPORTS_DIR / RESULTS_FILE)
     results = dict(records.get("benchmarks_specialists.json", {}))
@@ -49,25 +62,16 @@ def load_benchmarks():
 
     joint = records.get("results_all_domains.json")
     if joint:
-        metrics = joint["test_metrics"]
-        neutral = metrics["report"]["neutral"]
-        results["all_domains"] = {
-            "dataset": "all_domains",
-            "overall": {key: metrics[key] for key in ("accuracy", "macro_f1", "loss", "num_targets")},
-            "neutral_only": {"accuracy": neutral["recall"], "num_examples": int(neutral["support"])},
-            "per_domain": metrics["per_domain"],
-            "best_epoch": joint["best_epoch"],
-        }
+        results["all_domains"] = benchmark_entry("all_domains", joint["test_metrics"])
+        results["all_domains"]["best_epoch"] = joint["best_epoch"]
     for model_id, (recipe, variant) in JOINT_VARIANTS.items():
         run = records.get(f"results_all_domains_{recipe}.json")
         if run:
-            metrics = run["checkpoints"][variant]
-            neutral = metrics["report"]["neutral"]
-            results[model_id] = {
-                "dataset": model_id,
-                "overall": {key: metrics[key] for key in ("accuracy", "macro_f1", "loss", "num_targets")},
-                "neutral_only": {"accuracy": neutral["recall"], "num_examples": int(neutral["support"])},
-            }
+            results[model_id] = benchmark_entry(model_id, run["checkpoints"][variant])
+    for model_id in MODELS:
+        evaluation = records.get(f"evaluation_{model_id}.json")
+        if evaluation:
+            results[model_id] = benchmark_entry(model_id, evaluation)
     return {
         model_id: dict(results[model_id], name=name)
         for model_id, (name, _) in MODELS.items()

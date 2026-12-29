@@ -36,7 +36,7 @@ def load_model(checkpoint_path, device='cpu'):
         args: Training arguments from checkpoint
     """
     print(f"Loading checkpoint: {checkpoint_path}")
-    checkpoint = torch.load(checkpoint_path, map_location=device)
+    checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
     
     # Get training args
     args = checkpoint['args']
@@ -45,7 +45,8 @@ def load_model(checkpoint_path, device='cpu'):
     model = EnhancedTDBERT(
         model_name=args['model_name'],
         num_classes=args['num_classes'],
-        dropout=args['dropout']
+        dropout=args['dropout'],
+        num_attention_heads=args.get('num_attention_heads', 8),
     ).float()
     
     # Load weights with compatibility fix

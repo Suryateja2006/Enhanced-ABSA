@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from datetime import datetime, timezone
 
 import torch
 from torch.utils.data import DataLoader
@@ -48,7 +49,8 @@ def main():
     loader = DataLoader(dataset, batch_size=args.batch_size, collate_fn=collate_joint)
     result = evaluate(model, loader, args, labels)
     if args.save:
-        save_result(REPORTS_DIR, f"evaluation_{args.model}.json", result)
+        record = dict(result, timestamp=datetime.now(timezone.utc).isoformat())
+        save_result(REPORTS_DIR, f"evaluation_{args.model}.json", record)
     print(json.dumps(result, indent=2))
 
 

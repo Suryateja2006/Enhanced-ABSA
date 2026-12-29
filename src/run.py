@@ -19,10 +19,13 @@ def main(argv=None):
         "train": "Train a model. Use --dataset all_domains for joint training",
         "predict": "Run inference. Use --model to choose a registered checkpoint",
         "prepare-data": "Convert local publisher data to the shared JSONL format",
-        "web": "Launch the standalone website",
+        "export-model": "Export an inference-only bundle from a trusted checkpoint",
+        "serve": "Start the FastAPI backend and interactive API docs",
     }
     for command, description in delegated.items():
-        commands.add_parser(command, help=description, add_help=False)
+        aliases = ["web"] if command == "serve" else []
+        command_parser = commands.add_parser(command, aliases=aliases, help=description, add_help=False)
+        command_parser.set_defaults(command=command)
 
     args, options = parser.parse_known_args(argv)
     if args.command in delegated:
@@ -36,7 +39,12 @@ def main(argv=None):
         if args.command == "prepare-data":
             from scripts.prepare_datasets import main as prepare
             return prepare(options)
-        return subprocess.call([sys.executable, "-m", "uvicorn", "web.server:app", *options], cwd=ROOT)
+        if args.command == "export-model":
+            from .inference_bundle import main as export
+            return export(options)
+        return subprocess.call(
+            [sys.executable, "-m", "uvicorn", "backend.server:app", "--no-proxy-headers", *options], cwd=ROOT
+        )
 
     if options:
         parser.error(f"Unrecognized arguments: {' '.join(options)}")
