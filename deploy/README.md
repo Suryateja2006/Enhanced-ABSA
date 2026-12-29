@@ -45,4 +45,4 @@ Create a Vercel project from the deployment branch, set the **Root Directory** t
 
 When the deployed frontend origin changes, update `TDBERT_ALLOWED_ORIGINS` on Oracle and restart `tdbert`. Configure each origin you intend to use. [FastAPI CORS documentation](https://fastapi.tiangolo.com/tutorial/cors/)
 
-Open the deployed site, enter a sentence with two targets, and check both predictions. Also measure peak memory and response time on the Oracle instance before sharing the site broadly. The API runs a single prediction at a time and returns a retryable busy response while that worker is occupied.
+Open the deployed site, enter a sentence with two targets, and check both predictions. Measure peak memory and response time before sharing the site broadly. The API collects overlapping requests for up to 75 milliseconds, then runs up to 10 sentences in one model pass. Requests beyond the pending limit receive a retryable `503` response.

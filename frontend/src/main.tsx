@@ -1,17 +1,10 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 
-const apiBase = import.meta.env.DEV
-  ? ""
-  : (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+const apiBase = import.meta.env.DEV ? "" : (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
 const scoreFormat = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 });
-const examples = [
-  { name: "Restaurant", sentence: "The food was delicious, but the service was painfully slow.", targets: ["food", "service"] },
-  { name: "Laptop", sentence: "The screen is sharp but the battery is weak.", targets: ["screen", "battery"] },
-  { name: "Sarcasm", sentence: "Great battery life. It died before I could save my work.", targets: ["battery life"] },
-];
 
 type Health = {
   mode: "local" | "public";
@@ -59,9 +52,7 @@ function errorText(error: unknown) {
 function HighlightedSentence({ result }: { result: Prediction }) {
   // Python spans count Unicode code points, so slice an array of code points.
   const characters = Array.from(result.sentence);
-  const spans = result.targets
-    .flatMap((target) => (!target.error && target.span ? [target.span] : []))
-    .sort(([left], [right]) => left - right);
+  const spans = result.targets.flatMap((target) => (!target.error && target.span ? [target.span] : [])).sort(([left], [right]) => left - right);
   const merged: [number, number][] = [];
   for (const [start, end] of spans) {
     const previous = merged.at(-1);
@@ -84,27 +75,35 @@ function HighlightedSentence({ result }: { result: Prediction }) {
 function Results({ result }: { result: Prediction }) {
   return (
     <>
-      <p className="run-details">{result.model} · {result.elapsed_ms.toLocaleString()} ms</p>
       <HighlightedSentence result={result} />
-      {result.targets.map((item) => (
-        <article className="result-card" key={item.target}>
-          <header className="result-heading">
-            <h3>{item.target}</h3>
-            {item.prediction && <span className={"badge " + item.prediction}>{item.prediction}</span>}
-          </header>
-          {item.error && <p className="target-error">{item.error}</p>}
-          {Object.entries(item.probabilities ?? {}).map(([label, score]) => (
-            <div className={"score " + label} key={label}>
-              <span>{label}</span>
-              <progress max={1} value={score} aria-label={item.target + " " + label + " score"} />
-              <span className="score-value">{scoreFormat.format(score)}</span>
-            </div>
-          ))}
-        </article>
-      ))}
-      {result.targets.some((item) => !item.error) && (
-        <p className="model-note">These model scores have not been calibrated.</p>
-      )}
+      <div className="result-list">
+        {result.targets.map((item) => (
+          <article
+            className="result-card"
+            key={item.target}
+          >
+            <header className="result-heading">
+              <h3>{item.target}</h3>
+              {item.prediction && <span className={"badge " + item.prediction}>{item.prediction}</span>}
+            </header>
+            {item.error && <p className="target-error">{item.error}</p>}
+            {Object.entries(item.probabilities ?? {}).map(([label, score]) => (
+              <div
+                className={"score " + label}
+                key={label}
+              >
+                <span>{label}</span>
+                <progress
+                  max={1}
+                  value={score}
+                  aria-label={item.target + " " + label + " score"}
+                />
+                <span className="score-value">{scoreFormat.format(score)}</span>
+              </div>
+            ))}
+          </article>
+        ))}
+      </div>
     </>
   );
 }
@@ -120,35 +119,40 @@ function downloadResult(result: Prediction) {
 }
 
 function App() {
-  const [sentence, setSentence] = useState(examples[0].sentence);
-  const [targets, setTargets] = useState(examples[0].targets);
+  const [sentence, setSentence] = useState("");
+  const [targets, setTargets] = useState<string[]>([]);
   const [draft, setDraft] = useState("");
   const [path, setPath] = useState("");
   const [health, setHealth] = useState<Health | null>(null);
   const [connectionError, setConnectionError] = useState(false);
+  const [connectionAttempt, setConnectionAttempt] = useState(0);
   const [action, setAction] = useState<"load" | "predict" | null>(null);
   const [message, setMessage] = useState("");
   const [modelError, setModelError] = useState("");
   const [result, setResult] = useState<Prediction | null>(null);
+  const sentenceInput = useRef<HTMLTextAreaElement>(null);
   const local = health?.mode === "local" && !apiBase;
-  const status = connectionError ? "API unavailable" : health?.ready ? "Model ready" : health ? "Waiting for model" : "Connecting…";
 
   useEffect(() => {
     const controller = new AbortController();
     api<Health>("/api/health", { signal: controller.signal })
-      .then(setHealth)
+      .then((status) => {
+        setHealth(status);
+        setConnectionError(false);
+      })
       .catch(() => {
         if (!controller.signal.aborted) setConnectionError(true);
       });
     return () => controller.abort();
-  }, []);
+  }, [connectionAttempt]);
 
-  function replaceInput(nextSentence: string, nextTargets: string[]) {
-    setSentence(nextSentence);
-    setTargets(nextTargets);
+  function clearInput() {
+    setSentence("");
+    setTargets([]);
     setDraft("");
     setResult(null);
     setMessage("");
+    sentenceInput.current?.focus();
   }
 
   function withDraft() {
@@ -205,107 +209,265 @@ function App() {
 
   return (
     <>
-      <aside className="sidebar">
-        <a className="brand" href="#analysis">
-          <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-          <span>TD-BERT<small>Sentiment workspace</small></span>
-        </a>
-        <nav aria-label="Workspace"><a href="#analysis" className="active" aria-current="location">Analyze</a></nav>
-        <div className="sidebar-footer">
-          <div><i className={"status-dot" + (health?.ready ? " online" : "")} />{status}</div>
-          <small>DeBERTa-v3-base</small>
-        </div>
-      </aside>
-      <main>
-        <section id="analysis" aria-labelledby="page-title">
-          <header className="page-header">
-            <h1 id="page-title">Aspect sentiment analysis</h1>
-            <p>See how a sentence feels about each thing it mentions.</p>
-          </header>
+      <header
+        className="site-header"
+        id="top"
+      >
+        <nav
+          className="shell navbar"
+          aria-label="Main navigation"
+        >
+          <a
+            className="brand"
+            href="#top"
+          >
+            <span
+              className="brand-mark"
+              aria-hidden="true"
+            >
+              ✦
+            </span>
+            TD-BERT
+          </a>
+        </nav>
+      </header>
+      <main className="shell">
+        <section
+          className="hero"
+          aria-labelledby="page-title"
+        >
+          <div className="hero-copy">
+            <h1 id="page-title">
+              Understand sentiment
+              <br className="hero-break" /> in every detail.
+            </h1>
+            <p>Enter a sentence and choose what you want to analyze. Get a separate sentiment for each topic.</p>
+            {/* <a className="hero-link" href="#analysis" onClick={(event) => {
+              event.preventDefault();
+              document.getElementById("analysis")?.scrollIntoView();
+              sentenceInput.current?.focus({ preventScroll: true });
+            }}>
+              Start analyzing <span aria-hidden="true">↓</span>
+            </a> */}
+          </div>
+          <div
+            className="hero-visual"
+            aria-hidden="true"
+          >
+            <div className="signal-card signal-card-back">
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="signal-card signal-card-front">
+              <i />
+              <i />
+              <i />
+              <b />
+              <b />
+              <b />
+            </div>
+            <span className="signal-star">✦</span>
+          </div>
+        </section>
+        <section
+          id="analysis"
+          aria-label="Sentiment analysis workspace"
+        >
           <div className="workspace">
-            <section className="panel" aria-labelledby="input-title">
+            <section
+              className="panel"
+              aria-labelledby="input-title"
+            >
               <header className="panel-header">
-                <h2 id="input-title">Input</h2>
-                <button type="button" className="text-button" disabled={action !== null}
-                        onClick={() => replaceInput("", [])}>Clear</button>
+                <h2 id="input-title">Your text</h2>
+                <button
+                  type="button"
+                  className="text-button"
+                  disabled={action !== null}
+                  onClick={clearInput}
+                >
+                  Clear
+                </button>
               </header>
               <div className="panel-body">
                 {local && (
                   <form onSubmit={loadLocalModel}>
                     <label htmlFor="model-path">Model path</label>
                     <div className="model-path">
-                      <input id="model-path" value={path} onChange={(event) => setPath(event.target.value)}
-                             required maxLength={4096} placeholder="outputs/models/all_domains/best_model.pt"
-                             aria-describedby="path-help" disabled={action !== null} />
-                      <button className="secondary" disabled={action !== null || !path.trim()}>
+                      <input
+                        id="model-path"
+                        value={path}
+                        onChange={(event) => setPath(event.target.value)}
+                        required
+                        maxLength={4096}
+                        placeholder="Checkpoint or bundle path"
+                        aria-describedby="path-help"
+                        disabled={action !== null}
+                      />
+                      <button
+                        className="secondary"
+                        disabled={action !== null || !path.trim()}
+                      >
                         {action === "load" ? "Loading…" : "Load model"}
                       </button>
                     </div>
-                    <p id="path-help" className="field-help">Enter a trusted checkpoint file or inference bundle folder from this computer.</p>
-                    {modelError && <p className="message error" role="alert">{modelError}</p>}
+                    <p
+                      id="path-help"
+                      className="field-help"
+                    >
+                      Enter a trusted checkpoint file or inference bundle folder from this computer.
+                    </p>
+                    {modelError && (
+                      <p
+                        className="message error"
+                        role="alert"
+                      >
+                        {modelError}
+                      </p>
+                    )}
                   </form>
                 )}
-                {health?.ready && <p className="active-model">{health.model} · {health.labels.join(", ")}</p>}
-                {connectionError && <p className="message error" role="status">Could not connect to the prediction service.</p>}
+                {connectionError && (
+                  <div
+                    className="connection-error"
+                    role="status"
+                  >
+                    <p>Could not connect to the prediction service.</p>
+                    <button
+                      type="button"
+                      className="text-button"
+                      onClick={() => setConnectionAttempt((attempt) => attempt + 1)}
+                    >
+                      Retry
+                    </button>
+                  </div>
+                )}
                 <form onSubmit={analyze}>
                   <div className="label-row">
                     <label htmlFor="sentence">Sentence</label>
                     <span className="counter">{Array.from(sentence).length.toLocaleString()} / 2,000</span>
                   </div>
-                  <textarea id="sentence" rows={4} maxLength={2000} placeholder="Paste an English sentence…"
-                            value={sentence} onChange={(event) => setSentence(event.target.value)} required />
-                  <label htmlFor="target">Targets</label>
+                  <textarea
+                    ref={sentenceInput}
+                    id="sentence"
+                    rows={4}
+                    maxLength={2000}
+                    placeholder="Type or paste a sentence in English"
+                    value={sentence}
+                    onChange={(event) => setSentence(event.target.value)}
+                    required
+                  />
+                  <label htmlFor="target">Topics to analyze</label>
                   <div className="target-box">
-                    <ul className="chips" aria-label="Selected targets">
+                    <ul
+                      className="chips"
+                      aria-label="Selected targets"
+                    >
                       {targets.map((target) => (
-                        <li key={target}>{target}
-                          <button type="button" aria-label={"Remove " + target}
-                                  onClick={() => setTargets(targets.filter((item) => item !== target))}>×</button>
+                        <li key={target}>
+                          {target}
+                          <button
+                            type="button"
+                            aria-label={"Remove " + target}
+                            onClick={() => setTargets(targets.filter((item) => item !== target))}
+                          >
+                            ×
+                          </button>
                         </li>
                       ))}
                     </ul>
                     <div className="target-entry">
-                      <input id="target" value={draft} onChange={(event) => setDraft(event.target.value)}
-                             placeholder="e.g. service" maxLength={120} aria-describedby="target-help"
-                             onKeyDown={(event) => {
-                               if (event.key === "Enter" && !event.nativeEvent.isComposing) {
-                                 event.preventDefault();
-                                 addTarget();
-                               }
-                             }} />
-                      <button type="button" className="secondary" onClick={addTarget}>Add</button>
+                      <input
+                        id="target"
+                        value={draft}
+                        onChange={(event) => setDraft(event.target.value)}
+                        placeholder="e.g. service"
+                        maxLength={120}
+                        aria-describedby="target-help"
+                        onKeyDown={(event) => {
+                          if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+                            event.preventDefault();
+                            addTarget();
+                          }
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className="secondary"
+                        onClick={addTarget}
+                      >
+                        Add
+                      </button>
                     </div>
                   </div>
-                  <p id="target-help" className="field-help">Use terms from the sentence. Press Enter to add each one.</p>
-                  <button type="submit" className="primary" disabled={!health?.ready || action !== null}>
+                  <p
+                    id="target-help"
+                    className="field-help"
+                  >
+                    Choose words or phrases from your sentence. Press Enter to add each one.
+                  </p>
+                  <button
+                    type="submit"
+                    className="primary"
+                    disabled={!health?.ready || action !== null}
+                  >
                     {action === "predict" ? "Analyzing…" : "Analyze sentiment"} <span aria-hidden="true">→</span>
                   </button>
                 </form>
-                {message && <p className="message error" role="status">{message}</p>}
+                {message && (
+                  <p
+                    className="message error"
+                    role="status"
+                  >
+                    {message}
+                  </p>
+                )}
               </div>
             </section>
-            <section className="panel results-panel" aria-labelledby="results-title">
+            <section
+              className="panel results-panel"
+              aria-labelledby="results-title"
+            >
               <header className="panel-header">
-                <h2 id="results-title">Results</h2>
-                {result && <button type="button" className="text-button" onClick={() => downloadResult(result)}>Download JSON</button>}
+                <h2 id="results-title">Sentiment results</h2>
+                {result && (
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => downloadResult(result)}
+                  >
+                    Download JSON
+                  </button>
+                )}
               </header>
-              <div className="panel-body results-body" aria-live="polite" aria-busy={action === "predict"}>
-                {result ? <Results result={result} /> : (
+              <div
+                className="panel-body results-body"
+                aria-live="polite"
+                aria-busy={action === "predict"}
+              >
+                {result ? (
+                  <Results result={result} />
+                ) : (
                   <div className="empty">
-                    <div className="empty-chart" aria-hidden="true"><i /><i /><i /><i /></div>
-                    <h3>{action === "predict" ? "Analyzing sentiment" : health?.ready ? "Ready to analyze" : "Waiting for a model"}</h3>
-                    {local && !health?.ready && <p>Load a checkpoint or bundle to start an analysis.</p>}
+                    <div
+                      className={"empty-chart" + (action === "predict" ? " is-loading" : "")}
+                      aria-hidden="true"
+                    >
+                      <i />
+                      <i />
+                      <i />
+                    </div>
+                    <h3>{action === "predict" ? "Analyzing sentiment…" : "No results yet"}</h3>
+                    {action !== "predict" && (
+                      <p>
+                        {local && !health?.ready ? "Load a local model to begin." : "Add a sentence and at least one topic, then run your analysis."}
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
             </section>
-          </div>
-          <div className="example-row">
-            <span>Try an example</span>
-            {examples.map((example) => (
-              <button type="button" className="secondary" key={example.name} disabled={action !== null}
-                      onClick={() => replaceInput(example.sentence, example.targets)}>{example.name}</button>
-            ))}
           </div>
         </section>
       </main>

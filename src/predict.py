@@ -83,21 +83,10 @@ def create_target_mask(offset_mapping, target_start, target_end):
     Returns:
         Binary mask [seq_len] where 1 = target token, 0 = non-target
     """
-    seq_len = offset_mapping.size(0)
-    target_mask = torch.zeros(seq_len, dtype=torch.float)
-    
-    for i in range(seq_len):
-        token_start, token_end = offset_mapping[i].tolist()
-        
-        # Skip special tokens (they have offset (0, 0))
-        if token_start == 0 and token_end == 0:
-            continue
-        
-        # Check if token overlaps with target span
-        if token_start < target_end and token_end > target_start:
-            target_mask[i] = 1.0
-    
-    return target_mask
+    token_starts, token_ends = offset_mapping.unbind(dim=-1)
+    overlaps = (token_starts < target_end) & (token_ends > target_start)
+    special_tokens = (token_starts == 0) & (token_ends == 0)
+    return (overlaps & ~special_tokens).float()
 
 
 def find_target_in_sentence(sentence, target_text):
@@ -221,110 +210,81 @@ def predict_single(model, tokenizer, sentence, target, label_mapper, device='cpu
 
 
 def predict_multi(model, tokenizer, sentence, targets, label_mapper, device='cpu', max_seq_length=128):
-    """
-    Predict sentiment for multiple targets in a sentence.
-    
-    Args:
-        model: Trained model
-        tokenizer: Tokenizer
-        sentence: Input sentence
-        targets: List of target/aspect texts
-        label_mapper: Label mapper
-        device: Device to run on
-        max_seq_length: Maximum sequence length
-    
-    Returns:
-        Dictionary with predictions for all targets
-    """
-    # Find all targets
-    target_infos = []
-    for target in targets:
-        target_span = find_target_in_sentence(sentence, target)
-        if target_span is None:
-            target_infos.append({
-                'target': target,
-                'error': f"Target '{target}' not found in sentence"
-            })
-        else:
-            target_infos.append({
-                'target': target,
-                'span': target_span
-            })
-    
-    # Tokenize
+    """Predict sentiment for multiple targets in one sentence."""
+    return predict_batch(model, tokenizer, [(sentence, targets)], label_mapper, device, max_seq_length)[0]
+
+
+def predict_batch(model, tokenizer, requests, label_mapper, device='cpu', max_seq_length=128):
+    """Predict independent sentences together while preserving their target order."""
+    if not requests:
+        return []
+
     encoding = tokenizer(
-        sentence,
+        [sentence for sentence, _ in requests],
         max_length=max_seq_length,
-        padding='max_length',
+        padding='longest' if len(requests) > 1 and tokenizer.padding_side == 'right' else 'max_length',
         truncation=True,
         return_tensors='pt',
-        return_offsets_mapping=True
+        return_offsets_mapping=True,
     )
-    
-    offset_mapping = encoding['offset_mapping'][0]
-    
-    # Create target masks
-    target_masks_list = []
-    valid_target_indices = []
-    
-    for i, info in enumerate(target_infos):
-        if 'error' in info:
-            continue
-        
-        target_start, target_end = info['span']
-        target_mask = create_target_mask(offset_mapping, target_start, target_end)
-        
-        if target_mask.sum() == 0:
-            target_infos[i]['error'] = "Target tokens not found after tokenization"
+    results = []
+    valid_rows = []
+    masks_by_row = []
+    for row, (sentence, targets) in enumerate(requests):
+        target_infos = []
+        masks = []
+        for target in targets:
+            info = {'target': target}
+            target_infos.append(info)
+            span = find_target_in_sentence(sentence, target)
+            if span is None:
+                info['error'] = f"Target '{target}' not found in sentence"
+                continue
+
+            info['span'] = span
+            mask = create_target_mask(encoding['offset_mapping'][row], *span)
+            if mask.any():
+                masks.append((info, mask))
+            else:
+                info['error'] = 'Target tokens not found after tokenization'
+
+        result = {'sentence': sentence, 'targets': target_infos}
+        results.append(result)
+        if masks:
+            valid_rows.append(row)
+            masks_by_row.append(masks)
         else:
-            target_masks_list.append(target_mask)
-            valid_target_indices.append(i)
-    
-    if len(target_masks_list) == 0:
-        return {
-            'sentence': sentence,
-            'targets': target_infos,
-            'error': 'No valid targets found'
-        }
-    
-    # Stack target masks
-    target_masks = torch.stack(target_masks_list).unsqueeze(0).to(device)  # [1, num_targets, seq_len]
-    target_valid_mask = torch.ones(1, len(target_masks_list)).to(device)
-    
-    # Prepare inputs
-    input_ids = encoding['input_ids'].to(device)
-    attention_mask = encoding['attention_mask'].to(device)
-    
-    # Get predictions
-    with torch.no_grad():
+            result['error'] = 'No valid targets found'
+
+    if not valid_rows:
+        return results
+
+    max_targets = max(map(len, masks_by_row))
+    seq_length = encoding['input_ids'].shape[1]
+    target_masks = torch.zeros(len(valid_rows), max_targets, seq_length)
+    target_valid_mask = torch.zeros(len(valid_rows), max_targets)
+    for row, masks in enumerate(masks_by_row):
+        target_masks[row, :len(masks)] = torch.stack([mask for _, mask in masks])
+        target_valid_mask[row, :len(masks)] = 1
+
+    with torch.inference_mode():
         outputs = model(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
-            target_masks=target_masks,
-            target_valid_mask=target_valid_mask
+            input_ids=encoding['input_ids'][valid_rows].to(device),
+            attention_mask=encoding['attention_mask'][valid_rows].to(device),
+            target_masks=target_masks.to(device),
+            target_valid_mask=target_valid_mask.to(device),
         )
-    
-    logits = outputs['logits'][0]  # [num_targets, num_classes]
-    probs = torch.softmax(logits, dim=-1)
-    
-    # Add predictions to target_infos
-    for i, valid_idx in enumerate(valid_target_indices):
-        pred_probs = probs[i]
-        pred_id = torch.argmax(pred_probs).item()
-        pred_label = label_mapper.get_label_name(pred_id)
-        confidence = pred_probs[pred_id].item()
-        
-        target_infos[valid_idx]['prediction'] = pred_label
-        target_infos[valid_idx]['confidence'] = confidence
-        target_infos[valid_idx]['probabilities'] = {
-            label_mapper.get_label_name(j): pred_probs[j].item()
-            for j in range(len(pred_probs))
-        }
-    
-    return {
-        'sentence': sentence,
-        'targets': target_infos
-    }
+        probabilities = outputs['logits'].softmax(dim=-1).cpu()
+
+    labels = [label_mapper.get_label_name(i) for i in range(probabilities.shape[-1])]
+    for row, masks in enumerate(masks_by_row):
+        for target_index, (info, _) in enumerate(masks):
+            scores = probabilities[row, target_index]
+            pred_id = scores.argmax().item()
+            info['prediction'] = labels[pred_id]
+            info['confidence'] = scores[pred_id].item()
+            info['probabilities'] = dict(zip(labels, scores.tolist()))
+    return results
 
 
 def get_args(argv=None):

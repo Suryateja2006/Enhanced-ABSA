@@ -3,7 +3,7 @@
 import json
 import logging
 import os
-from asyncio import to_thread
+from asyncio import QueueFull, create_task, gather, to_thread
 from contextlib import asynccontextmanager
 from ipaddress import ip_address
 from pathlib import Path
@@ -15,6 +15,8 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse
+
+from .batching import PredictionBatcher
 
 MAX_BODY_BYTES = 32_768
 MAX_SENTENCE_LENGTH = 2_000
@@ -85,25 +87,30 @@ class InferenceService:
             "labels": list(loaded.labels.id2label.values()) if loaded else [],
         }
 
-    def predict(self, sentence, targets):
+    def predict_batch(self, requests):
         if not self.lock.acquire(blocking=False):
             raise HTTPException(503, "The model is busy. Try again shortly.", headers={"Retry-After": "2"})
         try:
             loaded = self.loaded
             if loaded is None:
                 raise HTTPException(503, "Load a model before running an analysis.")
-            from src.predict import predict_multi
+            from src.predict import predict_batch
 
             started = perf_counter()
-            result = predict_multi(
-                loaded.model, loaded.tokenizer, sentence, targets, loaded.labels, loaded.device, loaded.max_length
+            results = predict_batch(
+                loaded.model, loaded.tokenizer, requests, loaded.labels, loaded.device, loaded.max_length
             )
-            return {
-                "model": loaded.name,
-                "sentence": result["sentence"],
-                "targets": result["targets"],
-                "elapsed_ms": round((perf_counter() - started) * 1000),
-            }
+            elapsed_ms = round((perf_counter() - started) * 1000)
+            logging.getLogger("uvicorn.error").info("Prediction batch size=%d elapsed_ms=%d", len(requests), elapsed_ms)
+            return [
+                {
+                    "model": loaded.name,
+                    "sentence": item["sentence"],
+                    "targets": item["targets"],
+                    "elapsed_ms": elapsed_ms,
+                }
+                for item in results
+            ]
         finally:
             self.lock.release()
 
@@ -171,7 +178,13 @@ def create_app():
         os.environ.setdefault("PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION", "python")
         if model_path:
             await to_thread(service.load, model_path, bundle_only=mode == "public")
-        yield
+        app.state.prediction_batcher = PredictionBatcher(service.predict_batch)
+        worker = create_task(app.state.prediction_batcher.run())
+        try:
+            yield
+        finally:
+            worker.cancel()
+            await gather(worker, return_exceptions=True)
 
     api = FastAPI(title="TD-BERT inference", lifespan=lifespan)
 
@@ -224,8 +237,12 @@ def create_app():
     @api.post("/api/predict")
     async def predict(request: Request):
         sentence, targets = validate_prediction(await read_json(request))
+        if service.loaded is None:
+            raise HTTPException(503, "Load a model before running an analysis.")
         try:
-            result = await to_thread(service.predict, sentence, targets)
+            result = await request.app.state.prediction_batcher.submit(sentence, targets)
+        except QueueFull:
+            raise HTTPException(503, "The prediction service is at capacity. Try again shortly.", headers={"Retry-After": "2"})
         except HTTPException:
             raise
         except Exception as exc:
